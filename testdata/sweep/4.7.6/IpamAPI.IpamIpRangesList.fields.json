@@ -1,0 +1,1 @@
+{"count":4,"next":"http://localhost:8000/api/ipam/ip-ranges/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"192.168.1.0-49/22"},{"id":2,"display":"192.168.1.50-99/22"}]}

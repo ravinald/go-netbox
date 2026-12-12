@@ -1,0 +1,1670 @@
+{
+  "/api/circuits/circuit-group-assignments/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupAssignmentsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-group-assignments/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupAssignmentsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-group-assignments/?limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupAssignmentsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-groups/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-groups/?limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-terminations/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTerminationsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-terminations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTerminationsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-terminations/?limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTerminationsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-types/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTypesList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTypesList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/circuit-types/?limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitTypesList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/circuits/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/circuits/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/circuits/?limit=2": {
+    "file": "CircuitsAPI.CircuitsCircuitsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/provider-accounts/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderAccountsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/provider-accounts/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderAccountsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/provider-accounts/?limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderAccountsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/provider-networks/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderNetworksList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/provider-networks/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderNetworksList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/provider-networks/?limit=2": {
+    "file": "CircuitsAPI.CircuitsProviderNetworksList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/providers/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProvidersList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/providers/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsProvidersList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/providers/?limit=2": {
+    "file": "CircuitsAPI.CircuitsProvidersList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-terminations/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTerminationsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-terminations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTerminationsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-terminations/?limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTerminationsList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-types/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTypesList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTypesList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuit-types/?limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitTypesList.plain.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuits/?brief=true\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitsList.brief.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuits/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitsList.fields.json",
+    "status": 200
+  },
+  "/api/circuits/virtual-circuits/?limit=2": {
+    "file": "CircuitsAPI.CircuitsVirtualCircuitsList.plain.json",
+    "status": 200
+  },
+  "/api/core/data-files/?brief=true\u0026limit=2": {
+    "file": "CoreAPI.CoreDataFilesList.brief.json",
+    "status": 200
+  },
+  "/api/core/data-files/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CoreAPI.CoreDataFilesList.fields.json",
+    "status": 200
+  },
+  "/api/core/data-files/?limit=2": {
+    "file": "CoreAPI.CoreDataFilesList.plain.json",
+    "status": 200
+  },
+  "/api/core/data-sources/?brief=true\u0026limit=2": {
+    "file": "CoreAPI.CoreDataSourcesList.brief.json",
+    "status": 200
+  },
+  "/api/core/data-sources/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CoreAPI.CoreDataSourcesList.fields.json",
+    "status": 200
+  },
+  "/api/core/data-sources/?limit=2": {
+    "file": "CoreAPI.CoreDataSourcesList.plain.json",
+    "status": 200
+  },
+  "/api/core/jobs/?brief=true\u0026limit=2": {
+    "file": "CoreAPI.CoreJobsList.brief.json",
+    "status": 200
+  },
+  "/api/core/jobs/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CoreAPI.CoreJobsList.fields.json",
+    "status": 200
+  },
+  "/api/core/jobs/?limit=2": {
+    "file": "CoreAPI.CoreJobsList.plain.json",
+    "status": 200
+  },
+  "/api/core/object-changes/?brief=true\u0026limit=2": {
+    "file": "CoreAPI.CoreObjectChangesList.brief.json",
+    "status": 200
+  },
+  "/api/core/object-changes/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CoreAPI.CoreObjectChangesList.fields.json",
+    "status": 200
+  },
+  "/api/core/object-changes/?limit=2": {
+    "file": "CoreAPI.CoreObjectChangesList.plain.json",
+    "status": 200
+  },
+  "/api/core/object-types/?brief=true\u0026limit=2": {
+    "file": "CoreAPI.CoreObjectTypesList.brief.json",
+    "status": 200
+  },
+  "/api/core/object-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "CoreAPI.CoreObjectTypesList.fields.json",
+    "status": 200
+  },
+  "/api/core/object-types/?limit=2": {
+    "file": "CoreAPI.CoreObjectTypesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cable-bundles/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCableBundlesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cable-bundles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCableBundlesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cable-bundles/?limit=2": {
+    "file": "DcimAPI.DcimCableBundlesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cable-terminations/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCableTerminationsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cable-terminations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCableTerminationsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cable-terminations/?limit=2": {
+    "file": "DcimAPI.DcimCableTerminationsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cables/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCablesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cables/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCablesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cables/?limit=2": {
+    "file": "DcimAPI.DcimCablesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/console-port-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimConsolePortTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/console-port-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimConsolePortTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/console-port-templates/?limit=2": {
+    "file": "DcimAPI.DcimConsolePortTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/console-ports/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimConsolePortsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/console-ports/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimConsolePortsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/console-ports/?limit=2": {
+    "file": "DcimAPI.DcimConsolePortsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-port-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-port-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-port-templates/?limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-ports/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-ports/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/console-server-ports/?limit=2": {
+    "file": "DcimAPI.DcimConsoleServerPortsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-feeds/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingFeedsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-feeds/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingFeedsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-feeds/?limit=2": {
+    "file": "DcimAPI.DcimCoolingFeedsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intake-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakeTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intake-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakeTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intake-templates/?limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakeTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intakes/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intakes/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-intakes/?limit=2": {
+    "file": "DcimAPI.DcimCoolingIntakesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflow-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflow-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflow-templates/?limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflows/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflows/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-outflows/?limit=2": {
+    "file": "DcimAPI.DcimCoolingOutflowsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-sources/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingSourcesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-sources/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimCoolingSourcesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/cooling-sources/?limit=2": {
+    "file": "DcimAPI.DcimCoolingSourcesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/device-bay-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceBayTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/device-bay-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceBayTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/device-bay-templates/?limit=2": {
+    "file": "DcimAPI.DcimDeviceBayTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/device-bays/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceBaysList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/device-bays/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceBaysList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/device-bays/?limit=2": {
+    "file": "DcimAPI.DcimDeviceBaysList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/device-roles/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceRolesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/device-roles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceRolesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/device-roles/?limit=2": {
+    "file": "DcimAPI.DcimDeviceRolesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/device-types/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceTypesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/device-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimDeviceTypesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/device-types/?limit=2": {
+    "file": "DcimAPI.DcimDeviceTypesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/devices/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimDevicesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/devices/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimDevicesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/devices/?limit=2": {
+    "file": "DcimAPI.DcimDevicesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/front-port-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimFrontPortTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/front-port-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimFrontPortTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/front-port-templates/?limit=2": {
+    "file": "DcimAPI.DcimFrontPortTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/front-ports/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimFrontPortsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/front-ports/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimFrontPortsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/front-ports/?limit=2": {
+    "file": "DcimAPI.DcimFrontPortsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/interface-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimInterfaceTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/interface-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimInterfaceTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/interface-templates/?limit=2": {
+    "file": "DcimAPI.DcimInterfaceTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/interfaces/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimInterfacesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/interfaces/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimInterfacesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/interfaces/?limit=2": {
+    "file": "DcimAPI.DcimInterfacesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-roles/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemRolesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-roles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemRolesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-roles/?limit=2": {
+    "file": "DcimAPI.DcimInventoryItemRolesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-item-templates/?limit=2": {
+    "file": "DcimAPI.DcimInventoryItemTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-items/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-items/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimInventoryItemsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/inventory-items/?limit=2": {
+    "file": "DcimAPI.DcimInventoryItemsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/locations/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimLocationsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/locations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimLocationsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/locations/?limit=2": {
+    "file": "DcimAPI.DcimLocationsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/mac-addresses/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimMacAddressesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/mac-addresses/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimMacAddressesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/mac-addresses/?limit=2": {
+    "file": "DcimAPI.DcimMacAddressesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/manufacturers/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimManufacturersList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/manufacturers/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimManufacturersList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/manufacturers/?limit=2": {
+    "file": "DcimAPI.DcimManufacturersList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBayTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBayTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-templates/?limit=2": {
+    "file": "DcimAPI.DcimModuleBayTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-types/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBayTypesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBayTypesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/module-bay-types/?limit=2": {
+    "file": "DcimAPI.DcimModuleBayTypesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/module-bays/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBaysList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/module-bays/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleBaysList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/module-bays/?limit=2": {
+    "file": "DcimAPI.DcimModuleBaysList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/module-type-profiles/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleTypeProfilesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/module-type-profiles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleTypeProfilesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/module-type-profiles/?limit=2": {
+    "file": "DcimAPI.DcimModuleTypeProfilesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/module-types/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleTypesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/module-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModuleTypesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/module-types/?limit=2": {
+    "file": "DcimAPI.DcimModuleTypesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/modules/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimModulesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/modules/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimModulesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/modules/?limit=2": {
+    "file": "DcimAPI.DcimModulesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/platforms/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPlatformsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/platforms/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPlatformsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/platforms/?limit=2": {
+    "file": "DcimAPI.DcimPlatformsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-feeds/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerFeedsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-feeds/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerFeedsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-feeds/?limit=2": {
+    "file": "DcimAPI.DcimPowerFeedsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlet-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerOutletTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlet-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerOutletTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlet-templates/?limit=2": {
+    "file": "DcimAPI.DcimPowerOutletTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlets/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerOutletsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlets/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerOutletsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-outlets/?limit=2": {
+    "file": "DcimAPI.DcimPowerOutletsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-panels/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPanelsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-panels/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPanelsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-panels/?limit=2": {
+    "file": "DcimAPI.DcimPowerPanelsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-port-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPortTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-port-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPortTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-port-templates/?limit=2": {
+    "file": "DcimAPI.DcimPowerPortTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/power-ports/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPortsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/power-ports/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimPowerPortsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/power-ports/?limit=2": {
+    "file": "DcimAPI.DcimPowerPortsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rack-groups/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRackGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rack-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRackGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rack-groups/?limit=2": {
+    "file": "DcimAPI.DcimRackGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rack-reservations/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRackReservationsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rack-reservations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRackReservationsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rack-reservations/?limit=2": {
+    "file": "DcimAPI.DcimRackReservationsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rack-roles/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRackRolesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rack-roles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRackRolesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rack-roles/?limit=2": {
+    "file": "DcimAPI.DcimRackRolesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rack-types/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRackTypesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rack-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRackTypesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rack-types/?limit=2": {
+    "file": "DcimAPI.DcimRackTypesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/racks/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRacksList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/racks/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRacksList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/racks/?limit=2": {
+    "file": "DcimAPI.DcimRacksList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rear-port-templates/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRearPortTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rear-port-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRearPortTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rear-port-templates/?limit=2": {
+    "file": "DcimAPI.DcimRearPortTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/rear-ports/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRearPortsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/rear-ports/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRearPortsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/rear-ports/?limit=2": {
+    "file": "DcimAPI.DcimRearPortsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/regions/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimRegionsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/regions/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimRegionsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/regions/?limit=2": {
+    "file": "DcimAPI.DcimRegionsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/site-groups/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimSiteGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/site-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimSiteGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/site-groups/?limit=2": {
+    "file": "DcimAPI.DcimSiteGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/sites/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimSitesList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/sites/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimSitesList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/sites/?limit=2": {
+    "file": "DcimAPI.DcimSitesList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-chassis/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimVirtualChassisList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-chassis/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimVirtualChassisList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-chassis/?limit=2": {
+    "file": "DcimAPI.DcimVirtualChassisList.plain.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-device-contexts/?brief=true\u0026limit=2": {
+    "file": "DcimAPI.DcimVirtualDeviceContextsList.brief.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-device-contexts/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "DcimAPI.DcimVirtualDeviceContextsList.fields.json",
+    "status": 200
+  },
+  "/api/dcim/virtual-device-contexts/?limit=2": {
+    "file": "DcimAPI.DcimVirtualDeviceContextsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/bookmarks/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasBookmarksList.brief.json",
+    "status": 200
+  },
+  "/api/extras/bookmarks/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasBookmarksList.fields.json",
+    "status": 200
+  },
+  "/api/extras/bookmarks/?limit=2": {
+    "file": "ExtrasAPI.ExtrasBookmarksList.plain.json",
+    "status": 200
+  },
+  "/api/extras/config-context-profiles/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextProfilesList.brief.json",
+    "status": 200
+  },
+  "/api/extras/config-context-profiles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextProfilesList.fields.json",
+    "status": 200
+  },
+  "/api/extras/config-context-profiles/?limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextProfilesList.plain.json",
+    "status": 200
+  },
+  "/api/extras/config-contexts/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/config-contexts/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/config-contexts/?limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigContextsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/config-templates/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/extras/config-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/extras/config-templates/?limit=2": {
+    "file": "ExtrasAPI.ExtrasConfigTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/extras/custom-field-choice-sets/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldChoiceSetsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/custom-field-choice-sets/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldChoiceSetsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/custom-field-choice-sets/?limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldChoiceSetsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/custom-fields/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/custom-fields/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/custom-fields/?limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomFieldsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/custom-links/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomLinksList.brief.json",
+    "status": 200
+  },
+  "/api/extras/custom-links/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomLinksList.fields.json",
+    "status": 200
+  },
+  "/api/extras/custom-links/?limit=2": {
+    "file": "ExtrasAPI.ExtrasCustomLinksList.plain.json",
+    "status": 200
+  },
+  "/api/extras/event-rules/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasEventRulesList.brief.json",
+    "status": 200
+  },
+  "/api/extras/event-rules/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasEventRulesList.fields.json",
+    "status": 200
+  },
+  "/api/extras/event-rules/?limit=2": {
+    "file": "ExtrasAPI.ExtrasEventRulesList.plain.json",
+    "status": 200
+  },
+  "/api/extras/export-templates/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasExportTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/extras/export-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasExportTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/extras/export-templates/?limit=2": {
+    "file": "ExtrasAPI.ExtrasExportTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/extras/image-attachments/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasImageAttachmentsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/image-attachments/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasImageAttachmentsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/image-attachments/?limit=2": {
+    "file": "ExtrasAPI.ExtrasImageAttachmentsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/journal-entries/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasJournalEntriesList.brief.json",
+    "status": 200
+  },
+  "/api/extras/journal-entries/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasJournalEntriesList.fields.json",
+    "status": 200
+  },
+  "/api/extras/journal-entries/?limit=2": {
+    "file": "ExtrasAPI.ExtrasJournalEntriesList.plain.json",
+    "status": 200
+  },
+  "/api/extras/notification-groups/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/notification-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/notification-groups/?limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/notifications/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/notifications/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/notifications/?limit=2": {
+    "file": "ExtrasAPI.ExtrasNotificationsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/saved-filters/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasSavedFiltersList.brief.json",
+    "status": 200
+  },
+  "/api/extras/saved-filters/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasSavedFiltersList.fields.json",
+    "status": 200
+  },
+  "/api/extras/saved-filters/?limit=2": {
+    "file": "ExtrasAPI.ExtrasSavedFiltersList.plain.json",
+    "status": 200
+  },
+  "/api/extras/scripts/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasScriptsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/scripts/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasScriptsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/scripts/?limit=2": {
+    "file": "ExtrasAPI.ExtrasScriptsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/subscriptions/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasSubscriptionsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/subscriptions/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasSubscriptionsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/subscriptions/?limit=2": {
+    "file": "ExtrasAPI.ExtrasSubscriptionsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/table-configs/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTableConfigsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/table-configs/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTableConfigsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/table-configs/?limit=2": {
+    "file": "ExtrasAPI.ExtrasTableConfigsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/tagged-objects/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTaggedObjectsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/tagged-objects/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTaggedObjectsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/tagged-objects/?limit=2": {
+    "file": "ExtrasAPI.ExtrasTaggedObjectsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/tags/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTagsList.brief.json",
+    "status": 200
+  },
+  "/api/extras/tags/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasTagsList.fields.json",
+    "status": 200
+  },
+  "/api/extras/tags/?limit=2": {
+    "file": "ExtrasAPI.ExtrasTagsList.plain.json",
+    "status": 200
+  },
+  "/api/extras/webhooks/?brief=true\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasWebhooksList.brief.json",
+    "status": 200
+  },
+  "/api/extras/webhooks/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "ExtrasAPI.ExtrasWebhooksList.fields.json",
+    "status": 200
+  },
+  "/api/extras/webhooks/?limit=2": {
+    "file": "ExtrasAPI.ExtrasWebhooksList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/aggregates/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamAggregatesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/aggregates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamAggregatesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/aggregates/?limit=2": {
+    "file": "IpamAPI.IpamAggregatesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/asn-ranges/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamAsnRangesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/asn-ranges/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamAsnRangesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/asn-ranges/?limit=2": {
+    "file": "IpamAPI.IpamAsnRangesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/asns/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamAsnsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/asns/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamAsnsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/asns/?limit=2": {
+    "file": "IpamAPI.IpamAsnsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-group-assignments/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupAssignmentsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-group-assignments/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupAssignmentsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-group-assignments/?limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupAssignmentsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-groups/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/fhrp-groups/?limit=2": {
+    "file": "IpamAPI.IpamFhrpGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/ip-addresses/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamIpAddressesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/ip-addresses/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamIpAddressesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/ip-addresses/?limit=2": {
+    "file": "IpamAPI.IpamIpAddressesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/ip-ranges/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamIpRangesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/ip-ranges/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamIpRangesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/ip-ranges/?limit=2": {
+    "file": "IpamAPI.IpamIpRangesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/prefixes/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamPrefixesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/prefixes/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamPrefixesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/prefixes/?limit=2": {
+    "file": "IpamAPI.IpamPrefixesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/rirs/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamRirsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/rirs/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamRirsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/rirs/?limit=2": {
+    "file": "IpamAPI.IpamRirsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/roles/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamRolesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/roles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamRolesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/roles/?limit=2": {
+    "file": "IpamAPI.IpamRolesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/route-targets/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamRouteTargetsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/route-targets/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamRouteTargetsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/route-targets/?limit=2": {
+    "file": "IpamAPI.IpamRouteTargetsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/service-templates/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamServiceTemplatesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/service-templates/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamServiceTemplatesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/service-templates/?limit=2": {
+    "file": "IpamAPI.IpamServiceTemplatesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/services/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamServicesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/services/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamServicesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/services/?limit=2": {
+    "file": "IpamAPI.IpamServicesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-groups/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-groups/?limit=2": {
+    "file": "IpamAPI.IpamVlanGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-policies/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationPoliciesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-policies/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationPoliciesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-policies/?limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationPoliciesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-rules/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationRulesList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-rules/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationRulesList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/vlan-translation-rules/?limit=2": {
+    "file": "IpamAPI.IpamVlanTranslationRulesList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/vlans/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamVlansList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/vlans/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamVlansList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/vlans/?limit=2": {
+    "file": "IpamAPI.IpamVlansList.plain.json",
+    "status": 200
+  },
+  "/api/ipam/vrfs/?brief=true\u0026limit=2": {
+    "file": "IpamAPI.IpamVrfsList.brief.json",
+    "status": 200
+  },
+  "/api/ipam/vrfs/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "IpamAPI.IpamVrfsList.fields.json",
+    "status": 200
+  },
+  "/api/ipam/vrfs/?limit=2": {
+    "file": "IpamAPI.IpamVrfsList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-assignments/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactAssignmentsList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-assignments/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactAssignmentsList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-assignments/?limit=2": {
+    "file": "TenancyAPI.TenancyContactAssignmentsList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-groups/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-groups/?limit=2": {
+    "file": "TenancyAPI.TenancyContactGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-roles/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactRolesList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-roles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactRolesList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/contact-roles/?limit=2": {
+    "file": "TenancyAPI.TenancyContactRolesList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/contacts/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactsList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/contacts/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyContactsList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/contacts/?limit=2": {
+    "file": "TenancyAPI.TenancyContactsList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/tenant-groups/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyTenantGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/tenant-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyTenantGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/tenant-groups/?limit=2": {
+    "file": "TenancyAPI.TenancyTenantGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/tenancy/tenants/?brief=true\u0026limit=2": {
+    "file": "TenancyAPI.TenancyTenantsList.brief.json",
+    "status": 200
+  },
+  "/api/tenancy/tenants/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "TenancyAPI.TenancyTenantsList.fields.json",
+    "status": 200
+  },
+  "/api/tenancy/tenants/?limit=2": {
+    "file": "TenancyAPI.TenancyTenantsList.plain.json",
+    "status": 200
+  },
+  "/api/users/groups/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/users/groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/users/groups/?limit=2": {
+    "file": "UsersAPI.UsersGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/users/owner-groups/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersOwnerGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/users/owner-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersOwnerGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/users/owner-groups/?limit=2": {
+    "file": "UsersAPI.UsersOwnerGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/users/owners/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersOwnersList.brief.json",
+    "status": 200
+  },
+  "/api/users/owners/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersOwnersList.fields.json",
+    "status": 200
+  },
+  "/api/users/owners/?limit=2": {
+    "file": "UsersAPI.UsersOwnersList.plain.json",
+    "status": 200
+  },
+  "/api/users/permissions/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersPermissionsList.brief.json",
+    "status": 200
+  },
+  "/api/users/permissions/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersPermissionsList.fields.json",
+    "status": 200
+  },
+  "/api/users/permissions/?limit=2": {
+    "file": "UsersAPI.UsersPermissionsList.plain.json",
+    "status": 200
+  },
+  "/api/users/tokens/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersTokensList.brief.json",
+    "status": 200
+  },
+  "/api/users/tokens/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersTokensList.fields.json",
+    "status": 200
+  },
+  "/api/users/tokens/?limit=2": {
+    "file": "UsersAPI.UsersTokensList.plain.json",
+    "status": 200
+  },
+  "/api/users/users/?brief=true\u0026limit=2": {
+    "file": "UsersAPI.UsersUsersList.brief.json",
+    "status": 200
+  },
+  "/api/users/users/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "UsersAPI.UsersUsersList.fields.json",
+    "status": 200
+  },
+  "/api/users/users/?limit=2": {
+    "file": "UsersAPI.UsersUsersList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-groups/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-groups/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-types/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterTypesList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterTypesList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/cluster-types/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClusterTypesList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/clusters/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClustersList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/clusters/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClustersList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/clusters/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationClustersList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/interfaces/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationInterfacesList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/interfaces/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationInterfacesList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/interfaces/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationInterfacesList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-disks/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualDisksList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-disks/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualDisksList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-disks/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualDisksList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machine-types/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachineTypesList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machine-types/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachineTypesList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machine-types/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachineTypesList.plain.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machines/?brief=true\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachinesList.brief.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machines/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachinesList.fields.json",
+    "status": 200
+  },
+  "/api/virtualization/virtual-machines/?limit=2": {
+    "file": "VirtualizationAPI.VirtualizationVirtualMachinesList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/ike-policies/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnIkePoliciesList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/ike-policies/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnIkePoliciesList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/ike-policies/?limit=2": {
+    "file": "VpnAPI.VpnIkePoliciesList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/ike-proposals/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnIkeProposalsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/ike-proposals/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnIkeProposalsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/ike-proposals/?limit=2": {
+    "file": "VpnAPI.VpnIkeProposalsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-policies/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecPoliciesList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-policies/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecPoliciesList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-policies/?limit=2": {
+    "file": "VpnAPI.VpnIpsecPoliciesList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-profiles/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecProfilesList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-profiles/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecProfilesList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-profiles/?limit=2": {
+    "file": "VpnAPI.VpnIpsecProfilesList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-proposals/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecProposalsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-proposals/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnIpsecProposalsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/ipsec-proposals/?limit=2": {
+    "file": "VpnAPI.VpnIpsecProposalsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpn-terminations/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnL2vpnTerminationsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpn-terminations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnL2vpnTerminationsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpn-terminations/?limit=2": {
+    "file": "VpnAPI.VpnL2vpnTerminationsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpns/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnL2vpnsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpns/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnL2vpnsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/l2vpns/?limit=2": {
+    "file": "VpnAPI.VpnL2vpnsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-groups/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-groups/?limit=2": {
+    "file": "VpnAPI.VpnTunnelGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-terminations/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelTerminationsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-terminations/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelTerminationsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/tunnel-terminations/?limit=2": {
+    "file": "VpnAPI.VpnTunnelTerminationsList.plain.json",
+    "status": 200
+  },
+  "/api/vpn/tunnels/?brief=true\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelsList.brief.json",
+    "status": 200
+  },
+  "/api/vpn/tunnels/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "VpnAPI.VpnTunnelsList.fields.json",
+    "status": 200
+  },
+  "/api/vpn/tunnels/?limit=2": {
+    "file": "VpnAPI.VpnTunnelsList.plain.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lan-groups/?brief=true\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLanGroupsList.brief.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lan-groups/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLanGroupsList.fields.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lan-groups/?limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLanGroupsList.plain.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lans/?brief=true\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLansList.brief.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lans/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLansList.fields.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-lans/?limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLansList.plain.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-links/?brief=true\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLinksList.brief.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-links/?fields=id%2Cdisplay\u0026limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLinksList.fields.json",
+    "status": 200
+  },
+  "/api/wireless/wireless-links/?limit=2": {
+    "file": "WirelessAPI.WirelessWirelessLinksList.plain.json",
+    "status": 200
+  }
+}

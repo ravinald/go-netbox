@@ -1,0 +1,1 @@
+{"count":4,"next":"http://localhost:8000/api/circuits/circuit-types/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":4,"display":"Dark Fiber"},{"id":1,"display":"Internet Access"}]}

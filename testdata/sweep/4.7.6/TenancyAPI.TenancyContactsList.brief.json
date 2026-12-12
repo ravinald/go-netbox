@@ -1,0 +1,1 @@
+{"count":3,"next":"http://localhost:8000/api/tenancy/contacts/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":3,"url":"http://localhost:8000/api/tenancy/contacts/3/","display":"Dwight Schrute","name":"Dwight Schrute","description":""},{"id":1,"url":"http://localhost:8000/api/tenancy/contacts/1/","display":"Michael Scott","name":"Michael Scott","description":""}]}

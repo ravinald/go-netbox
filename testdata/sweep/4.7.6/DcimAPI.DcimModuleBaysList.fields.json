@@ -1,0 +1,1 @@
+{"count":28,"next":"http://localhost:8000/api/dcim/module-bays/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"Slot 0"},{"id":15,"display":"Slot 0"}]}

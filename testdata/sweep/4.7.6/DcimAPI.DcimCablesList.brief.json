@@ -1,0 +1,1 @@
+{"count":108,"next":"http://localhost:8000/api/dcim/cables/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":1,"url":"http://localhost:8000/api/dcim/cables/1/","display":"#1","label":"","description":""},{"id":2,"url":"http://localhost:8000/api/dcim/cables/2/","display":"#2","label":"","description":""}]}

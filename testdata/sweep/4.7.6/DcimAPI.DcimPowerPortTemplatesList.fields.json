@@ -1,0 +1,1 @@
+{"count":26,"next":"http://localhost:8000/api/dcim/power-port-templates/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":16,"display":"Input"},{"id":15,"display":"PSU0"}]}

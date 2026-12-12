@@ -1,0 +1,1 @@
+{"count":9,"next":"http://localhost:8000/api/dcim/device-roles/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":4,"display":"Access Switch"},{"id":7,"display":"Application Server"}]}

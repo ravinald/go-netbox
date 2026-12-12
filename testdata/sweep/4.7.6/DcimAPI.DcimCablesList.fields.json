@@ -1,0 +1,1 @@
+{"count":108,"next":"http://localhost:8000/api/dcim/cables/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"#1"},{"id":2,"display":"#2"}]}

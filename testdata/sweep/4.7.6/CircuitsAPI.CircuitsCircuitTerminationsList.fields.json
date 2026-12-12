@@ -1,0 +1,1 @@
+{"count":45,"next":"http://localhost:8000/api/circuits/circuit-terminations/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":23,"display":"1002840283: Termination Z"},{"id":24,"display":"1002840457: Termination Z"}]}

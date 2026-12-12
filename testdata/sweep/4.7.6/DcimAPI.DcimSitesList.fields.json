@@ -1,0 +1,1 @@
+{"count":24,"next":"http://localhost:8000/api/dcim/sites/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":24,"display":"Butler Communications"},{"id":22,"display":"D. S. Weaver Labs"}]}

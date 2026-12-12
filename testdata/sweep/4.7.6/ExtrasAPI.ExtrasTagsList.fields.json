@@ -1,0 +1,1 @@
+{"count":26,"next":"http://localhost:8000/api/extras/tags/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"Alpha"},{"id":2,"display":"Bravo"}]}

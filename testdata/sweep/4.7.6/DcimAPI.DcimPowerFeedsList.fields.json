@@ -1,0 +1,1 @@
+{"count":48,"next":"http://localhost:8000/api/dcim/power-feeds/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"P1-1A"},{"id":3,"display":"P1-2A"}]}

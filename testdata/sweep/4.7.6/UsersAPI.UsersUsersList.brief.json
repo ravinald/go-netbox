@@ -1,0 +1,1 @@
+{"count":7,"next":"http://localhost:8000/api/users/users/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":1,"url":"http://localhost:8000/api/users/users/1/","display":"admin","username":"admin"},{"id":2,"url":"http://localhost:8000/api/users/users/2/","display":"alice","username":"alice"}]}

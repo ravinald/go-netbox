@@ -1,0 +1,1 @@
+{"count":5,"next":"http://localhost:8000/api/ipam/roles/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"Access - Data"},{"id":2,"display":"Access - Voice"}]}

@@ -1,0 +1,1 @@
+{"count":8,"next":"http://localhost:8000/api/ipam/rirs/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":5,"display":"AFRINIC"},{"id":3,"display":"APNIC"}]}

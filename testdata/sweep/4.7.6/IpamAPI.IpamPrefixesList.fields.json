@@ -1,0 +1,1 @@
+{"count":90,"next":"http://localhost:8000/api/ipam/prefixes/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"10.112.0.0/15"},{"id":2,"display":"10.112.0.0/17"}]}

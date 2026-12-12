@@ -1,0 +1,1 @@
+{"count":29,"next":"http://localhost:8000/api/circuits/circuits/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":19,"display":"1002840283"},{"id":20,"display":"1002840457"}]}

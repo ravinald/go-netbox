@@ -1,0 +1,1 @@
+{"count":912,"next":"http://localhost:8000/api/dcim/front-ports/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1297,"display":"Port 1"},{"id":1298,"display":"Port 2"}]}

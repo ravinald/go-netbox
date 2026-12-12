@@ -1,0 +1,1 @@
+{"count":9,"next":"http://localhost:8000/api/circuits/providers/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"AT&T"},{"id":2,"display":"CenturyLink"}]}

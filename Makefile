@@ -55,3 +55,10 @@ test-live:
 	NETBOX_URL=http://localhost:8000 NETBOX_HOSTNAME=http://localhost:8000 \
 	NETBOX_TOKEN=$$(cat .netbox-docker/token) \
 	go test -count=1 ./...
+
+.PHONY: record
+record:
+	NETBOX_REQUIRE_LIVE=1 NETBOX_RECORD=1 \
+	NETBOX_URL=http://localhost:8000 \
+	NETBOX_TOKEN=$$(cat .netbox-docker/token) \
+	go test -count=1 -run '^TestListSweep$$' .
