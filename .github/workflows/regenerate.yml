@@ -68,6 +68,8 @@ jobs:
 
       - name: Generate
         if: steps.version.outputs.skip != 'true'
+        env:
+          KEEP_NETBOX: "1"
         run: make build NETBOX_VERSION=${{ steps.version.outputs.netbox }}
 
       - name: Build and test
@@ -75,7 +77,11 @@ jobs:
         run: |
           go build ./...
           go vet ./...
-          go test ./...
+          make test-live
+
+      - name: Stop NetBox
+        if: always() && steps.version.outputs.skip != 'true'
+        run: make netbox-down
 
       - name: Open pull request
         if: steps.version.outputs.skip != 'true'
