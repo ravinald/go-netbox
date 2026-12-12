@@ -35,6 +35,6 @@ jobs:
             echo "v${version} already exists; not moving it."
             exit 0
           fi
-          gh release create "v${version}" --target "${GITHUB_SHA}" \
+          gh release create --repo "${GITHUB_REPOSITORY}" "v${version}" --target "${GITHUB_SHA}" \
             --title "v${version}" --generate-notes \
             --notes "Generated from the NetBox ${version} OpenAPI schema."
