@@ -43,6 +43,17 @@ go get github.com/ravinald/go-netbox/v4@v4.7.6
 Pin the tag that matches your NetBox version, and upgrade it on purpose.
 The tags follow NetBox, not Go's compatibility rules: a patch tag removes a method or field whenever NetBox's schema drops it, so `go get -u` can break a build.
 NetBox 4.7.6, for one, dropped 60 filter methods that 4.7.5 had.
+Each release's notes list the Go API changes since the previous tag, so read them before you upgrade.
+
+A fix to this client lands on `master` without a tag of its own, because tags follow NetBox releases.
+To use it before the next NetBox release, pin the commit:
+
+```shell
+go get github.com/ravinald/go-netbox/v4@<commit>
+```
+
+Go records a pseudo-version such as `v4.7.7-0.20261212093000-abcdef123456`, which sorts after `v4.7.6` and before `v4.7.7`.
+Move to the next tag once it exists; it includes the fix.
 
 **Note:** dependencies should be managed with [Go modules](https://go.dev/doc/modules/managing-dependencies).
 
