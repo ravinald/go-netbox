@@ -150,6 +150,68 @@ for path in data['paths'].values():
             if single is not None:
                 media['schema'] = single
 
+# The generator names an inline schema after the first property that uses it and reuses
+# that name for every identical schema, so the name depends on walk order and changes
+# when a release adds a schema earlier in the walk. Each ID-or-object reference becomes
+# a component named after its target (SiteRef), and each string-or-empty-string field a
+# plain string. An inline oneOf of any other form stops the build rather than getting
+# an order-dependent name.
+schemas = data['components']['schemas']
+
+def ref_target(alt):
+    if '$ref' in alt:
+        return alt['$ref']
+    all_of = alt.get('allOf')
+    if isinstance(all_of, list) and len(all_of) == 1 and '$ref' in all_of[0]:
+        return all_of[0]['$ref']
+    return None
+
+def stable_ref(one_of):
+    if len(one_of) != 2:
+        return None
+    ids = [a for a in one_of if a.get('type') == 'integer' and a.get('format') == 'int64']
+    targets = [ref_target(a) for a in one_of if ref_target(a)]
+    if len(ids) != 1 or len(targets) != 1:
+        return None
+    target = targets[0].split('/')[-1]
+    if not (target.startswith('Brief') and target.endswith('Request')):
+        raise SystemExit(f'fix-spec: no stable name for a reference to {target}')
+    name = target[len('Brief'):-len('Request')] + 'Ref'
+    hoisted = {'oneOf': [{'type': 'integer', 'format': 'int64'}, {'$ref': targets[0]}]}
+    if schemas.setdefault(name, hoisted) != hoisted:
+        raise SystemExit(f'fix-spec: {name} already names another schema')
+    return '#/components/schemas/' + name
+
+def empty_or_string(one_of):
+    if len(one_of) == 2 and all(a.get('type') == 'string' for a in one_of):
+        if any(a.get('maxLength') == 0 for a in one_of):
+            return max(a.get('maxLength', 0) for a in one_of)
+    return None
+
+def stabilize(prop, where):
+    one_of = prop.get('oneOf')
+    if not one_of:
+        return
+    ref = stable_ref(one_of)
+    max_length = empty_or_string(one_of)
+    del prop['oneOf']
+    if ref is not None:
+        if prop.get('nullable'):
+            prop['allOf'] = [{'$ref': ref}]
+        else:
+            prop['$ref'] = ref
+    elif max_length is not None:
+        prop['type'] = 'string'
+        prop['maxLength'] = max_length
+    else:
+        raise SystemExit(f'fix-spec: unrecognized inline oneOf at {where}')
+
+for name, schema in list(schemas.items()):
+    for prop_name, prop in schema.get('properties', {}).items():
+        stabilize(prop, f'{name}.{prop_name}')
+        if isinstance(prop.get('items'), dict):
+            stabilize(prop['items'], f'{name}.{prop_name}[]')
+
 # Save the spec file
 with open(SPEC_PATH, 'w') as file:
     yaml.dump(data, file, Dumper=yaml.CDumper, sort_keys=False)

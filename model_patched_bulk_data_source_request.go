@@ -28,11 +28,11 @@ type PatchedBulkDataSourceRequest struct {
 	SyncInterval NullableBulkDataSourceRequestSyncInterval `json:"sync_interval,omitempty"`
 	Parameters   interface{}                               `json:"parameters,omitempty"`
 	// Patterns (one per line) matching files or paths to ignore when syncing
-	IgnoreRules          *string                      `json:"ignore_rules,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	IgnoreRules          *string                `json:"ignore_rules,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -349,9 +349,9 @@ func (o *PatchedBulkDataSourceRequest) SetIgnoreRules(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDataSourceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkDataSourceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -360,7 +360,7 @@ func (o *PatchedBulkDataSourceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDataSourceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkDataSourceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -376,8 +376,8 @@ func (o *PatchedBulkDataSourceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkDataSourceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkDataSourceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

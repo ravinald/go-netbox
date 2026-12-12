@@ -19,14 +19,14 @@ var _ MappedNullable = &PatchedWritableRearPortTemplateRequest{}
 
 // PatchedWritableRearPortTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PatchedWritableRearPortTemplateRequest struct {
-	DeviceType NullableBulkConsolePortTemplateRequestDeviceType `json:"device_type,omitempty"`
-	ModuleType NullableBulkConsolePortTemplateRequestModuleType `json:"module_type,omitempty"`
+	DeviceType NullableDeviceTypeRef `json:"device_type,omitempty"`
+	ModuleType NullableModuleTypeRef `json:"module_type,omitempty"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name *string `json:"name,omitempty"`
 	// Physical label
 	Label                *string                          `json:"label,omitempty"`
 	Type                 *BulkFrontPortRequestType        `json:"type,omitempty"`
-	Color                *BriefModuleBayTypeColor         `json:"color,omitempty"`
+	Color                *string                          `json:"color,omitempty"`
 	Positions            *int32                           `json:"positions,omitempty"`
 	FrontPorts           []RearPortTemplateMappingRequest `json:"front_ports,omitempty"`
 	Description          *string                          `json:"description,omitempty"`
@@ -53,9 +53,9 @@ func NewPatchedWritableRearPortTemplateRequestWithDefaults() *PatchedWritableRea
 }
 
 // GetDeviceType returns the DeviceType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableRearPortTemplateRequest) GetDeviceType() BulkConsolePortTemplateRequestDeviceType {
+func (o *PatchedWritableRearPortTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil || IsNil(o.DeviceType.Get()) {
-		var ret BulkConsolePortTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 	return *o.DeviceType.Get()
@@ -64,7 +64,7 @@ func (o *PatchedWritableRearPortTemplateRequest) GetDeviceType() BulkConsolePort
 // GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableRearPortTemplateRequest) GetDeviceTypeOk() (*BulkConsolePortTemplateRequestDeviceType, bool) {
+func (o *PatchedWritableRearPortTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -80,8 +80,8 @@ func (o *PatchedWritableRearPortTemplateRequest) HasDeviceType() bool {
 	return false
 }
 
-// SetDeviceType gets a reference to the given NullableBulkConsolePortTemplateRequestDeviceType and assigns it to the DeviceType field.
-func (o *PatchedWritableRearPortTemplateRequest) SetDeviceType(v BulkConsolePortTemplateRequestDeviceType) {
+// SetDeviceType gets a reference to the given NullableDeviceTypeRef and assigns it to the DeviceType field.
+func (o *PatchedWritableRearPortTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType.Set(&v)
 }
 
@@ -96,9 +96,9 @@ func (o *PatchedWritableRearPortTemplateRequest) UnsetDeviceType() {
 }
 
 // GetModuleType returns the ModuleType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableRearPortTemplateRequest) GetModuleType() BulkConsolePortTemplateRequestModuleType {
+func (o *PatchedWritableRearPortTemplateRequest) GetModuleType() ModuleTypeRef {
 	if o == nil || IsNil(o.ModuleType.Get()) {
-		var ret BulkConsolePortTemplateRequestModuleType
+		var ret ModuleTypeRef
 		return ret
 	}
 	return *o.ModuleType.Get()
@@ -107,7 +107,7 @@ func (o *PatchedWritableRearPortTemplateRequest) GetModuleType() BulkConsolePort
 // GetModuleTypeOk returns a tuple with the ModuleType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableRearPortTemplateRequest) GetModuleTypeOk() (*BulkConsolePortTemplateRequestModuleType, bool) {
+func (o *PatchedWritableRearPortTemplateRequest) GetModuleTypeOk() (*ModuleTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *PatchedWritableRearPortTemplateRequest) HasModuleType() bool {
 	return false
 }
 
-// SetModuleType gets a reference to the given NullableBulkConsolePortTemplateRequestModuleType and assigns it to the ModuleType field.
-func (o *PatchedWritableRearPortTemplateRequest) SetModuleType(v BulkConsolePortTemplateRequestModuleType) {
+// SetModuleType gets a reference to the given NullableModuleTypeRef and assigns it to the ModuleType field.
+func (o *PatchedWritableRearPortTemplateRequest) SetModuleType(v ModuleTypeRef) {
 	o.ModuleType.Set(&v)
 }
 
@@ -235,9 +235,9 @@ func (o *PatchedWritableRearPortTemplateRequest) SetType(v BulkFrontPortRequestT
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PatchedWritableRearPortTemplateRequest) GetColor() BriefModuleBayTypeColor {
+func (o *PatchedWritableRearPortTemplateRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -245,7 +245,7 @@ func (o *PatchedWritableRearPortTemplateRequest) GetColor() BriefModuleBayTypeCo
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableRearPortTemplateRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PatchedWritableRearPortTemplateRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -261,8 +261,8 @@ func (o *PatchedWritableRearPortTemplateRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PatchedWritableRearPortTemplateRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PatchedWritableRearPortTemplateRequest) SetColor(v string) {
 	o.Color = &v
 }
 

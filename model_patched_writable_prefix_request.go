@@ -19,23 +19,23 @@ var _ MappedNullable = &PatchedWritablePrefixRequest{}
 
 // PatchedWritablePrefixRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritablePrefixRequest struct {
-	Prefix    *string                                  `json:"prefix,omitempty"`
-	Vrf       NullableBulkIPAddressRequestVrf          `json:"vrf,omitempty"`
-	ScopeType NullableString                           `json:"scope_type,omitempty"`
-	ScopeId   NullableInt64                            `json:"scope_id,omitempty"`
-	Tenant    NullableASNRangeRequestTenant            `json:"tenant,omitempty"`
-	Vlan      NullableBulkInterfaceRequestUntaggedVlan `json:"vlan,omitempty"`
-	Status    *PatchedWritablePrefixRequestStatus      `json:"status,omitempty"`
-	Role      NullableASNRequestRole                   `json:"role,omitempty"`
+	Prefix    *string                             `json:"prefix,omitempty"`
+	Vrf       NullableVRFRef                      `json:"vrf,omitempty"`
+	ScopeType NullableString                      `json:"scope_type,omitempty"`
+	ScopeId   NullableInt64                       `json:"scope_id,omitempty"`
+	Tenant    NullableTenantRef                   `json:"tenant,omitempty"`
+	Vlan      NullableVLANRef                     `json:"vlan,omitempty"`
+	Status    *PatchedWritablePrefixRequestStatus `json:"status,omitempty"`
+	Role      NullableRoleRef                     `json:"role,omitempty"`
 	// All IP addresses within this prefix are considered usable
 	IsPool *bool `json:"is_pool,omitempty"`
 	// Treat as fully utilized
-	MarkUtilized         *bool                        `json:"mark_utilized,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	MarkUtilized         *bool                  `json:"mark_utilized,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -91,9 +91,9 @@ func (o *PatchedWritablePrefixRequest) SetPrefix(v string) {
 }
 
 // GetVrf returns the Vrf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritablePrefixRequest) GetVrf() BulkIPAddressRequestVrf {
+func (o *PatchedWritablePrefixRequest) GetVrf() VRFRef {
 	if o == nil || IsNil(o.Vrf.Get()) {
-		var ret BulkIPAddressRequestVrf
+		var ret VRFRef
 		return ret
 	}
 	return *o.Vrf.Get()
@@ -102,7 +102,7 @@ func (o *PatchedWritablePrefixRequest) GetVrf() BulkIPAddressRequestVrf {
 // GetVrfOk returns a tuple with the Vrf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritablePrefixRequest) GetVrfOk() (*BulkIPAddressRequestVrf, bool) {
+func (o *PatchedWritablePrefixRequest) GetVrfOk() (*VRFRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,8 +118,8 @@ func (o *PatchedWritablePrefixRequest) HasVrf() bool {
 	return false
 }
 
-// SetVrf gets a reference to the given NullableBulkIPAddressRequestVrf and assigns it to the Vrf field.
-func (o *PatchedWritablePrefixRequest) SetVrf(v BulkIPAddressRequestVrf) {
+// SetVrf gets a reference to the given NullableVRFRef and assigns it to the Vrf field.
+func (o *PatchedWritablePrefixRequest) SetVrf(v VRFRef) {
 	o.Vrf.Set(&v)
 }
 
@@ -220,9 +220,9 @@ func (o *PatchedWritablePrefixRequest) UnsetScopeId() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritablePrefixRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedWritablePrefixRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -231,7 +231,7 @@ func (o *PatchedWritablePrefixRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritablePrefixRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedWritablePrefixRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -247,8 +247,8 @@ func (o *PatchedWritablePrefixRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedWritablePrefixRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedWritablePrefixRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -263,9 +263,9 @@ func (o *PatchedWritablePrefixRequest) UnsetTenant() {
 }
 
 // GetVlan returns the Vlan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritablePrefixRequest) GetVlan() BulkInterfaceRequestUntaggedVlan {
+func (o *PatchedWritablePrefixRequest) GetVlan() VLANRef {
 	if o == nil || IsNil(o.Vlan.Get()) {
-		var ret BulkInterfaceRequestUntaggedVlan
+		var ret VLANRef
 		return ret
 	}
 	return *o.Vlan.Get()
@@ -274,7 +274,7 @@ func (o *PatchedWritablePrefixRequest) GetVlan() BulkInterfaceRequestUntaggedVla
 // GetVlanOk returns a tuple with the Vlan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritablePrefixRequest) GetVlanOk() (*BulkInterfaceRequestUntaggedVlan, bool) {
+func (o *PatchedWritablePrefixRequest) GetVlanOk() (*VLANRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -290,8 +290,8 @@ func (o *PatchedWritablePrefixRequest) HasVlan() bool {
 	return false
 }
 
-// SetVlan gets a reference to the given NullableBulkInterfaceRequestUntaggedVlan and assigns it to the Vlan field.
-func (o *PatchedWritablePrefixRequest) SetVlan(v BulkInterfaceRequestUntaggedVlan) {
+// SetVlan gets a reference to the given NullableVLANRef and assigns it to the Vlan field.
+func (o *PatchedWritablePrefixRequest) SetVlan(v VLANRef) {
 	o.Vlan.Set(&v)
 }
 
@@ -338,9 +338,9 @@ func (o *PatchedWritablePrefixRequest) SetStatus(v PatchedWritablePrefixRequestS
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritablePrefixRequest) GetRole() ASNRequestRole {
+func (o *PatchedWritablePrefixRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -349,7 +349,7 @@ func (o *PatchedWritablePrefixRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritablePrefixRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *PatchedWritablePrefixRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -365,8 +365,8 @@ func (o *PatchedWritablePrefixRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *PatchedWritablePrefixRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *PatchedWritablePrefixRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -477,9 +477,9 @@ func (o *PatchedWritablePrefixRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritablePrefixRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritablePrefixRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -488,7 +488,7 @@ func (o *PatchedWritablePrefixRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritablePrefixRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritablePrefixRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -504,8 +504,8 @@ func (o *PatchedWritablePrefixRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritablePrefixRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritablePrefixRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -55,10 +55,10 @@ type PatchedWritableCustomFieldRequest struct {
 	// Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
 	ValidationRegex *string `json:"validation_regex,omitempty"`
 	// A JSON schema definition for validating the custom field value
-	ValidationSchema     interface{}                             `json:"validation_schema,omitempty"`
-	ChoiceSet            NullableBulkCustomFieldRequestChoiceSet `json:"choice_set,omitempty"`
-	Owner                NullableASNRangeRequestOwner            `json:"owner,omitempty"`
-	Comments             *string                                 `json:"comments,omitempty"`
+	ValidationSchema     interface{}                     `json:"validation_schema,omitempty"`
+	ChoiceSet            NullableCustomFieldChoiceSetRef `json:"choice_set,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
+	Comments             *string                         `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -822,9 +822,9 @@ func (o *PatchedWritableCustomFieldRequest) SetValidationSchema(v interface{}) {
 }
 
 // GetChoiceSet returns the ChoiceSet field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCustomFieldRequest) GetChoiceSet() BulkCustomFieldRequestChoiceSet {
+func (o *PatchedWritableCustomFieldRequest) GetChoiceSet() CustomFieldChoiceSetRef {
 	if o == nil || IsNil(o.ChoiceSet.Get()) {
-		var ret BulkCustomFieldRequestChoiceSet
+		var ret CustomFieldChoiceSetRef
 		return ret
 	}
 	return *o.ChoiceSet.Get()
@@ -833,7 +833,7 @@ func (o *PatchedWritableCustomFieldRequest) GetChoiceSet() BulkCustomFieldReques
 // GetChoiceSetOk returns a tuple with the ChoiceSet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCustomFieldRequest) GetChoiceSetOk() (*BulkCustomFieldRequestChoiceSet, bool) {
+func (o *PatchedWritableCustomFieldRequest) GetChoiceSetOk() (*CustomFieldChoiceSetRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -849,8 +849,8 @@ func (o *PatchedWritableCustomFieldRequest) HasChoiceSet() bool {
 	return false
 }
 
-// SetChoiceSet gets a reference to the given NullableBulkCustomFieldRequestChoiceSet and assigns it to the ChoiceSet field.
-func (o *PatchedWritableCustomFieldRequest) SetChoiceSet(v BulkCustomFieldRequestChoiceSet) {
+// SetChoiceSet gets a reference to the given NullableCustomFieldChoiceSetRef and assigns it to the ChoiceSet field.
+func (o *PatchedWritableCustomFieldRequest) SetChoiceSet(v CustomFieldChoiceSetRef) {
 	o.ChoiceSet.Set(&v)
 }
 
@@ -865,9 +865,9 @@ func (o *PatchedWritableCustomFieldRequest) UnsetChoiceSet() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCustomFieldRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableCustomFieldRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -876,7 +876,7 @@ func (o *PatchedWritableCustomFieldRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCustomFieldRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableCustomFieldRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -892,8 +892,8 @@ func (o *PatchedWritableCustomFieldRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableCustomFieldRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableCustomFieldRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

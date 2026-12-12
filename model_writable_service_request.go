@@ -25,13 +25,13 @@ type WritableServiceRequest struct {
 	PortMappings     []string                           `json:"port_mappings,omitempty"`
 	Protocol         NullableBulkServiceRequestProtocol `json:"protocol,omitempty"`
 	// Deprecated; use port_mappings. Reported only for single-protocol services.
-	Ports                []int32                      `json:"ports,omitempty"`
-	Ipaddresses          []int64                      `json:"ipaddresses,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Ports                []int32                `json:"ports,omitempty"`
+	Ipaddresses          []int64                `json:"ipaddresses,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -302,9 +302,9 @@ func (o *WritableServiceRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableServiceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableServiceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -313,7 +313,7 @@ func (o *WritableServiceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableServiceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableServiceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -329,8 +329,8 @@ func (o *WritableServiceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableServiceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableServiceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

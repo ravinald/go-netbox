@@ -56,10 +56,10 @@ type BulkCustomFieldRequest struct {
 	// Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
 	ValidationRegex *string `json:"validation_regex,omitempty"`
 	// A JSON schema definition for validating the custom field value
-	ValidationSchema     interface{}                             `json:"validation_schema,omitempty"`
-	ChoiceSet            NullableBulkCustomFieldRequestChoiceSet `json:"choice_set,omitempty"`
-	Owner                NullableASNRangeRequestOwner            `json:"owner,omitempty"`
-	Comments             *string                                 `json:"comments,omitempty"`
+	ValidationSchema     interface{}                     `json:"validation_schema,omitempty"`
+	ChoiceSet            NullableCustomFieldChoiceSetRef `json:"choice_set,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
+	Comments             *string                         `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -827,9 +827,9 @@ func (o *BulkCustomFieldRequest) SetValidationSchema(v interface{}) {
 }
 
 // GetChoiceSet returns the ChoiceSet field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCustomFieldRequest) GetChoiceSet() BulkCustomFieldRequestChoiceSet {
+func (o *BulkCustomFieldRequest) GetChoiceSet() CustomFieldChoiceSetRef {
 	if o == nil || IsNil(o.ChoiceSet.Get()) {
-		var ret BulkCustomFieldRequestChoiceSet
+		var ret CustomFieldChoiceSetRef
 		return ret
 	}
 	return *o.ChoiceSet.Get()
@@ -838,7 +838,7 @@ func (o *BulkCustomFieldRequest) GetChoiceSet() BulkCustomFieldRequestChoiceSet 
 // GetChoiceSetOk returns a tuple with the ChoiceSet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCustomFieldRequest) GetChoiceSetOk() (*BulkCustomFieldRequestChoiceSet, bool) {
+func (o *BulkCustomFieldRequest) GetChoiceSetOk() (*CustomFieldChoiceSetRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -854,8 +854,8 @@ func (o *BulkCustomFieldRequest) HasChoiceSet() bool {
 	return false
 }
 
-// SetChoiceSet gets a reference to the given NullableBulkCustomFieldRequestChoiceSet and assigns it to the ChoiceSet field.
-func (o *BulkCustomFieldRequest) SetChoiceSet(v BulkCustomFieldRequestChoiceSet) {
+// SetChoiceSet gets a reference to the given NullableCustomFieldChoiceSetRef and assigns it to the ChoiceSet field.
+func (o *BulkCustomFieldRequest) SetChoiceSet(v CustomFieldChoiceSetRef) {
 	o.ChoiceSet.Set(&v)
 }
 
@@ -870,9 +870,9 @@ func (o *BulkCustomFieldRequest) UnsetChoiceSet() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCustomFieldRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkCustomFieldRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -881,7 +881,7 @@ func (o *BulkCustomFieldRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCustomFieldRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkCustomFieldRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -897,8 +897,8 @@ func (o *BulkCustomFieldRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkCustomFieldRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkCustomFieldRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

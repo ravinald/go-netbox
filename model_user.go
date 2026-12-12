@@ -25,10 +25,10 @@ type User struct {
 	DisplayUrl *string `json:"display_url,omitempty"`
 	Display    string  `json:"display"`
 	// Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
-	Username  string        `json:"username" validate:"regexp=^[\\\\w.@+-]+$"`
-	FirstName *string       `json:"first_name,omitempty"`
-	LastName  *string       `json:"last_name,omitempty"`
-	Email     *EmailAddress `json:"email,omitempty"`
+	Username  string  `json:"username" validate:"regexp=^[\\\\w.@+-]+$"`
+	FirstName *string `json:"first_name,omitempty"`
+	LastName  *string `json:"last_name,omitempty"`
+	Email     *string `json:"email,omitempty"`
 	// Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
 	IsActive             *bool                   `json:"is_active,omitempty"`
 	DateJoined           *time.Time              `json:"date_joined,omitempty"`
@@ -254,9 +254,9 @@ func (o *User) SetLastName(v string) {
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *User) GetEmail() EmailAddress {
+func (o *User) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret EmailAddress
+		var ret string
 		return ret
 	}
 	return *o.Email
@@ -264,7 +264,7 @@ func (o *User) GetEmail() EmailAddress {
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *User) GetEmailOk() (*EmailAddress, bool) {
+func (o *User) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
 		return nil, false
 	}
@@ -280,8 +280,8 @@ func (o *User) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given EmailAddress and assigns it to the Email field.
-func (o *User) SetEmail(v EmailAddress) {
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *User) SetEmail(v string) {
 	o.Email = &v
 }
 

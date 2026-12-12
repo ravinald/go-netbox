@@ -19,18 +19,18 @@ var _ MappedNullable = &WritableVLANRequest{}
 
 // WritableVLANRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableVLANRequest struct {
-	Site  NullableBulkVLANRequestSite  `json:"site,omitempty"`
-	Group NullableBulkVLANRequestGroup `json:"group,omitempty"`
+	Site  NullableSiteRef      `json:"site,omitempty"`
+	Group NullableVLANGroupRef `json:"group,omitempty"`
 	// Numeric VLAN ID (1-4094)
 	Vid                  int32                             `json:"vid"`
 	Name                 string                            `json:"name"`
-	Tenant               NullableASNRangeRequestTenant     `json:"tenant,omitempty"`
+	Tenant               NullableTenantRef                 `json:"tenant,omitempty"`
 	Status               *PatchedWritableVLANRequestStatus `json:"status,omitempty"`
-	Role                 NullableASNRequestRole            `json:"role,omitempty"`
+	Role                 NullableRoleRef                   `json:"role,omitempty"`
 	Description          *string                           `json:"description,omitempty"`
 	QinqRole             NullableQInQRole                  `json:"qinq_role,omitempty"`
 	QinqSvlan            NullableInt64                     `json:"qinq_svlan,omitempty"`
-	Owner                NullableASNRangeRequestOwner      `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                  `json:"owner,omitempty"`
 	Comments             *string                           `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
@@ -59,9 +59,9 @@ func NewWritableVLANRequestWithDefaults() *WritableVLANRequest {
 }
 
 // GetSite returns the Site field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableVLANRequest) GetSite() BulkVLANRequestSite {
+func (o *WritableVLANRequest) GetSite() SiteRef {
 	if o == nil || IsNil(o.Site.Get()) {
-		var ret BulkVLANRequestSite
+		var ret SiteRef
 		return ret
 	}
 	return *o.Site.Get()
@@ -70,7 +70,7 @@ func (o *WritableVLANRequest) GetSite() BulkVLANRequestSite {
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableVLANRequest) GetSiteOk() (*BulkVLANRequestSite, bool) {
+func (o *WritableVLANRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,8 +86,8 @@ func (o *WritableVLANRequest) HasSite() bool {
 	return false
 }
 
-// SetSite gets a reference to the given NullableBulkVLANRequestSite and assigns it to the Site field.
-func (o *WritableVLANRequest) SetSite(v BulkVLANRequestSite) {
+// SetSite gets a reference to the given NullableSiteRef and assigns it to the Site field.
+func (o *WritableVLANRequest) SetSite(v SiteRef) {
 	o.Site.Set(&v)
 }
 
@@ -102,9 +102,9 @@ func (o *WritableVLANRequest) UnsetSite() {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableVLANRequest) GetGroup() BulkVLANRequestGroup {
+func (o *WritableVLANRequest) GetGroup() VLANGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkVLANRequestGroup
+		var ret VLANGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -113,7 +113,7 @@ func (o *WritableVLANRequest) GetGroup() BulkVLANRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableVLANRequest) GetGroupOk() (*BulkVLANRequestGroup, bool) {
+func (o *WritableVLANRequest) GetGroupOk() (*VLANGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *WritableVLANRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkVLANRequestGroup and assigns it to the Group field.
-func (o *WritableVLANRequest) SetGroup(v BulkVLANRequestGroup) {
+// SetGroup gets a reference to the given NullableVLANGroupRef and assigns it to the Group field.
+func (o *WritableVLANRequest) SetGroup(v VLANGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -193,9 +193,9 @@ func (o *WritableVLANRequest) SetName(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableVLANRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableVLANRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -204,7 +204,7 @@ func (o *WritableVLANRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableVLANRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableVLANRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,8 +220,8 @@ func (o *WritableVLANRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableVLANRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableVLANRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -268,9 +268,9 @@ func (o *WritableVLANRequest) SetStatus(v PatchedWritableVLANRequestStatus) {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableVLANRequest) GetRole() ASNRequestRole {
+func (o *WritableVLANRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -279,7 +279,7 @@ func (o *WritableVLANRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableVLANRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *WritableVLANRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -295,8 +295,8 @@ func (o *WritableVLANRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *WritableVLANRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *WritableVLANRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -429,9 +429,9 @@ func (o *WritableVLANRequest) UnsetQinqSvlan() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableVLANRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableVLANRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -440,7 +440,7 @@ func (o *WritableVLANRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableVLANRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableVLANRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -456,8 +456,8 @@ func (o *WritableVLANRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableVLANRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableVLANRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

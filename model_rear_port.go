@@ -28,12 +28,12 @@ type RearPort struct {
 	Module     NullableBriefModule `json:"module,omitempty"`
 	Name       string              `json:"name"`
 	// Physical label
-	Label       *string                  `json:"label,omitempty"`
-	Type        FrontPortType            `json:"type"`
-	Color       *BriefModuleBayTypeColor `json:"color,omitempty"`
-	Positions   *int32                   `json:"positions,omitempty"`
-	FrontPorts  []RearPortMapping        `json:"front_ports,omitempty"`
-	Description *string                  `json:"description,omitempty"`
+	Label       *string           `json:"label,omitempty"`
+	Type        FrontPortType     `json:"type"`
+	Color       *string           `json:"color,omitempty"`
+	Positions   *int32            `json:"positions,omitempty"`
+	FrontPorts  []RearPortMapping `json:"front_ports,omitempty"`
+	Description *string           `json:"description,omitempty"`
 	// Treat as if a cable is connected
 	MarkConnected *bool                              `json:"mark_connected,omitempty"`
 	Cable         NullableBriefCable                 `json:"cable,omitempty"`
@@ -329,9 +329,9 @@ func (o *RearPort) SetType(v FrontPortType) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *RearPort) GetColor() BriefModuleBayTypeColor {
+func (o *RearPort) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -339,7 +339,7 @@ func (o *RearPort) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RearPort) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *RearPort) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -355,8 +355,8 @@ func (o *RearPort) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *RearPort) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *RearPort) SetColor(v string) {
 	o.Color = &v
 }
 

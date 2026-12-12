@@ -31,8 +31,8 @@ type PatchedCustomLinkRequest struct {
 	GroupName   *string                           `json:"group_name,omitempty"`
 	ButtonClass *BulkCustomLinkRequestButtonClass `json:"button_class,omitempty"`
 	// Force link to open in a new window
-	NewWindow            *bool                        `json:"new_window,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	NewWindow            *bool            `json:"new_window,omitempty"`
+	Owner                NullableOwnerRef `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -344,9 +344,9 @@ func (o *PatchedCustomLinkRequest) SetNewWindow(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedCustomLinkRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedCustomLinkRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -355,7 +355,7 @@ func (o *PatchedCustomLinkRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedCustomLinkRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedCustomLinkRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -371,8 +371,8 @@ func (o *PatchedCustomLinkRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedCustomLinkRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedCustomLinkRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

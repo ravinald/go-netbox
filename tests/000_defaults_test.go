@@ -108,7 +108,7 @@ func HGetDefaults(t *testing.T, client *netbox.APIClient) *Defaults {
 	deviceType := netbox.WritableDeviceTypeRequest{
 		Model:        deviceTypeName + randString(4),
 		Slug:         deviceTypeName + randString(4),
-		Manufacturer: netbox.BriefDeviceTypeRequestManufacturer{Int64: &newManufacturer.Id},
+		Manufacturer: netbox.ManufacturerRef{Int64: &newManufacturer.Id},
 	}
 
 	newDeviceType, res, err := client.DcimAPI.DcimDeviceTypesCreate(context.Background()).WritableDeviceTypeRequest(deviceType).Execute()
@@ -120,9 +120,9 @@ func HGetDefaults(t *testing.T, client *netbox.APIClient) *Defaults {
 
 	device := netbox.WritableDeviceRequest{
 		Name:       *netbox.NewNullableString(&name),
-		Role:       netbox.BulkDeviceRequestRole{Int64: &newDeviceRole.Id},
-		Site:       netbox.BulkCoolingSourceRequestSite{Int64: &newSite.Id},
-		DeviceType: netbox.BulkDeviceBayTemplateRequestDeviceType{Int64: &newDeviceType.Id},
+		Role:       netbox.DeviceRoleRef{Int64: &newDeviceRole.Id},
+		Site:       netbox.SiteRef{Int64: &newSite.Id},
+		DeviceType: netbox.DeviceTypeRef{Int64: &newDeviceType.Id},
 	}
 
 	newDevice, res, err := client.DcimAPI.DcimDevicesCreate(context.Background()).WritableDeviceRequest(device).Execute()

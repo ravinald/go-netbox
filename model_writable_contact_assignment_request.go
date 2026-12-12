@@ -21,8 +21,8 @@ var _ MappedNullable = &WritableContactAssignmentRequest{}
 type WritableContactAssignmentRequest struct {
 	ObjectType           string                                                       `json:"object_type"`
 	ObjectId             int64                                                        `json:"object_id"`
-	Contact              BulkContactAssignmentRequestContact                          `json:"contact"`
-	Role                 NullableBulkContactAssignmentRequestRole                     `json:"role,omitempty"`
+	Contact              ContactRef                                                   `json:"contact"`
+	Role                 NullableContactRoleRef                                       `json:"role,omitempty"`
 	Priority             NullablePatchedWritableCircuitGroupAssignmentRequestPriority `json:"priority,omitempty"`
 	Tags                 []NestedTagRequest                                           `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                                       `json:"custom_fields,omitempty"`
@@ -35,7 +35,7 @@ type _WritableContactAssignmentRequest WritableContactAssignmentRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableContactAssignmentRequest(objectType string, objectId int64, contact BulkContactAssignmentRequestContact) *WritableContactAssignmentRequest {
+func NewWritableContactAssignmentRequest(objectType string, objectId int64, contact ContactRef) *WritableContactAssignmentRequest {
 	this := WritableContactAssignmentRequest{}
 	this.ObjectType = objectType
 	this.ObjectId = objectId
@@ -100,9 +100,9 @@ func (o *WritableContactAssignmentRequest) SetObjectId(v int64) {
 }
 
 // GetContact returns the Contact field value
-func (o *WritableContactAssignmentRequest) GetContact() BulkContactAssignmentRequestContact {
+func (o *WritableContactAssignmentRequest) GetContact() ContactRef {
 	if o == nil {
-		var ret BulkContactAssignmentRequestContact
+		var ret ContactRef
 		return ret
 	}
 
@@ -111,7 +111,7 @@ func (o *WritableContactAssignmentRequest) GetContact() BulkContactAssignmentReq
 
 // GetContactOk returns a tuple with the Contact field value
 // and a boolean to check if the value has been set.
-func (o *WritableContactAssignmentRequest) GetContactOk() (*BulkContactAssignmentRequestContact, bool) {
+func (o *WritableContactAssignmentRequest) GetContactOk() (*ContactRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -119,14 +119,14 @@ func (o *WritableContactAssignmentRequest) GetContactOk() (*BulkContactAssignmen
 }
 
 // SetContact sets field value
-func (o *WritableContactAssignmentRequest) SetContact(v BulkContactAssignmentRequestContact) {
+func (o *WritableContactAssignmentRequest) SetContact(v ContactRef) {
 	o.Contact = v
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableContactAssignmentRequest) GetRole() BulkContactAssignmentRequestRole {
+func (o *WritableContactAssignmentRequest) GetRole() ContactRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkContactAssignmentRequestRole
+		var ret ContactRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -135,7 +135,7 @@ func (o *WritableContactAssignmentRequest) GetRole() BulkContactAssignmentReques
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableContactAssignmentRequest) GetRoleOk() (*BulkContactAssignmentRequestRole, bool) {
+func (o *WritableContactAssignmentRequest) GetRoleOk() (*ContactRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -151,8 +151,8 @@ func (o *WritableContactAssignmentRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkContactAssignmentRequestRole and assigns it to the Role field.
-func (o *WritableContactAssignmentRequest) SetRole(v BulkContactAssignmentRequestRole) {
+// SetRole gets a reference to the given NullableContactRoleRef and assigns it to the Role field.
+func (o *WritableContactAssignmentRequest) SetRole(v ContactRoleRef) {
 	o.Role.Set(&v)
 }
 

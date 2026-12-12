@@ -19,12 +19,12 @@ var _ MappedNullable = &RackTypeRequest{}
 
 // RackTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type RackTypeRequest struct {
-	Manufacturer BriefDeviceTypeRequestManufacturer `json:"manufacturer"`
-	Model        string                             `json:"model"`
-	Slug         string                             `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description  *string                            `json:"description,omitempty"`
-	FormFactor   BulkRackTypeRequestFormFactor      `json:"form_factor"`
-	Width        *BulkRackRequestWidth              `json:"width,omitempty"`
+	Manufacturer ManufacturerRef               `json:"manufacturer"`
+	Model        string                        `json:"model"`
+	Slug         string                        `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description  *string                       `json:"description,omitempty"`
+	FormFactor   BulkRackTypeRequestFormFactor `json:"form_factor"`
+	Width        *BulkRackRequestWidth         `json:"width,omitempty"`
 	// Height in rack units
 	UHeight *int32 `json:"u_height,omitempty"`
 	// Starting unit for rack
@@ -46,11 +46,11 @@ type RackTypeRequest struct {
 	MountingDepth     NullableInt32                            `json:"mounting_depth,omitempty"`
 	CoolingCapability NullableBulkRackRequestCoolingCapability `json:"cooling_capability,omitempty"`
 	// Cooling capacity (kW)
-	CoolingCapacity      NullableFloat64              `json:"cooling_capacity,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	CoolingCapacity      NullableFloat64        `json:"cooling_capacity,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -60,7 +60,7 @@ type _RackTypeRequest RackTypeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRackTypeRequest(manufacturer BriefDeviceTypeRequestManufacturer, model string, slug string, formFactor BulkRackTypeRequestFormFactor) *RackTypeRequest {
+func NewRackTypeRequest(manufacturer ManufacturerRef, model string, slug string, formFactor BulkRackTypeRequestFormFactor) *RackTypeRequest {
 	this := RackTypeRequest{}
 	this.Manufacturer = manufacturer
 	this.Model = model
@@ -78,9 +78,9 @@ func NewRackTypeRequestWithDefaults() *RackTypeRequest {
 }
 
 // GetManufacturer returns the Manufacturer field value
-func (o *RackTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *RackTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 
@@ -89,7 +89,7 @@ func (o *RackTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value
 // and a boolean to check if the value has been set.
-func (o *RackTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *RackTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -97,7 +97,7 @@ func (o *RackTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufactur
 }
 
 // SetManufacturer sets field value
-func (o *RackTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+func (o *RackTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = v
 }
 
@@ -764,9 +764,9 @@ func (o *RackTypeRequest) UnsetCoolingCapacity() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *RackTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *RackTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -775,7 +775,7 @@ func (o *RackTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RackTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *RackTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -791,8 +791,8 @@ func (o *RackTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *RackTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *RackTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -22,8 +22,8 @@ type PatchedBulkContactAssignmentRequest struct {
 	Id                   int64                                               `json:"id"`
 	ObjectType           *string                                             `json:"object_type,omitempty"`
 	ObjectId             *int64                                              `json:"object_id,omitempty"`
-	Contact              *BulkContactAssignmentRequestContact                `json:"contact,omitempty"`
-	Role                 NullableBulkContactAssignmentRequestRole            `json:"role,omitempty"`
+	Contact              *ContactRef                                         `json:"contact,omitempty"`
+	Role                 NullableContactRoleRef                              `json:"role,omitempty"`
 	Priority             *BriefCircuitGroupAssignmentSerializerPriorityValue `json:"priority,omitempty"`
 	Tags                 []NestedTagRequest                                  `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                              `json:"custom_fields,omitempty"`
@@ -139,9 +139,9 @@ func (o *PatchedBulkContactAssignmentRequest) SetObjectId(v int64) {
 }
 
 // GetContact returns the Contact field value if set, zero value otherwise.
-func (o *PatchedBulkContactAssignmentRequest) GetContact() BulkContactAssignmentRequestContact {
+func (o *PatchedBulkContactAssignmentRequest) GetContact() ContactRef {
 	if o == nil || IsNil(o.Contact) {
-		var ret BulkContactAssignmentRequestContact
+		var ret ContactRef
 		return ret
 	}
 	return *o.Contact
@@ -149,7 +149,7 @@ func (o *PatchedBulkContactAssignmentRequest) GetContact() BulkContactAssignment
 
 // GetContactOk returns a tuple with the Contact field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkContactAssignmentRequest) GetContactOk() (*BulkContactAssignmentRequestContact, bool) {
+func (o *PatchedBulkContactAssignmentRequest) GetContactOk() (*ContactRef, bool) {
 	if o == nil || IsNil(o.Contact) {
 		return nil, false
 	}
@@ -165,15 +165,15 @@ func (o *PatchedBulkContactAssignmentRequest) HasContact() bool {
 	return false
 }
 
-// SetContact gets a reference to the given BulkContactAssignmentRequestContact and assigns it to the Contact field.
-func (o *PatchedBulkContactAssignmentRequest) SetContact(v BulkContactAssignmentRequestContact) {
+// SetContact gets a reference to the given ContactRef and assigns it to the Contact field.
+func (o *PatchedBulkContactAssignmentRequest) SetContact(v ContactRef) {
 	o.Contact = &v
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkContactAssignmentRequest) GetRole() BulkContactAssignmentRequestRole {
+func (o *PatchedBulkContactAssignmentRequest) GetRole() ContactRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkContactAssignmentRequestRole
+		var ret ContactRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -182,7 +182,7 @@ func (o *PatchedBulkContactAssignmentRequest) GetRole() BulkContactAssignmentReq
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkContactAssignmentRequest) GetRoleOk() (*BulkContactAssignmentRequestRole, bool) {
+func (o *PatchedBulkContactAssignmentRequest) GetRoleOk() (*ContactRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -198,8 +198,8 @@ func (o *PatchedBulkContactAssignmentRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkContactAssignmentRequestRole and assigns it to the Role field.
-func (o *PatchedBulkContactAssignmentRequest) SetRole(v BulkContactAssignmentRequestRole) {
+// SetRole gets a reference to the given NullableContactRoleRef and assigns it to the Role field.
+func (o *PatchedBulkContactAssignmentRequest) SetRole(v ContactRoleRef) {
 	o.Role.Set(&v)
 }
 

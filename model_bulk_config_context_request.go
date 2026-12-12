@@ -19,28 +19,28 @@ var _ MappedNullable = &BulkConfigContextRequest{}
 
 // BulkConfigContextRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BulkConfigContextRequest struct {
-	Id                   int64                                      `json:"id"`
-	Name                 string                                     `json:"name"`
-	Weight               *int32                                     `json:"weight,omitempty"`
-	Profile              NullableBulkConfigContextRequestProfile    `json:"profile,omitempty"`
-	Description          *string                                    `json:"description,omitempty"`
-	IsActive             *bool                                      `json:"is_active,omitempty"`
-	Regions              []int64                                    `json:"regions,omitempty"`
-	SiteGroups           []int64                                    `json:"site_groups,omitempty"`
-	Sites                []int64                                    `json:"sites,omitempty"`
-	Locations            []int64                                    `json:"locations,omitempty"`
-	DeviceTypes          []int64                                    `json:"device_types,omitempty"`
-	Roles                []int64                                    `json:"roles,omitempty"`
-	Platforms            []int64                                    `json:"platforms,omitempty"`
-	ClusterTypes         []int64                                    `json:"cluster_types,omitempty"`
-	ClusterGroups        []int64                                    `json:"cluster_groups,omitempty"`
-	Clusters             []int64                                    `json:"clusters,omitempty"`
-	TenantGroups         []int64                                    `json:"tenant_groups,omitempty"`
-	Tenants              []int64                                    `json:"tenants,omitempty"`
-	Owner                NullableASNRangeRequestOwner               `json:"owner,omitempty"`
-	Tags                 []string                                   `json:"tags,omitempty"`
-	DataSource           *BulkConfigContextProfileRequestDataSource `json:"data_source,omitempty"`
-	Data                 interface{}                                `json:"data"`
+	Id                   int64                           `json:"id"`
+	Name                 string                          `json:"name"`
+	Weight               *int32                          `json:"weight,omitempty"`
+	Profile              NullableConfigContextProfileRef `json:"profile,omitempty"`
+	Description          *string                         `json:"description,omitempty"`
+	IsActive             *bool                           `json:"is_active,omitempty"`
+	Regions              []int64                         `json:"regions,omitempty"`
+	SiteGroups           []int64                         `json:"site_groups,omitempty"`
+	Sites                []int64                         `json:"sites,omitempty"`
+	Locations            []int64                         `json:"locations,omitempty"`
+	DeviceTypes          []int64                         `json:"device_types,omitempty"`
+	Roles                []int64                         `json:"roles,omitempty"`
+	Platforms            []int64                         `json:"platforms,omitempty"`
+	ClusterTypes         []int64                         `json:"cluster_types,omitempty"`
+	ClusterGroups        []int64                         `json:"cluster_groups,omitempty"`
+	Clusters             []int64                         `json:"clusters,omitempty"`
+	TenantGroups         []int64                         `json:"tenant_groups,omitempty"`
+	Tenants              []int64                         `json:"tenants,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
+	Tags                 []string                        `json:"tags,omitempty"`
+	DataSource           *DataSourceRef                  `json:"data_source,omitempty"`
+	Data                 interface{}                     `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,9 +147,9 @@ func (o *BulkConfigContextRequest) SetWeight(v int32) {
 }
 
 // GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkConfigContextRequest) GetProfile() BulkConfigContextRequestProfile {
+func (o *BulkConfigContextRequest) GetProfile() ConfigContextProfileRef {
 	if o == nil || IsNil(o.Profile.Get()) {
-		var ret BulkConfigContextRequestProfile
+		var ret ConfigContextProfileRef
 		return ret
 	}
 	return *o.Profile.Get()
@@ -158,7 +158,7 @@ func (o *BulkConfigContextRequest) GetProfile() BulkConfigContextRequestProfile 
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkConfigContextRequest) GetProfileOk() (*BulkConfigContextRequestProfile, bool) {
+func (o *BulkConfigContextRequest) GetProfileOk() (*ConfigContextProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -174,8 +174,8 @@ func (o *BulkConfigContextRequest) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given NullableBulkConfigContextRequestProfile and assigns it to the Profile field.
-func (o *BulkConfigContextRequest) SetProfile(v BulkConfigContextRequestProfile) {
+// SetProfile gets a reference to the given NullableConfigContextProfileRef and assigns it to the Profile field.
+func (o *BulkConfigContextRequest) SetProfile(v ConfigContextProfileRef) {
 	o.Profile.Set(&v)
 }
 
@@ -638,9 +638,9 @@ func (o *BulkConfigContextRequest) SetTenants(v []int64) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkConfigContextRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkConfigContextRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -649,7 +649,7 @@ func (o *BulkConfigContextRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkConfigContextRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkConfigContextRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -665,8 +665,8 @@ func (o *BulkConfigContextRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkConfigContextRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkConfigContextRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -713,9 +713,9 @@ func (o *BulkConfigContextRequest) SetTags(v []string) {
 }
 
 // GetDataSource returns the DataSource field value if set, zero value otherwise.
-func (o *BulkConfigContextRequest) GetDataSource() BulkConfigContextProfileRequestDataSource {
+func (o *BulkConfigContextRequest) GetDataSource() DataSourceRef {
 	if o == nil || IsNil(o.DataSource) {
-		var ret BulkConfigContextProfileRequestDataSource
+		var ret DataSourceRef
 		return ret
 	}
 	return *o.DataSource
@@ -723,7 +723,7 @@ func (o *BulkConfigContextRequest) GetDataSource() BulkConfigContextProfileReque
 
 // GetDataSourceOk returns a tuple with the DataSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BulkConfigContextRequest) GetDataSourceOk() (*BulkConfigContextProfileRequestDataSource, bool) {
+func (o *BulkConfigContextRequest) GetDataSourceOk() (*DataSourceRef, bool) {
 	if o == nil || IsNil(o.DataSource) {
 		return nil, false
 	}
@@ -739,8 +739,8 @@ func (o *BulkConfigContextRequest) HasDataSource() bool {
 	return false
 }
 
-// SetDataSource gets a reference to the given BulkConfigContextProfileRequestDataSource and assigns it to the DataSource field.
-func (o *BulkConfigContextRequest) SetDataSource(v BulkConfigContextProfileRequestDataSource) {
+// SetDataSource gets a reference to the given DataSourceRef and assigns it to the DataSource field.
+func (o *BulkConfigContextRequest) SetDataSource(v DataSourceRef) {
 	o.DataSource = &v
 }
 

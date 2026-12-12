@@ -19,17 +19,17 @@ var _ MappedNullable = &WritableCoolingOutflowTemplateRequest{}
 
 // WritableCoolingOutflowTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type WritableCoolingOutflowTemplateRequest struct {
-	DeviceType NullableBulkConsolePortTemplateRequestDeviceType `json:"device_type,omitempty"`
-	ModuleType NullableBulkConsolePortTemplateRequestModuleType `json:"module_type,omitempty"`
+	DeviceType NullableDeviceTypeRef `json:"device_type,omitempty"`
+	ModuleType NullableModuleTypeRef `json:"module_type,omitempty"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name string `json:"name"`
 	// Physical label
-	Label                *string                                                `json:"label,omitempty"`
-	Type                 NullableBulkCoolingIntakeRequestType                   `json:"type,omitempty"`
-	Diameter             NullableFloat64                                        `json:"diameter,omitempty"`
-	DiameterUnit         NullableBulkCoolingIntakeRequestDiameterUnit           `json:"diameter_unit,omitempty"`
-	CoolingIntake        NullableBulkCoolingOutflowTemplateRequestCoolingIntake `json:"cooling_intake,omitempty"`
-	Description          *string                                                `json:"description,omitempty"`
+	Label                *string                                      `json:"label,omitempty"`
+	Type                 NullableBulkCoolingIntakeRequestType         `json:"type,omitempty"`
+	Diameter             NullableFloat64                              `json:"diameter,omitempty"`
+	DiameterUnit         NullableBulkCoolingIntakeRequestDiameterUnit `json:"diameter_unit,omitempty"`
+	CoolingIntake        NullableCoolingIntakeTemplateRef             `json:"cooling_intake,omitempty"`
+	Description          *string                                      `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -54,9 +54,9 @@ func NewWritableCoolingOutflowTemplateRequestWithDefaults() *WritableCoolingOutf
 }
 
 // GetDeviceType returns the DeviceType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableCoolingOutflowTemplateRequest) GetDeviceType() BulkConsolePortTemplateRequestDeviceType {
+func (o *WritableCoolingOutflowTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil || IsNil(o.DeviceType.Get()) {
-		var ret BulkConsolePortTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 	return *o.DeviceType.Get()
@@ -65,7 +65,7 @@ func (o *WritableCoolingOutflowTemplateRequest) GetDeviceType() BulkConsolePortT
 // GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableCoolingOutflowTemplateRequest) GetDeviceTypeOk() (*BulkConsolePortTemplateRequestDeviceType, bool) {
+func (o *WritableCoolingOutflowTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -81,8 +81,8 @@ func (o *WritableCoolingOutflowTemplateRequest) HasDeviceType() bool {
 	return false
 }
 
-// SetDeviceType gets a reference to the given NullableBulkConsolePortTemplateRequestDeviceType and assigns it to the DeviceType field.
-func (o *WritableCoolingOutflowTemplateRequest) SetDeviceType(v BulkConsolePortTemplateRequestDeviceType) {
+// SetDeviceType gets a reference to the given NullableDeviceTypeRef and assigns it to the DeviceType field.
+func (o *WritableCoolingOutflowTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType.Set(&v)
 }
 
@@ -97,9 +97,9 @@ func (o *WritableCoolingOutflowTemplateRequest) UnsetDeviceType() {
 }
 
 // GetModuleType returns the ModuleType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableCoolingOutflowTemplateRequest) GetModuleType() BulkConsolePortTemplateRequestModuleType {
+func (o *WritableCoolingOutflowTemplateRequest) GetModuleType() ModuleTypeRef {
 	if o == nil || IsNil(o.ModuleType.Get()) {
-		var ret BulkConsolePortTemplateRequestModuleType
+		var ret ModuleTypeRef
 		return ret
 	}
 	return *o.ModuleType.Get()
@@ -108,7 +108,7 @@ func (o *WritableCoolingOutflowTemplateRequest) GetModuleType() BulkConsolePortT
 // GetModuleTypeOk returns a tuple with the ModuleType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableCoolingOutflowTemplateRequest) GetModuleTypeOk() (*BulkConsolePortTemplateRequestModuleType, bool) {
+func (o *WritableCoolingOutflowTemplateRequest) GetModuleTypeOk() (*ModuleTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,8 +124,8 @@ func (o *WritableCoolingOutflowTemplateRequest) HasModuleType() bool {
 	return false
 }
 
-// SetModuleType gets a reference to the given NullableBulkConsolePortTemplateRequestModuleType and assigns it to the ModuleType field.
-func (o *WritableCoolingOutflowTemplateRequest) SetModuleType(v BulkConsolePortTemplateRequestModuleType) {
+// SetModuleType gets a reference to the given NullableModuleTypeRef and assigns it to the ModuleType field.
+func (o *WritableCoolingOutflowTemplateRequest) SetModuleType(v ModuleTypeRef) {
 	o.ModuleType.Set(&v)
 }
 
@@ -325,9 +325,9 @@ func (o *WritableCoolingOutflowTemplateRequest) UnsetDiameterUnit() {
 }
 
 // GetCoolingIntake returns the CoolingIntake field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableCoolingOutflowTemplateRequest) GetCoolingIntake() BulkCoolingOutflowTemplateRequestCoolingIntake {
+func (o *WritableCoolingOutflowTemplateRequest) GetCoolingIntake() CoolingIntakeTemplateRef {
 	if o == nil || IsNil(o.CoolingIntake.Get()) {
-		var ret BulkCoolingOutflowTemplateRequestCoolingIntake
+		var ret CoolingIntakeTemplateRef
 		return ret
 	}
 	return *o.CoolingIntake.Get()
@@ -336,7 +336,7 @@ func (o *WritableCoolingOutflowTemplateRequest) GetCoolingIntake() BulkCoolingOu
 // GetCoolingIntakeOk returns a tuple with the CoolingIntake field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableCoolingOutflowTemplateRequest) GetCoolingIntakeOk() (*BulkCoolingOutflowTemplateRequestCoolingIntake, bool) {
+func (o *WritableCoolingOutflowTemplateRequest) GetCoolingIntakeOk() (*CoolingIntakeTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -352,8 +352,8 @@ func (o *WritableCoolingOutflowTemplateRequest) HasCoolingIntake() bool {
 	return false
 }
 
-// SetCoolingIntake gets a reference to the given NullableBulkCoolingOutflowTemplateRequestCoolingIntake and assigns it to the CoolingIntake field.
-func (o *WritableCoolingOutflowTemplateRequest) SetCoolingIntake(v BulkCoolingOutflowTemplateRequestCoolingIntake) {
+// SetCoolingIntake gets a reference to the given NullableCoolingIntakeTemplateRef and assigns it to the CoolingIntake field.
+func (o *WritableCoolingOutflowTemplateRequest) SetCoolingIntake(v CoolingIntakeTemplateRef) {
 	o.CoolingIntake.Set(&v)
 }
 

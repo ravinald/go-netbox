@@ -19,9 +19,9 @@ var _ MappedNullable = &BriefPowerPortRequest{}
 
 // BriefPowerPortRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BriefPowerPortRequest struct {
-	Device               BriefCoolingIntakeRequestDevice `json:"device"`
-	Name                 string                          `json:"name"`
-	Description          *string                         `json:"description,omitempty"`
+	Device               DeviceRef `json:"device"`
+	Name                 string    `json:"name"`
+	Description          *string   `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _BriefPowerPortRequest BriefPowerPortRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefPowerPortRequest(device BriefCoolingIntakeRequestDevice, name string) *BriefPowerPortRequest {
+func NewBriefPowerPortRequest(device DeviceRef, name string) *BriefPowerPortRequest {
 	this := BriefPowerPortRequest{}
 	this.Device = device
 	this.Name = name
@@ -47,9 +47,9 @@ func NewBriefPowerPortRequestWithDefaults() *BriefPowerPortRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *BriefPowerPortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BriefPowerPortRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *BriefPowerPortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BriefPowerPortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BriefPowerPortRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *BriefPowerPortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice,
 }
 
 // SetDevice sets field value
-func (o *BriefPowerPortRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BriefPowerPortRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 

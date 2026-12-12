@@ -26,8 +26,8 @@ type BulkCustomFieldChoiceSetRequest struct {
 	ExtraChoices [][]interface{}                                              `json:"extra_choices"`
 	ChoiceColors *map[string]BulkCustomFieldChoiceSetRequestChoiceColorsValue `json:"choice_colors,omitempty"`
 	// Choices are automatically ordered alphabetically
-	OrderAlphabetically  *bool                        `json:"order_alphabetically,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	OrderAlphabetically  *bool            `json:"order_alphabetically,omitempty"`
+	Owner                NullableOwnerRef `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -265,9 +265,9 @@ func (o *BulkCustomFieldChoiceSetRequest) SetOrderAlphabetically(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCustomFieldChoiceSetRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkCustomFieldChoiceSetRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -276,7 +276,7 @@ func (o *BulkCustomFieldChoiceSetRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCustomFieldChoiceSetRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkCustomFieldChoiceSetRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -292,8 +292,8 @@ func (o *BulkCustomFieldChoiceSetRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkCustomFieldChoiceSetRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkCustomFieldChoiceSetRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

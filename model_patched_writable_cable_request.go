@@ -24,14 +24,14 @@ type PatchedWritableCableRequest struct {
 	BTerminations        []GenericObjectRequest              `json:"b_terminations,omitempty"`
 	Status               *BulkCableRequestStatus             `json:"status,omitempty"`
 	Profile              *PatchedWritableCableRequestProfile `json:"profile,omitempty"`
-	Tenant               NullableASNRangeRequestTenant       `json:"tenant,omitempty"`
-	Bundle               NullableBulkCableRequestBundle      `json:"bundle,omitempty"`
+	Tenant               NullableTenantRef                   `json:"tenant,omitempty"`
+	Bundle               NullableCableBundleRef              `json:"bundle,omitempty"`
 	Label                *string                             `json:"label,omitempty"`
-	Color                *BriefModuleBayTypeColor            `json:"color,omitempty"`
+	Color                *string                             `json:"color,omitempty"`
 	Length               NullableFloat64                     `json:"length,omitempty"`
 	LengthUnit           NullableBulkCableRequestLengthUnit  `json:"length_unit,omitempty"`
 	Description          *string                             `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner        `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                    `json:"owner,omitempty"`
 	Comments             *string                             `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                  `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}              `json:"custom_fields,omitempty"`
@@ -229,9 +229,9 @@ func (o *PatchedWritableCableRequest) SetProfile(v PatchedWritableCableRequestPr
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCableRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedWritableCableRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -240,7 +240,7 @@ func (o *PatchedWritableCableRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCableRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedWritableCableRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -256,8 +256,8 @@ func (o *PatchedWritableCableRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedWritableCableRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedWritableCableRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -272,9 +272,9 @@ func (o *PatchedWritableCableRequest) UnsetTenant() {
 }
 
 // GetBundle returns the Bundle field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCableRequest) GetBundle() BulkCableRequestBundle {
+func (o *PatchedWritableCableRequest) GetBundle() CableBundleRef {
 	if o == nil || IsNil(o.Bundle.Get()) {
-		var ret BulkCableRequestBundle
+		var ret CableBundleRef
 		return ret
 	}
 	return *o.Bundle.Get()
@@ -283,7 +283,7 @@ func (o *PatchedWritableCableRequest) GetBundle() BulkCableRequestBundle {
 // GetBundleOk returns a tuple with the Bundle field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCableRequest) GetBundleOk() (*BulkCableRequestBundle, bool) {
+func (o *PatchedWritableCableRequest) GetBundleOk() (*CableBundleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -299,8 +299,8 @@ func (o *PatchedWritableCableRequest) HasBundle() bool {
 	return false
 }
 
-// SetBundle gets a reference to the given NullableBulkCableRequestBundle and assigns it to the Bundle field.
-func (o *PatchedWritableCableRequest) SetBundle(v BulkCableRequestBundle) {
+// SetBundle gets a reference to the given NullableCableBundleRef and assigns it to the Bundle field.
+func (o *PatchedWritableCableRequest) SetBundle(v CableBundleRef) {
 	o.Bundle.Set(&v)
 }
 
@@ -347,9 +347,9 @@ func (o *PatchedWritableCableRequest) SetLabel(v string) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PatchedWritableCableRequest) GetColor() BriefModuleBayTypeColor {
+func (o *PatchedWritableCableRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -357,7 +357,7 @@ func (o *PatchedWritableCableRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableCableRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PatchedWritableCableRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -373,8 +373,8 @@ func (o *PatchedWritableCableRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PatchedWritableCableRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PatchedWritableCableRequest) SetColor(v string) {
 	o.Color = &v
 }
 
@@ -497,9 +497,9 @@ func (o *PatchedWritableCableRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCableRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableCableRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -508,7 +508,7 @@ func (o *PatchedWritableCableRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCableRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableCableRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -524,8 +524,8 @@ func (o *PatchedWritableCableRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableCableRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableCableRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

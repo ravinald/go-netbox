@@ -19,17 +19,17 @@ var _ MappedNullable = &BulkFHRPGroupRequest{}
 
 // BulkFHRPGroupRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkFHRPGroupRequest struct {
-	Id                   int64                        `json:"id"`
-	Name                 *string                      `json:"name,omitempty"`
-	Protocol             BriefFHRPGroupProtocol       `json:"protocol"`
-	GroupId              int32                        `json:"group_id"`
-	AuthType             NullableAuthenticationType   `json:"auth_type,omitempty"`
-	AuthKey              *string                      `json:"auth_key,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Id                   int64                      `json:"id"`
+	Name                 *string                    `json:"name,omitempty"`
+	Protocol             BriefFHRPGroupProtocol     `json:"protocol"`
+	GroupId              int32                      `json:"group_id"`
+	AuthType             NullableAuthenticationType `json:"auth_type,omitempty"`
+	AuthKey              *string                    `json:"auth_key,omitempty"`
+	Description          *string                    `json:"description,omitempty"`
+	Owner                NullableOwnerRef           `json:"owner,omitempty"`
+	Comments             *string                    `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest         `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}     `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -267,9 +267,9 @@ func (o *BulkFHRPGroupRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkFHRPGroupRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkFHRPGroupRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -278,7 +278,7 @@ func (o *BulkFHRPGroupRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkFHRPGroupRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkFHRPGroupRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -294,8 +294,8 @@ func (o *BulkFHRPGroupRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkFHRPGroupRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkFHRPGroupRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

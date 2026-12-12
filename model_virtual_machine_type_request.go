@@ -19,16 +19,16 @@ var _ MappedNullable = &VirtualMachineTypeRequest{}
 
 // VirtualMachineTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type VirtualMachineTypeRequest struct {
-	Name                 string                            `json:"name"`
-	Slug                 string                            `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	DefaultPlatform      NullableBulkDeviceRequestPlatform `json:"default_platform,omitempty"`
-	DefaultVcpus         NullableFloat64                   `json:"default_vcpus,omitempty"`
-	DefaultMemory        NullableInt32                     `json:"default_memory,omitempty"`
-	Description          *string                           `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner      `json:"owner,omitempty"`
-	Comments             *string                           `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
+	Name                 string                 `json:"name"`
+	Slug                 string                 `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	DefaultPlatform      NullablePlatformRef    `json:"default_platform,omitempty"`
+	DefaultVcpus         NullableFloat64        `json:"default_vcpus,omitempty"`
+	DefaultMemory        NullableInt32          `json:"default_memory,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -102,9 +102,9 @@ func (o *VirtualMachineTypeRequest) SetSlug(v string) {
 }
 
 // GetDefaultPlatform returns the DefaultPlatform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatform {
+func (o *VirtualMachineTypeRequest) GetDefaultPlatform() PlatformRef {
 	if o == nil || IsNil(o.DefaultPlatform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.DefaultPlatform.Get()
@@ -113,7 +113,7 @@ func (o *VirtualMachineTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatfo
 // GetDefaultPlatformOk returns a tuple with the DefaultPlatform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineTypeRequest) GetDefaultPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *VirtualMachineTypeRequest) GetDefaultPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *VirtualMachineTypeRequest) HasDefaultPlatform() bool {
 	return false
 }
 
-// SetDefaultPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the DefaultPlatform field.
-func (o *VirtualMachineTypeRequest) SetDefaultPlatform(v BulkDeviceRequestPlatform) {
+// SetDefaultPlatform gets a reference to the given NullablePlatformRef and assigns it to the DefaultPlatform field.
+func (o *VirtualMachineTypeRequest) SetDefaultPlatform(v PlatformRef) {
 	o.DefaultPlatform.Set(&v)
 }
 
@@ -263,9 +263,9 @@ func (o *VirtualMachineTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *VirtualMachineTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -274,7 +274,7 @@ func (o *VirtualMachineTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *VirtualMachineTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -290,8 +290,8 @@ func (o *VirtualMachineTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *VirtualMachineTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *VirtualMachineTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

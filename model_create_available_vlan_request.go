@@ -19,14 +19,14 @@ var _ MappedNullable = &CreateAvailableVLANRequest{}
 
 // CreateAvailableVLANRequest Adds support for custom fields and tags.
 type CreateAvailableVLANRequest struct {
-	Name                 string                        `json:"name"`
-	Site                 NullableBulkVLANRequestSite   `json:"site,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Status               *BulkIPRangeRequestStatus     `json:"status,omitempty"`
-	Role                 NullableASNRequestRole        `json:"role,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Name                 string                    `json:"name"`
+	Site                 NullableSiteRef           `json:"site,omitempty"`
+	Tenant               NullableTenantRef         `json:"tenant,omitempty"`
+	Status               *BulkIPRangeRequestStatus `json:"status,omitempty"`
+	Role                 NullableRoleRef           `json:"role,omitempty"`
+	Description          *string                   `json:"description,omitempty"`
+	Tags                 []NestedTagRequest        `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}    `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -75,9 +75,9 @@ func (o *CreateAvailableVLANRequest) SetName(v string) {
 }
 
 // GetSite returns the Site field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateAvailableVLANRequest) GetSite() BulkVLANRequestSite {
+func (o *CreateAvailableVLANRequest) GetSite() SiteRef {
 	if o == nil || IsNil(o.Site.Get()) {
-		var ret BulkVLANRequestSite
+		var ret SiteRef
 		return ret
 	}
 	return *o.Site.Get()
@@ -86,7 +86,7 @@ func (o *CreateAvailableVLANRequest) GetSite() BulkVLANRequestSite {
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateAvailableVLANRequest) GetSiteOk() (*BulkVLANRequestSite, bool) {
+func (o *CreateAvailableVLANRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,8 +102,8 @@ func (o *CreateAvailableVLANRequest) HasSite() bool {
 	return false
 }
 
-// SetSite gets a reference to the given NullableBulkVLANRequestSite and assigns it to the Site field.
-func (o *CreateAvailableVLANRequest) SetSite(v BulkVLANRequestSite) {
+// SetSite gets a reference to the given NullableSiteRef and assigns it to the Site field.
+func (o *CreateAvailableVLANRequest) SetSite(v SiteRef) {
 	o.Site.Set(&v)
 }
 
@@ -118,9 +118,9 @@ func (o *CreateAvailableVLANRequest) UnsetSite() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateAvailableVLANRequest) GetTenant() ASNRangeRequestTenant {
+func (o *CreateAvailableVLANRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -129,7 +129,7 @@ func (o *CreateAvailableVLANRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateAvailableVLANRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *CreateAvailableVLANRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -145,8 +145,8 @@ func (o *CreateAvailableVLANRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *CreateAvailableVLANRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *CreateAvailableVLANRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -193,9 +193,9 @@ func (o *CreateAvailableVLANRequest) SetStatus(v BulkIPRangeRequestStatus) {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateAvailableVLANRequest) GetRole() ASNRequestRole {
+func (o *CreateAvailableVLANRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -204,7 +204,7 @@ func (o *CreateAvailableVLANRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateAvailableVLANRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *CreateAvailableVLANRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,8 +220,8 @@ func (o *CreateAvailableVLANRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *CreateAvailableVLANRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *CreateAvailableVLANRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 

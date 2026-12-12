@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedModuleBayTypeRequest{}
 
 // PatchedModuleBayTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedModuleBayTypeRequest struct {
-	Name                 *string                                      `json:"name,omitempty"`
-	Slug                 *string                                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Manufacturer         NullableBulkInventoryItemRequestManufacturer `json:"manufacturer,omitempty"`
-	Color                *BriefModuleBayTypeColor                     `json:"color,omitempty"`
-	Description          *string                                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                 `json:"owner,omitempty"`
-	Comments             *string                                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                       `json:"custom_fields,omitempty"`
+	Name                 *string                 `json:"name,omitempty"`
+	Slug                 *string                 `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Manufacturer         NullableManufacturerRef `json:"manufacturer,omitempty"`
+	Color                *string                 `json:"color,omitempty"`
+	Description          *string                 `json:"description,omitempty"`
+	Owner                NullableOwnerRef        `json:"owner,omitempty"`
+	Comments             *string                 `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest      `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}  `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -115,9 +115,9 @@ func (o *PatchedModuleBayTypeRequest) SetSlug(v string) {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedModuleBayTypeRequest) GetManufacturer() BulkInventoryItemRequestManufacturer {
+func (o *PatchedModuleBayTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer.Get()) {
-		var ret BulkInventoryItemRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer.Get()
@@ -126,7 +126,7 @@ func (o *PatchedModuleBayTypeRequest) GetManufacturer() BulkInventoryItemRequest
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedModuleBayTypeRequest) GetManufacturerOk() (*BulkInventoryItemRequestManufacturer, bool) {
+func (o *PatchedModuleBayTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,8 +142,8 @@ func (o *PatchedModuleBayTypeRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given NullableBulkInventoryItemRequestManufacturer and assigns it to the Manufacturer field.
-func (o *PatchedModuleBayTypeRequest) SetManufacturer(v BulkInventoryItemRequestManufacturer) {
+// SetManufacturer gets a reference to the given NullableManufacturerRef and assigns it to the Manufacturer field.
+func (o *PatchedModuleBayTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer.Set(&v)
 }
 
@@ -158,9 +158,9 @@ func (o *PatchedModuleBayTypeRequest) UnsetManufacturer() {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PatchedModuleBayTypeRequest) GetColor() BriefModuleBayTypeColor {
+func (o *PatchedModuleBayTypeRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -168,7 +168,7 @@ func (o *PatchedModuleBayTypeRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedModuleBayTypeRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PatchedModuleBayTypeRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -184,8 +184,8 @@ func (o *PatchedModuleBayTypeRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PatchedModuleBayTypeRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PatchedModuleBayTypeRequest) SetColor(v string) {
 	o.Color = &v
 }
 
@@ -222,9 +222,9 @@ func (o *PatchedModuleBayTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedModuleBayTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedModuleBayTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -233,7 +233,7 @@ func (o *PatchedModuleBayTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedModuleBayTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedModuleBayTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -249,8 +249,8 @@ func (o *PatchedModuleBayTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedModuleBayTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedModuleBayTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

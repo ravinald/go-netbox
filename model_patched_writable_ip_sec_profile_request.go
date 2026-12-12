@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedWritableIPSecProfileRequest{}
 
 // PatchedWritableIPSecProfileRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableIPSecProfileRequest struct {
-	Name                 *string                             `json:"name,omitempty"`
-	Description          *string                             `json:"description,omitempty"`
-	Mode                 *BulkIPSecProfileRequestMode        `json:"mode,omitempty"`
-	IkePolicy            *BulkIPSecProfileRequestIkePolicy   `json:"ike_policy,omitempty"`
-	IpsecPolicy          *BulkIPSecProfileRequestIpsecPolicy `json:"ipsec_policy,omitempty"`
-	Owner                NullableASNRangeRequestOwner        `json:"owner,omitempty"`
-	Comments             *string                             `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                  `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}              `json:"custom_fields,omitempty"`
+	Name                 *string                      `json:"name,omitempty"`
+	Description          *string                      `json:"description,omitempty"`
+	Mode                 *BulkIPSecProfileRequestMode `json:"mode,omitempty"`
+	IkePolicy            *IKEPolicyRef                `json:"ike_policy,omitempty"`
+	IpsecPolicy          *IPSecPolicyRef              `json:"ipsec_policy,omitempty"`
+	Owner                NullableOwnerRef             `json:"owner,omitempty"`
+	Comments             *string                      `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,9 +147,9 @@ func (o *PatchedWritableIPSecProfileRequest) SetMode(v BulkIPSecProfileRequestMo
 }
 
 // GetIkePolicy returns the IkePolicy field value if set, zero value otherwise.
-func (o *PatchedWritableIPSecProfileRequest) GetIkePolicy() BulkIPSecProfileRequestIkePolicy {
+func (o *PatchedWritableIPSecProfileRequest) GetIkePolicy() IKEPolicyRef {
 	if o == nil || IsNil(o.IkePolicy) {
-		var ret BulkIPSecProfileRequestIkePolicy
+		var ret IKEPolicyRef
 		return ret
 	}
 	return *o.IkePolicy
@@ -157,7 +157,7 @@ func (o *PatchedWritableIPSecProfileRequest) GetIkePolicy() BulkIPSecProfileRequ
 
 // GetIkePolicyOk returns a tuple with the IkePolicy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableIPSecProfileRequest) GetIkePolicyOk() (*BulkIPSecProfileRequestIkePolicy, bool) {
+func (o *PatchedWritableIPSecProfileRequest) GetIkePolicyOk() (*IKEPolicyRef, bool) {
 	if o == nil || IsNil(o.IkePolicy) {
 		return nil, false
 	}
@@ -173,15 +173,15 @@ func (o *PatchedWritableIPSecProfileRequest) HasIkePolicy() bool {
 	return false
 }
 
-// SetIkePolicy gets a reference to the given BulkIPSecProfileRequestIkePolicy and assigns it to the IkePolicy field.
-func (o *PatchedWritableIPSecProfileRequest) SetIkePolicy(v BulkIPSecProfileRequestIkePolicy) {
+// SetIkePolicy gets a reference to the given IKEPolicyRef and assigns it to the IkePolicy field.
+func (o *PatchedWritableIPSecProfileRequest) SetIkePolicy(v IKEPolicyRef) {
 	o.IkePolicy = &v
 }
 
 // GetIpsecPolicy returns the IpsecPolicy field value if set, zero value otherwise.
-func (o *PatchedWritableIPSecProfileRequest) GetIpsecPolicy() BulkIPSecProfileRequestIpsecPolicy {
+func (o *PatchedWritableIPSecProfileRequest) GetIpsecPolicy() IPSecPolicyRef {
 	if o == nil || IsNil(o.IpsecPolicy) {
-		var ret BulkIPSecProfileRequestIpsecPolicy
+		var ret IPSecPolicyRef
 		return ret
 	}
 	return *o.IpsecPolicy
@@ -189,7 +189,7 @@ func (o *PatchedWritableIPSecProfileRequest) GetIpsecPolicy() BulkIPSecProfileRe
 
 // GetIpsecPolicyOk returns a tuple with the IpsecPolicy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableIPSecProfileRequest) GetIpsecPolicyOk() (*BulkIPSecProfileRequestIpsecPolicy, bool) {
+func (o *PatchedWritableIPSecProfileRequest) GetIpsecPolicyOk() (*IPSecPolicyRef, bool) {
 	if o == nil || IsNil(o.IpsecPolicy) {
 		return nil, false
 	}
@@ -205,15 +205,15 @@ func (o *PatchedWritableIPSecProfileRequest) HasIpsecPolicy() bool {
 	return false
 }
 
-// SetIpsecPolicy gets a reference to the given BulkIPSecProfileRequestIpsecPolicy and assigns it to the IpsecPolicy field.
-func (o *PatchedWritableIPSecProfileRequest) SetIpsecPolicy(v BulkIPSecProfileRequestIpsecPolicy) {
+// SetIpsecPolicy gets a reference to the given IPSecPolicyRef and assigns it to the IpsecPolicy field.
+func (o *PatchedWritableIPSecProfileRequest) SetIpsecPolicy(v IPSecPolicyRef) {
 	o.IpsecPolicy = &v
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableIPSecProfileRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableIPSecProfileRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -222,7 +222,7 @@ func (o *PatchedWritableIPSecProfileRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableIPSecProfileRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableIPSecProfileRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -238,8 +238,8 @@ func (o *PatchedWritableIPSecProfileRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableIPSecProfileRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableIPSecProfileRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

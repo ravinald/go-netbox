@@ -38,10 +38,10 @@ type BulkWebhookRequest struct {
 	// The specific CA certificate file to use for SSL verification. If blank, verification uses NetBox's built-in CA bundle, not the system trust store. A private CA must be specified here.
 	CaFilePath NullableString `json:"ca_file_path,omitempty"`
 	// The maximum time (in seconds) to wait for a response before failing the request. Leave blank to use the system default (60 seconds).
-	Timeout              NullableInt32                `json:"timeout,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
+	Timeout              NullableInt32          `json:"timeout,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -482,9 +482,9 @@ func (o *BulkWebhookRequest) SetCustomFields(v map[string]interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkWebhookRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkWebhookRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -493,7 +493,7 @@ func (o *BulkWebhookRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkWebhookRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkWebhookRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -509,8 +509,8 @@ func (o *BulkWebhookRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkWebhookRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkWebhookRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

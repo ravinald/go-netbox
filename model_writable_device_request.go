@@ -19,39 +19,39 @@ var _ MappedNullable = &WritableDeviceRequest{}
 
 // WritableDeviceRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableDeviceRequest struct {
-	Name       NullableString                         `json:"name,omitempty"`
-	DeviceType BulkDeviceBayTemplateRequestDeviceType `json:"device_type"`
-	Role       BulkDeviceRequestRole                  `json:"role"`
-	Tenant     NullableASNRangeRequestTenant          `json:"tenant,omitempty"`
-	Platform   NullableBulkDeviceRequestPlatform      `json:"platform,omitempty"`
+	Name       NullableString      `json:"name,omitempty"`
+	DeviceType DeviceTypeRef       `json:"device_type"`
+	Role       DeviceRoleRef       `json:"role"`
+	Tenant     NullableTenantRef   `json:"tenant,omitempty"`
+	Platform   NullablePlatformRef `json:"platform,omitempty"`
 	// Chassis serial number, assigned by the manufacturer
 	Serial *string `json:"serial,omitempty"`
 	// A unique tag used to identify this device
-	AssetTag NullableString                           `json:"asset_tag,omitempty"`
-	Site     BulkCoolingSourceRequestSite             `json:"site"`
-	Location NullableBulkCoolingSourceRequestLocation `json:"location,omitempty"`
-	Rack     NullableBulkCoolingFeedRequestRack       `json:"rack,omitempty"`
-	Position NullableFloat64                          `json:"position,omitempty"`
-	Face     NullableRackFace1                        `json:"face,omitempty"`
+	AssetTag NullableString      `json:"asset_tag,omitempty"`
+	Site     SiteRef             `json:"site"`
+	Location NullableLocationRef `json:"location,omitempty"`
+	Rack     NullableRackRef     `json:"rack,omitempty"`
+	Position NullableFloat64     `json:"position,omitempty"`
+	Face     NullableRackFace1   `json:"face,omitempty"`
 	// GPS coordinate in decimal format (xx.yyyyyy)
 	Latitude NullableFloat64 `json:"latitude,omitempty"`
 	// GPS coordinate in decimal format (xx.yyyyyy)
-	Longitude      NullableFloat64                         `json:"longitude,omitempty"`
-	Status         *BulkDeviceRequestStatus                `json:"status,omitempty"`
-	Airflow        NullableBulkDeviceTypeRequestAirflow    `json:"airflow,omitempty"`
-	CoolingMethod  NullableBulkDeviceRequestCoolingMethod  `json:"cooling_method,omitempty"`
-	PrimaryIp4     NullableBulkDeviceRequestPrimaryIp4     `json:"primary_ip4,omitempty"`
-	PrimaryIp6     NullableBulkDeviceRequestPrimaryIp4     `json:"primary_ip6,omitempty"`
-	OobIp          NullableBulkDeviceRequestPrimaryIp4     `json:"oob_ip,omitempty"`
-	Cluster        NullableBulkDeviceRequestCluster        `json:"cluster,omitempty"`
-	VirtualChassis NullableBulkDeviceRequestVirtualChassis `json:"virtual_chassis,omitempty"`
-	VcPosition     NullableInt32                           `json:"vc_position,omitempty"`
+	Longitude      NullableFloat64                        `json:"longitude,omitempty"`
+	Status         *BulkDeviceRequestStatus               `json:"status,omitempty"`
+	Airflow        NullableBulkDeviceTypeRequestAirflow   `json:"airflow,omitempty"`
+	CoolingMethod  NullableBulkDeviceRequestCoolingMethod `json:"cooling_method,omitempty"`
+	PrimaryIp4     NullableIPAddressRef                   `json:"primary_ip4,omitempty"`
+	PrimaryIp6     NullableIPAddressRef                   `json:"primary_ip6,omitempty"`
+	OobIp          NullableIPAddressRef                   `json:"oob_ip,omitempty"`
+	Cluster        NullableClusterRef                     `json:"cluster,omitempty"`
+	VirtualChassis NullableVirtualChassisRef              `json:"virtual_chassis,omitempty"`
+	VcPosition     NullableInt32                          `json:"vc_position,omitempty"`
 	// Virtual chassis master election priority
-	VcPriority     NullableInt32                           `json:"vc_priority,omitempty"`
-	Description    *string                                 `json:"description,omitempty"`
-	Owner          NullableASNRangeRequestOwner            `json:"owner,omitempty"`
-	Comments       *string                                 `json:"comments,omitempty"`
-	ConfigTemplate NullableBulkDeviceRequestConfigTemplate `json:"config_template,omitempty"`
+	VcPriority     NullableInt32             `json:"vc_priority,omitempty"`
+	Description    *string                   `json:"description,omitempty"`
+	Owner          NullableOwnerRef          `json:"owner,omitempty"`
+	Comments       *string                   `json:"comments,omitempty"`
+	ConfigTemplate NullableConfigTemplateRef `json:"config_template,omitempty"`
 	// Local config context data takes precedence over source contexts in the final rendered config context
 	LocalContextData     interface{}            `json:"local_context_data,omitempty"`
 	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
@@ -65,7 +65,7 @@ type _WritableDeviceRequest WritableDeviceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableDeviceRequest(deviceType BulkDeviceBayTemplateRequestDeviceType, role BulkDeviceRequestRole, site BulkCoolingSourceRequestSite) *WritableDeviceRequest {
+func NewWritableDeviceRequest(deviceType DeviceTypeRef, role DeviceRoleRef, site SiteRef) *WritableDeviceRequest {
 	this := WritableDeviceRequest{}
 	this.DeviceType = deviceType
 	this.Role = role
@@ -125,9 +125,9 @@ func (o *WritableDeviceRequest) UnsetName() {
 }
 
 // GetDeviceType returns the DeviceType field value
-func (o *WritableDeviceRequest) GetDeviceType() BulkDeviceBayTemplateRequestDeviceType {
+func (o *WritableDeviceRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil {
-		var ret BulkDeviceBayTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 
@@ -136,7 +136,7 @@ func (o *WritableDeviceRequest) GetDeviceType() BulkDeviceBayTemplateRequestDevi
 
 // GetDeviceTypeOk returns a tuple with the DeviceType field value
 // and a boolean to check if the value has been set.
-func (o *WritableDeviceRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequestDeviceType, bool) {
+func (o *WritableDeviceRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,14 +144,14 @@ func (o *WritableDeviceRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequest
 }
 
 // SetDeviceType sets field value
-func (o *WritableDeviceRequest) SetDeviceType(v BulkDeviceBayTemplateRequestDeviceType) {
+func (o *WritableDeviceRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType = v
 }
 
 // GetRole returns the Role field value
-func (o *WritableDeviceRequest) GetRole() BulkDeviceRequestRole {
+func (o *WritableDeviceRequest) GetRole() DeviceRoleRef {
 	if o == nil {
-		var ret BulkDeviceRequestRole
+		var ret DeviceRoleRef
 		return ret
 	}
 
@@ -160,7 +160,7 @@ func (o *WritableDeviceRequest) GetRole() BulkDeviceRequestRole {
 
 // GetRoleOk returns a tuple with the Role field value
 // and a boolean to check if the value has been set.
-func (o *WritableDeviceRequest) GetRoleOk() (*BulkDeviceRequestRole, bool) {
+func (o *WritableDeviceRequest) GetRoleOk() (*DeviceRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -168,14 +168,14 @@ func (o *WritableDeviceRequest) GetRoleOk() (*BulkDeviceRequestRole, bool) {
 }
 
 // SetRole sets field value
-func (o *WritableDeviceRequest) SetRole(v BulkDeviceRequestRole) {
+func (o *WritableDeviceRequest) SetRole(v DeviceRoleRef) {
 	o.Role = v
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableDeviceRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -184,7 +184,7 @@ func (o *WritableDeviceRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableDeviceRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -200,8 +200,8 @@ func (o *WritableDeviceRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableDeviceRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableDeviceRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -216,9 +216,9 @@ func (o *WritableDeviceRequest) UnsetTenant() {
 }
 
 // GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetPlatform() BulkDeviceRequestPlatform {
+func (o *WritableDeviceRequest) GetPlatform() PlatformRef {
 	if o == nil || IsNil(o.Platform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.Platform.Get()
@@ -227,7 +227,7 @@ func (o *WritableDeviceRequest) GetPlatform() BulkDeviceRequestPlatform {
 // GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *WritableDeviceRequest) GetPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -243,8 +243,8 @@ func (o *WritableDeviceRequest) HasPlatform() bool {
 	return false
 }
 
-// SetPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the Platform field.
-func (o *WritableDeviceRequest) SetPlatform(v BulkDeviceRequestPlatform) {
+// SetPlatform gets a reference to the given NullablePlatformRef and assigns it to the Platform field.
+func (o *WritableDeviceRequest) SetPlatform(v PlatformRef) {
 	o.Platform.Set(&v)
 }
 
@@ -334,9 +334,9 @@ func (o *WritableDeviceRequest) UnsetAssetTag() {
 }
 
 // GetSite returns the Site field value
-func (o *WritableDeviceRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *WritableDeviceRequest) GetSite() SiteRef {
 	if o == nil {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 
@@ -345,7 +345,7 @@ func (o *WritableDeviceRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value
 // and a boolean to check if the value has been set.
-func (o *WritableDeviceRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *WritableDeviceRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -353,14 +353,14 @@ func (o *WritableDeviceRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool
 }
 
 // SetSite sets field value
-func (o *WritableDeviceRequest) SetSite(v BulkCoolingSourceRequestSite) {
+func (o *WritableDeviceRequest) SetSite(v SiteRef) {
 	o.Site = v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *WritableDeviceRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -369,7 +369,7 @@ func (o *WritableDeviceRequest) GetLocation() BulkCoolingSourceRequestLocation {
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *WritableDeviceRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -385,8 +385,8 @@ func (o *WritableDeviceRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *WritableDeviceRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *WritableDeviceRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -401,9 +401,9 @@ func (o *WritableDeviceRequest) UnsetLocation() {
 }
 
 // GetRack returns the Rack field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetRack() BulkCoolingFeedRequestRack {
+func (o *WritableDeviceRequest) GetRack() RackRef {
 	if o == nil || IsNil(o.Rack.Get()) {
-		var ret BulkCoolingFeedRequestRack
+		var ret RackRef
 		return ret
 	}
 	return *o.Rack.Get()
@@ -412,7 +412,7 @@ func (o *WritableDeviceRequest) GetRack() BulkCoolingFeedRequestRack {
 // GetRackOk returns a tuple with the Rack field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetRackOk() (*BulkCoolingFeedRequestRack, bool) {
+func (o *WritableDeviceRequest) GetRackOk() (*RackRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -428,8 +428,8 @@ func (o *WritableDeviceRequest) HasRack() bool {
 	return false
 }
 
-// SetRack gets a reference to the given NullableBulkCoolingFeedRequestRack and assigns it to the Rack field.
-func (o *WritableDeviceRequest) SetRack(v BulkCoolingFeedRequestRack) {
+// SetRack gets a reference to the given NullableRackRef and assigns it to the Rack field.
+func (o *WritableDeviceRequest) SetRack(v RackRef) {
 	o.Rack.Set(&v)
 }
 
@@ -734,9 +734,9 @@ func (o *WritableDeviceRequest) UnsetCoolingMethod() {
 }
 
 // GetPrimaryIp4 returns the PrimaryIp4 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
+func (o *WritableDeviceRequest) GetPrimaryIp4() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp4.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp4.Get()
@@ -745,7 +745,7 @@ func (o *WritableDeviceRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp4Ok returns a tuple with the PrimaryIp4 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetPrimaryIp4Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *WritableDeviceRequest) GetPrimaryIp4Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -761,8 +761,8 @@ func (o *WritableDeviceRequest) HasPrimaryIp4() bool {
 	return false
 }
 
-// SetPrimaryIp4 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp4 field.
-func (o *WritableDeviceRequest) SetPrimaryIp4(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp4 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp4 field.
+func (o *WritableDeviceRequest) SetPrimaryIp4(v IPAddressRef) {
 	o.PrimaryIp4.Set(&v)
 }
 
@@ -777,9 +777,9 @@ func (o *WritableDeviceRequest) UnsetPrimaryIp4() {
 }
 
 // GetPrimaryIp6 returns the PrimaryIp6 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
+func (o *WritableDeviceRequest) GetPrimaryIp6() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp6.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp6.Get()
@@ -788,7 +788,7 @@ func (o *WritableDeviceRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp6Ok returns a tuple with the PrimaryIp6 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetPrimaryIp6Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *WritableDeviceRequest) GetPrimaryIp6Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -804,8 +804,8 @@ func (o *WritableDeviceRequest) HasPrimaryIp6() bool {
 	return false
 }
 
-// SetPrimaryIp6 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp6 field.
-func (o *WritableDeviceRequest) SetPrimaryIp6(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp6 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp6 field.
+func (o *WritableDeviceRequest) SetPrimaryIp6(v IPAddressRef) {
 	o.PrimaryIp6.Set(&v)
 }
 
@@ -820,9 +820,9 @@ func (o *WritableDeviceRequest) UnsetPrimaryIp6() {
 }
 
 // GetOobIp returns the OobIp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetOobIp() BulkDeviceRequestPrimaryIp4 {
+func (o *WritableDeviceRequest) GetOobIp() IPAddressRef {
 	if o == nil || IsNil(o.OobIp.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.OobIp.Get()
@@ -831,7 +831,7 @@ func (o *WritableDeviceRequest) GetOobIp() BulkDeviceRequestPrimaryIp4 {
 // GetOobIpOk returns a tuple with the OobIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetOobIpOk() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *WritableDeviceRequest) GetOobIpOk() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -847,8 +847,8 @@ func (o *WritableDeviceRequest) HasOobIp() bool {
 	return false
 }
 
-// SetOobIp gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the OobIp field.
-func (o *WritableDeviceRequest) SetOobIp(v BulkDeviceRequestPrimaryIp4) {
+// SetOobIp gets a reference to the given NullableIPAddressRef and assigns it to the OobIp field.
+func (o *WritableDeviceRequest) SetOobIp(v IPAddressRef) {
 	o.OobIp.Set(&v)
 }
 
@@ -863,9 +863,9 @@ func (o *WritableDeviceRequest) UnsetOobIp() {
 }
 
 // GetCluster returns the Cluster field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetCluster() BulkDeviceRequestCluster {
+func (o *WritableDeviceRequest) GetCluster() ClusterRef {
 	if o == nil || IsNil(o.Cluster.Get()) {
-		var ret BulkDeviceRequestCluster
+		var ret ClusterRef
 		return ret
 	}
 	return *o.Cluster.Get()
@@ -874,7 +874,7 @@ func (o *WritableDeviceRequest) GetCluster() BulkDeviceRequestCluster {
 // GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetClusterOk() (*BulkDeviceRequestCluster, bool) {
+func (o *WritableDeviceRequest) GetClusterOk() (*ClusterRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -890,8 +890,8 @@ func (o *WritableDeviceRequest) HasCluster() bool {
 	return false
 }
 
-// SetCluster gets a reference to the given NullableBulkDeviceRequestCluster and assigns it to the Cluster field.
-func (o *WritableDeviceRequest) SetCluster(v BulkDeviceRequestCluster) {
+// SetCluster gets a reference to the given NullableClusterRef and assigns it to the Cluster field.
+func (o *WritableDeviceRequest) SetCluster(v ClusterRef) {
 	o.Cluster.Set(&v)
 }
 
@@ -906,9 +906,9 @@ func (o *WritableDeviceRequest) UnsetCluster() {
 }
 
 // GetVirtualChassis returns the VirtualChassis field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetVirtualChassis() BulkDeviceRequestVirtualChassis {
+func (o *WritableDeviceRequest) GetVirtualChassis() VirtualChassisRef {
 	if o == nil || IsNil(o.VirtualChassis.Get()) {
-		var ret BulkDeviceRequestVirtualChassis
+		var ret VirtualChassisRef
 		return ret
 	}
 	return *o.VirtualChassis.Get()
@@ -917,7 +917,7 @@ func (o *WritableDeviceRequest) GetVirtualChassis() BulkDeviceRequestVirtualChas
 // GetVirtualChassisOk returns a tuple with the VirtualChassis field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetVirtualChassisOk() (*BulkDeviceRequestVirtualChassis, bool) {
+func (o *WritableDeviceRequest) GetVirtualChassisOk() (*VirtualChassisRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -933,8 +933,8 @@ func (o *WritableDeviceRequest) HasVirtualChassis() bool {
 	return false
 }
 
-// SetVirtualChassis gets a reference to the given NullableBulkDeviceRequestVirtualChassis and assigns it to the VirtualChassis field.
-func (o *WritableDeviceRequest) SetVirtualChassis(v BulkDeviceRequestVirtualChassis) {
+// SetVirtualChassis gets a reference to the given NullableVirtualChassisRef and assigns it to the VirtualChassis field.
+func (o *WritableDeviceRequest) SetVirtualChassis(v VirtualChassisRef) {
 	o.VirtualChassis.Set(&v)
 }
 
@@ -1067,9 +1067,9 @@ func (o *WritableDeviceRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableDeviceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -1078,7 +1078,7 @@ func (o *WritableDeviceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableDeviceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1094,8 +1094,8 @@ func (o *WritableDeviceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableDeviceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableDeviceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -1142,9 +1142,9 @@ func (o *WritableDeviceRequest) SetComments(v string) {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableDeviceRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *WritableDeviceRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -1153,7 +1153,7 @@ func (o *WritableDeviceRequest) GetConfigTemplate() BulkDeviceRequestConfigTempl
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableDeviceRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *WritableDeviceRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1169,8 +1169,8 @@ func (o *WritableDeviceRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *WritableDeviceRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *WritableDeviceRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 

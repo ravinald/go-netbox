@@ -20,9 +20,9 @@ var _ MappedNullable = &BriefVirtualCircuitRequest{}
 // BriefVirtualCircuitRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefVirtualCircuitRequest struct {
 	// Unique circuit ID
-	Cid                  string                                    `json:"cid"`
-	ProviderNetwork      BriefVirtualCircuitRequestProviderNetwork `json:"provider_network"`
-	Description          *string                                   `json:"description,omitempty"`
+	Cid                  string             `json:"cid"`
+	ProviderNetwork      ProviderNetworkRef `json:"provider_network"`
+	Description          *string            `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _BriefVirtualCircuitRequest BriefVirtualCircuitRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefVirtualCircuitRequest(cid string, providerNetwork BriefVirtualCircuitRequestProviderNetwork) *BriefVirtualCircuitRequest {
+func NewBriefVirtualCircuitRequest(cid string, providerNetwork ProviderNetworkRef) *BriefVirtualCircuitRequest {
 	this := BriefVirtualCircuitRequest{}
 	this.Cid = cid
 	this.ProviderNetwork = providerNetwork
@@ -72,9 +72,9 @@ func (o *BriefVirtualCircuitRequest) SetCid(v string) {
 }
 
 // GetProviderNetwork returns the ProviderNetwork field value
-func (o *BriefVirtualCircuitRequest) GetProviderNetwork() BriefVirtualCircuitRequestProviderNetwork {
+func (o *BriefVirtualCircuitRequest) GetProviderNetwork() ProviderNetworkRef {
 	if o == nil {
-		var ret BriefVirtualCircuitRequestProviderNetwork
+		var ret ProviderNetworkRef
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *BriefVirtualCircuitRequest) GetProviderNetwork() BriefVirtualCircuitReq
 
 // GetProviderNetworkOk returns a tuple with the ProviderNetwork field value
 // and a boolean to check if the value has been set.
-func (o *BriefVirtualCircuitRequest) GetProviderNetworkOk() (*BriefVirtualCircuitRequestProviderNetwork, bool) {
+func (o *BriefVirtualCircuitRequest) GetProviderNetworkOk() (*ProviderNetworkRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +91,7 @@ func (o *BriefVirtualCircuitRequest) GetProviderNetworkOk() (*BriefVirtualCircui
 }
 
 // SetProviderNetwork sets field value
-func (o *BriefVirtualCircuitRequest) SetProviderNetwork(v BriefVirtualCircuitRequestProviderNetwork) {
+func (o *BriefVirtualCircuitRequest) SetProviderNetwork(v ProviderNetworkRef) {
 	o.ProviderNetwork = v
 }
 

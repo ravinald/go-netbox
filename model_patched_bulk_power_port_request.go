@@ -19,10 +19,10 @@ var _ MappedNullable = &PatchedBulkPowerPortRequest{}
 
 // PatchedBulkPowerPortRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type PatchedBulkPowerPortRequest struct {
-	Id     int64                                `json:"id"`
-	Device *BriefCoolingIntakeRequestDevice     `json:"device,omitempty"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   *string                              `json:"name,omitempty"`
+	Id     int64             `json:"id"`
+	Device *DeviceRef        `json:"device,omitempty"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   *string           `json:"name,omitempty"`
 	// Physical label
 	Label *string                          `json:"label,omitempty"`
 	Type  NullableBulkPowerPortRequestType `json:"type,omitempty"`
@@ -32,10 +32,10 @@ type PatchedBulkPowerPortRequest struct {
 	AllocatedDraw NullableInt32 `json:"allocated_draw,omitempty"`
 	Description   *string       `json:"description,omitempty"`
 	// Treat as if a cable is connected
-	MarkConnected        *bool                        `json:"mark_connected,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	MarkConnected        *bool                  `json:"mark_connected,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -84,9 +84,9 @@ func (o *PatchedBulkPowerPortRequest) SetId(v int64) {
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
-func (o *PatchedBulkPowerPortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *PatchedBulkPowerPortRequest) GetDevice() DeviceRef {
 	if o == nil || IsNil(o.Device) {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.Device
@@ -94,7 +94,7 @@ func (o *PatchedBulkPowerPortRequest) GetDevice() BriefCoolingIntakeRequestDevic
 
 // GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkPowerPortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *PatchedBulkPowerPortRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil || IsNil(o.Device) {
 		return nil, false
 	}
@@ -110,15 +110,15 @@ func (o *PatchedBulkPowerPortRequest) HasDevice() bool {
 	return false
 }
 
-// SetDevice gets a reference to the given BriefCoolingIntakeRequestDevice and assigns it to the Device field.
-func (o *PatchedBulkPowerPortRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+// SetDevice gets a reference to the given DeviceRef and assigns it to the Device field.
+func (o *PatchedBulkPowerPortRequest) SetDevice(v DeviceRef) {
 	o.Device = &v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPowerPortRequest) GetModule() BulkConsolePortRequestModule {
+func (o *PatchedBulkPowerPortRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -127,7 +127,7 @@ func (o *PatchedBulkPowerPortRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPowerPortRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *PatchedBulkPowerPortRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -143,8 +143,8 @@ func (o *PatchedBulkPowerPortRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *PatchedBulkPowerPortRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *PatchedBulkPowerPortRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -416,9 +416,9 @@ func (o *PatchedBulkPowerPortRequest) SetMarkConnected(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPowerPortRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkPowerPortRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -427,7 +427,7 @@ func (o *PatchedBulkPowerPortRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPowerPortRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkPowerPortRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -443,8 +443,8 @@ func (o *PatchedBulkPowerPortRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkPowerPortRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkPowerPortRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

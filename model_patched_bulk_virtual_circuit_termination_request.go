@@ -19,13 +19,13 @@ var _ MappedNullable = &PatchedBulkVirtualCircuitTerminationRequest{}
 
 // PatchedBulkVirtualCircuitTerminationRequest Adds support for custom fields and tags.
 type PatchedBulkVirtualCircuitTerminationRequest struct {
-	Id                   int64                                               `json:"id"`
-	VirtualCircuit       *BulkVirtualCircuitTerminationRequestVirtualCircuit `json:"virtual_circuit,omitempty"`
-	Role                 *BulkTunnelTerminationRequestRole                   `json:"role,omitempty"`
-	Interface            *BulkVirtualCircuitTerminationRequestInterface      `json:"interface,omitempty"`
-	Description          *string                                             `json:"description,omitempty"`
-	Tags                 []NestedTagRequest                                  `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                              `json:"custom_fields,omitempty"`
+	Id                   int64                             `json:"id"`
+	VirtualCircuit       *VirtualCircuitRef                `json:"virtual_circuit,omitempty"`
+	Role                 *BulkTunnelTerminationRequestRole `json:"role,omitempty"`
+	Interface            *InterfaceRef                     `json:"interface,omitempty"`
+	Description          *string                           `json:"description,omitempty"`
+	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,9 +74,9 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) SetId(v int64) {
 }
 
 // GetVirtualCircuit returns the VirtualCircuit field value if set, zero value otherwise.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) GetVirtualCircuit() BulkVirtualCircuitTerminationRequestVirtualCircuit {
+func (o *PatchedBulkVirtualCircuitTerminationRequest) GetVirtualCircuit() VirtualCircuitRef {
 	if o == nil || IsNil(o.VirtualCircuit) {
-		var ret BulkVirtualCircuitTerminationRequestVirtualCircuit
+		var ret VirtualCircuitRef
 		return ret
 	}
 	return *o.VirtualCircuit
@@ -84,7 +84,7 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) GetVirtualCircuit() BulkVi
 
 // GetVirtualCircuitOk returns a tuple with the VirtualCircuit field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) GetVirtualCircuitOk() (*BulkVirtualCircuitTerminationRequestVirtualCircuit, bool) {
+func (o *PatchedBulkVirtualCircuitTerminationRequest) GetVirtualCircuitOk() (*VirtualCircuitRef, bool) {
 	if o == nil || IsNil(o.VirtualCircuit) {
 		return nil, false
 	}
@@ -100,8 +100,8 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) HasVirtualCircuit() bool {
 	return false
 }
 
-// SetVirtualCircuit gets a reference to the given BulkVirtualCircuitTerminationRequestVirtualCircuit and assigns it to the VirtualCircuit field.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) SetVirtualCircuit(v BulkVirtualCircuitTerminationRequestVirtualCircuit) {
+// SetVirtualCircuit gets a reference to the given VirtualCircuitRef and assigns it to the VirtualCircuit field.
+func (o *PatchedBulkVirtualCircuitTerminationRequest) SetVirtualCircuit(v VirtualCircuitRef) {
 	o.VirtualCircuit = &v
 }
 
@@ -138,9 +138,9 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) SetRole(v BulkTunnelTermin
 }
 
 // GetInterface returns the Interface field value if set, zero value otherwise.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) GetInterface() BulkVirtualCircuitTerminationRequestInterface {
+func (o *PatchedBulkVirtualCircuitTerminationRequest) GetInterface() InterfaceRef {
 	if o == nil || IsNil(o.Interface) {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 	return *o.Interface
@@ -148,7 +148,7 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) GetInterface() BulkVirtual
 
 // GetInterfaceOk returns a tuple with the Interface field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) GetInterfaceOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *PatchedBulkVirtualCircuitTerminationRequest) GetInterfaceOk() (*InterfaceRef, bool) {
 	if o == nil || IsNil(o.Interface) {
 		return nil, false
 	}
@@ -164,8 +164,8 @@ func (o *PatchedBulkVirtualCircuitTerminationRequest) HasInterface() bool {
 	return false
 }
 
-// SetInterface gets a reference to the given BulkVirtualCircuitTerminationRequestInterface and assigns it to the Interface field.
-func (o *PatchedBulkVirtualCircuitTerminationRequest) SetInterface(v BulkVirtualCircuitTerminationRequestInterface) {
+// SetInterface gets a reference to the given InterfaceRef and assigns it to the Interface field.
+func (o *PatchedBulkVirtualCircuitTerminationRequest) SetInterface(v InterfaceRef) {
 	o.Interface = &v
 }
 

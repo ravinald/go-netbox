@@ -19,20 +19,20 @@ var _ MappedNullable = &BulkModuleBayRequest{}
 
 // BulkModuleBayRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BulkModuleBayRequest struct {
-	Id     int64                                `json:"id"`
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Id     int64             `json:"id"`
+	Device DeviceRef         `json:"device"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
 	Label *string `json:"label,omitempty"`
 	// Identifier to reference when renaming installed components
-	Position             *string                      `json:"position,omitempty"`
-	Enabled              *bool                        `json:"enabled,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	ModuleBayTypes       []int64                      `json:"module_bay_types,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Position             *string                `json:"position,omitempty"`
+	Enabled              *bool                  `json:"enabled,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	ModuleBayTypes       []int64                `json:"module_bay_types,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,7 +42,7 @@ type _BulkModuleBayRequest BulkModuleBayRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkModuleBayRequest(id int64, device BriefCoolingIntakeRequestDevice, name string) *BulkModuleBayRequest {
+func NewBulkModuleBayRequest(id int64, device DeviceRef, name string) *BulkModuleBayRequest {
 	this := BulkModuleBayRequest{}
 	this.Id = id
 	this.Device = device
@@ -83,9 +83,9 @@ func (o *BulkModuleBayRequest) SetId(v int64) {
 }
 
 // GetDevice returns the Device field value
-func (o *BulkModuleBayRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BulkModuleBayRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -94,7 +94,7 @@ func (o *BulkModuleBayRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BulkModuleBayRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BulkModuleBayRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,14 +102,14 @@ func (o *BulkModuleBayRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, 
 }
 
 // SetDevice sets field value
-func (o *BulkModuleBayRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BulkModuleBayRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkModuleBayRequest) GetModule() BulkConsolePortRequestModule {
+func (o *BulkModuleBayRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -118,7 +118,7 @@ func (o *BulkModuleBayRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkModuleBayRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *BulkModuleBayRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +134,8 @@ func (o *BulkModuleBayRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *BulkModuleBayRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *BulkModuleBayRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -334,9 +334,9 @@ func (o *BulkModuleBayRequest) SetModuleBayTypes(v []int64) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkModuleBayRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkModuleBayRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -345,7 +345,7 @@ func (o *BulkModuleBayRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkModuleBayRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkModuleBayRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -361,8 +361,8 @@ func (o *BulkModuleBayRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkModuleBayRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkModuleBayRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

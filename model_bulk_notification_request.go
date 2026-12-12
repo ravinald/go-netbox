@@ -20,12 +20,12 @@ var _ MappedNullable = &BulkNotificationRequest{}
 
 // BulkNotificationRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type BulkNotificationRequest struct {
-	Id                   int64               `json:"id"`
-	ObjectType           string              `json:"object_type"`
-	ObjectId             int64               `json:"object_id"`
-	User                 BookmarkRequestUser `json:"user"`
-	Read                 NullableTime        `json:"read,omitempty"`
-	EventType            Event               `json:"event_type"`
+	Id                   int64        `json:"id"`
+	ObjectType           string       `json:"object_type"`
+	ObjectId             int64        `json:"object_id"`
+	User                 UserRef      `json:"user"`
+	Read                 NullableTime `json:"read,omitempty"`
+	EventType            Event        `json:"event_type"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,7 +35,7 @@ type _BulkNotificationRequest BulkNotificationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkNotificationRequest(id int64, objectType string, objectId int64, user BookmarkRequestUser, eventType Event) *BulkNotificationRequest {
+func NewBulkNotificationRequest(id int64, objectType string, objectId int64, user UserRef, eventType Event) *BulkNotificationRequest {
 	this := BulkNotificationRequest{}
 	this.Id = id
 	this.ObjectType = objectType
@@ -126,9 +126,9 @@ func (o *BulkNotificationRequest) SetObjectId(v int64) {
 }
 
 // GetUser returns the User field value
-func (o *BulkNotificationRequest) GetUser() BookmarkRequestUser {
+func (o *BulkNotificationRequest) GetUser() UserRef {
 	if o == nil {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 
@@ -137,7 +137,7 @@ func (o *BulkNotificationRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
-func (o *BulkNotificationRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *BulkNotificationRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -145,7 +145,7 @@ func (o *BulkNotificationRequest) GetUserOk() (*BookmarkRequestUser, bool) {
 }
 
 // SetUser sets field value
-func (o *BulkNotificationRequest) SetUser(v BookmarkRequestUser) {
+func (o *BulkNotificationRequest) SetUser(v UserRef) {
 	o.User = v
 }
 

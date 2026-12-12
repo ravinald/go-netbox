@@ -19,9 +19,9 @@ var _ MappedNullable = &BriefInterfaceRequest{}
 
 // BriefInterfaceRequest Mixin for Interface and VMInterface serializers that adds a `mac_address` shortcut field for creating/updating the primary MACAddress in a single request. The validated write is centralized on the interface model (BaseInterface.set_primary_mac_address); this mixin is a thin adapter that owns the permission check, the shortcut-vs-primary_mac_address conflict guard, and translating the model's validation errors into API errors.
 type BriefInterfaceRequest struct {
-	Device               BriefCoolingIntakeRequestDevice `json:"device"`
-	Name                 string                          `json:"name"`
-	Description          *string                         `json:"description,omitempty"`
+	Device               DeviceRef `json:"device"`
+	Name                 string    `json:"name"`
+	Description          *string   `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _BriefInterfaceRequest BriefInterfaceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefInterfaceRequest(device BriefCoolingIntakeRequestDevice, name string) *BriefInterfaceRequest {
+func NewBriefInterfaceRequest(device DeviceRef, name string) *BriefInterfaceRequest {
 	this := BriefInterfaceRequest{}
 	this.Device = device
 	this.Name = name
@@ -47,9 +47,9 @@ func NewBriefInterfaceRequestWithDefaults() *BriefInterfaceRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *BriefInterfaceRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BriefInterfaceRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *BriefInterfaceRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BriefInterfaceRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BriefInterfaceRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *BriefInterfaceRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice,
 }
 
 // SetDevice sets field value
-func (o *BriefInterfaceRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BriefInterfaceRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 

@@ -20,20 +20,20 @@ var _ MappedNullable = &PatchedWritableCircuitRequest{}
 // PatchedWritableCircuitRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableCircuitRequest struct {
 	// Unique circuit ID
-	Cid             *string                                   `json:"cid,omitempty"`
-	Provider        *BriefCircuitRequestProvider              `json:"provider,omitempty"`
-	ProviderAccount NullableBulkCircuitRequestProviderAccount `json:"provider_account,omitempty"`
-	Type            *BulkCircuitRequestType                   `json:"type,omitempty"`
-	Status          *BulkCircuitRequestStatus                 `json:"status,omitempty"`
-	Tenant          NullableASNRangeRequestTenant             `json:"tenant,omitempty"`
-	InstallDate     NullableString                            `json:"install_date,omitempty"`
-	TerminationDate NullableString                            `json:"termination_date,omitempty"`
+	Cid             *string                    `json:"cid,omitempty"`
+	Provider        *ProviderRef               `json:"provider,omitempty"`
+	ProviderAccount NullableProviderAccountRef `json:"provider_account,omitempty"`
+	Type            *CircuitTypeRef            `json:"type,omitempty"`
+	Status          *BulkCircuitRequestStatus  `json:"status,omitempty"`
+	Tenant          NullableTenantRef          `json:"tenant,omitempty"`
+	InstallDate     NullableString             `json:"install_date,omitempty"`
+	TerminationDate NullableString             `json:"termination_date,omitempty"`
 	// Committed rate
 	CommitRate           NullableInt32                          `json:"commit_rate,omitempty"`
 	Description          *string                                `json:"description,omitempty"`
 	Distance             NullableFloat64                        `json:"distance,omitempty"`
 	DistanceUnit         NullableBulkCircuitRequestDistanceUnit `json:"distance_unit,omitempty"`
-	Owner                NullableASNRangeRequestOwner           `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                       `json:"owner,omitempty"`
 	Comments             *string                                `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                     `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                 `json:"custom_fields,omitempty"`
@@ -92,9 +92,9 @@ func (o *PatchedWritableCircuitRequest) SetCid(v string) {
 }
 
 // GetProvider returns the Provider field value if set, zero value otherwise.
-func (o *PatchedWritableCircuitRequest) GetProvider() BriefCircuitRequestProvider {
+func (o *PatchedWritableCircuitRequest) GetProvider() ProviderRef {
 	if o == nil || IsNil(o.Provider) {
-		var ret BriefCircuitRequestProvider
+		var ret ProviderRef
 		return ret
 	}
 	return *o.Provider
@@ -102,7 +102,7 @@ func (o *PatchedWritableCircuitRequest) GetProvider() BriefCircuitRequestProvide
 
 // GetProviderOk returns a tuple with the Provider field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableCircuitRequest) GetProviderOk() (*BriefCircuitRequestProvider, bool) {
+func (o *PatchedWritableCircuitRequest) GetProviderOk() (*ProviderRef, bool) {
 	if o == nil || IsNil(o.Provider) {
 		return nil, false
 	}
@@ -118,15 +118,15 @@ func (o *PatchedWritableCircuitRequest) HasProvider() bool {
 	return false
 }
 
-// SetProvider gets a reference to the given BriefCircuitRequestProvider and assigns it to the Provider field.
-func (o *PatchedWritableCircuitRequest) SetProvider(v BriefCircuitRequestProvider) {
+// SetProvider gets a reference to the given ProviderRef and assigns it to the Provider field.
+func (o *PatchedWritableCircuitRequest) SetProvider(v ProviderRef) {
 	o.Provider = &v
 }
 
 // GetProviderAccount returns the ProviderAccount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCircuitRequest) GetProviderAccount() BulkCircuitRequestProviderAccount {
+func (o *PatchedWritableCircuitRequest) GetProviderAccount() ProviderAccountRef {
 	if o == nil || IsNil(o.ProviderAccount.Get()) {
-		var ret BulkCircuitRequestProviderAccount
+		var ret ProviderAccountRef
 		return ret
 	}
 	return *o.ProviderAccount.Get()
@@ -135,7 +135,7 @@ func (o *PatchedWritableCircuitRequest) GetProviderAccount() BulkCircuitRequestP
 // GetProviderAccountOk returns a tuple with the ProviderAccount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCircuitRequest) GetProviderAccountOk() (*BulkCircuitRequestProviderAccount, bool) {
+func (o *PatchedWritableCircuitRequest) GetProviderAccountOk() (*ProviderAccountRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -151,8 +151,8 @@ func (o *PatchedWritableCircuitRequest) HasProviderAccount() bool {
 	return false
 }
 
-// SetProviderAccount gets a reference to the given NullableBulkCircuitRequestProviderAccount and assigns it to the ProviderAccount field.
-func (o *PatchedWritableCircuitRequest) SetProviderAccount(v BulkCircuitRequestProviderAccount) {
+// SetProviderAccount gets a reference to the given NullableProviderAccountRef and assigns it to the ProviderAccount field.
+func (o *PatchedWritableCircuitRequest) SetProviderAccount(v ProviderAccountRef) {
 	o.ProviderAccount.Set(&v)
 }
 
@@ -167,9 +167,9 @@ func (o *PatchedWritableCircuitRequest) UnsetProviderAccount() {
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
-func (o *PatchedWritableCircuitRequest) GetType() BulkCircuitRequestType {
+func (o *PatchedWritableCircuitRequest) GetType() CircuitTypeRef {
 	if o == nil || IsNil(o.Type) {
-		var ret BulkCircuitRequestType
+		var ret CircuitTypeRef
 		return ret
 	}
 	return *o.Type
@@ -177,7 +177,7 @@ func (o *PatchedWritableCircuitRequest) GetType() BulkCircuitRequestType {
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableCircuitRequest) GetTypeOk() (*BulkCircuitRequestType, bool) {
+func (o *PatchedWritableCircuitRequest) GetTypeOk() (*CircuitTypeRef, bool) {
 	if o == nil || IsNil(o.Type) {
 		return nil, false
 	}
@@ -193,8 +193,8 @@ func (o *PatchedWritableCircuitRequest) HasType() bool {
 	return false
 }
 
-// SetType gets a reference to the given BulkCircuitRequestType and assigns it to the Type field.
-func (o *PatchedWritableCircuitRequest) SetType(v BulkCircuitRequestType) {
+// SetType gets a reference to the given CircuitTypeRef and assigns it to the Type field.
+func (o *PatchedWritableCircuitRequest) SetType(v CircuitTypeRef) {
 	o.Type = &v
 }
 
@@ -231,9 +231,9 @@ func (o *PatchedWritableCircuitRequest) SetStatus(v BulkCircuitRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCircuitRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedWritableCircuitRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -242,7 +242,7 @@ func (o *PatchedWritableCircuitRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCircuitRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedWritableCircuitRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -258,8 +258,8 @@ func (o *PatchedWritableCircuitRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedWritableCircuitRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedWritableCircuitRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -521,9 +521,9 @@ func (o *PatchedWritableCircuitRequest) UnsetDistanceUnit() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableCircuitRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableCircuitRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -532,7 +532,7 @@ func (o *PatchedWritableCircuitRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableCircuitRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableCircuitRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -548,8 +548,8 @@ func (o *PatchedWritableCircuitRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableCircuitRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableCircuitRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

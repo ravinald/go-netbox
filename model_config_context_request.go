@@ -19,27 +19,27 @@ var _ MappedNullable = &ConfigContextRequest{}
 
 // ConfigContextRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type ConfigContextRequest struct {
-	Name                 string                                     `json:"name"`
-	Weight               *int32                                     `json:"weight,omitempty"`
-	Profile              NullableBulkConfigContextRequestProfile    `json:"profile,omitempty"`
-	Description          *string                                    `json:"description,omitempty"`
-	IsActive             *bool                                      `json:"is_active,omitempty"`
-	Regions              []int64                                    `json:"regions,omitempty"`
-	SiteGroups           []int64                                    `json:"site_groups,omitempty"`
-	Sites                []int64                                    `json:"sites,omitempty"`
-	Locations            []int64                                    `json:"locations,omitempty"`
-	DeviceTypes          []int64                                    `json:"device_types,omitempty"`
-	Roles                []int64                                    `json:"roles,omitempty"`
-	Platforms            []int64                                    `json:"platforms,omitempty"`
-	ClusterTypes         []int64                                    `json:"cluster_types,omitempty"`
-	ClusterGroups        []int64                                    `json:"cluster_groups,omitempty"`
-	Clusters             []int64                                    `json:"clusters,omitempty"`
-	TenantGroups         []int64                                    `json:"tenant_groups,omitempty"`
-	Tenants              []int64                                    `json:"tenants,omitempty"`
-	Owner                NullableASNRangeRequestOwner               `json:"owner,omitempty"`
-	Tags                 []string                                   `json:"tags,omitempty"`
-	DataSource           *BulkConfigContextProfileRequestDataSource `json:"data_source,omitempty"`
-	Data                 interface{}                                `json:"data"`
+	Name                 string                          `json:"name"`
+	Weight               *int32                          `json:"weight,omitempty"`
+	Profile              NullableConfigContextProfileRef `json:"profile,omitempty"`
+	Description          *string                         `json:"description,omitempty"`
+	IsActive             *bool                           `json:"is_active,omitempty"`
+	Regions              []int64                         `json:"regions,omitempty"`
+	SiteGroups           []int64                         `json:"site_groups,omitempty"`
+	Sites                []int64                         `json:"sites,omitempty"`
+	Locations            []int64                         `json:"locations,omitempty"`
+	DeviceTypes          []int64                         `json:"device_types,omitempty"`
+	Roles                []int64                         `json:"roles,omitempty"`
+	Platforms            []int64                         `json:"platforms,omitempty"`
+	ClusterTypes         []int64                         `json:"cluster_types,omitempty"`
+	ClusterGroups        []int64                         `json:"cluster_groups,omitempty"`
+	Clusters             []int64                         `json:"clusters,omitempty"`
+	TenantGroups         []int64                         `json:"tenant_groups,omitempty"`
+	Tenants              []int64                         `json:"tenants,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
+	Tags                 []string                        `json:"tags,omitempty"`
+	DataSource           *DataSourceRef                  `json:"data_source,omitempty"`
+	Data                 interface{}                     `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -121,9 +121,9 @@ func (o *ConfigContextRequest) SetWeight(v int32) {
 }
 
 // GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ConfigContextRequest) GetProfile() BulkConfigContextRequestProfile {
+func (o *ConfigContextRequest) GetProfile() ConfigContextProfileRef {
 	if o == nil || IsNil(o.Profile.Get()) {
-		var ret BulkConfigContextRequestProfile
+		var ret ConfigContextProfileRef
 		return ret
 	}
 	return *o.Profile.Get()
@@ -132,7 +132,7 @@ func (o *ConfigContextRequest) GetProfile() BulkConfigContextRequestProfile {
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ConfigContextRequest) GetProfileOk() (*BulkConfigContextRequestProfile, bool) {
+func (o *ConfigContextRequest) GetProfileOk() (*ConfigContextProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,8 +148,8 @@ func (o *ConfigContextRequest) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given NullableBulkConfigContextRequestProfile and assigns it to the Profile field.
-func (o *ConfigContextRequest) SetProfile(v BulkConfigContextRequestProfile) {
+// SetProfile gets a reference to the given NullableConfigContextProfileRef and assigns it to the Profile field.
+func (o *ConfigContextRequest) SetProfile(v ConfigContextProfileRef) {
 	o.Profile.Set(&v)
 }
 
@@ -612,9 +612,9 @@ func (o *ConfigContextRequest) SetTenants(v []int64) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ConfigContextRequest) GetOwner() ASNRangeRequestOwner {
+func (o *ConfigContextRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -623,7 +623,7 @@ func (o *ConfigContextRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ConfigContextRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *ConfigContextRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -639,8 +639,8 @@ func (o *ConfigContextRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *ConfigContextRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *ConfigContextRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -687,9 +687,9 @@ func (o *ConfigContextRequest) SetTags(v []string) {
 }
 
 // GetDataSource returns the DataSource field value if set, zero value otherwise.
-func (o *ConfigContextRequest) GetDataSource() BulkConfigContextProfileRequestDataSource {
+func (o *ConfigContextRequest) GetDataSource() DataSourceRef {
 	if o == nil || IsNil(o.DataSource) {
-		var ret BulkConfigContextProfileRequestDataSource
+		var ret DataSourceRef
 		return ret
 	}
 	return *o.DataSource
@@ -697,7 +697,7 @@ func (o *ConfigContextRequest) GetDataSource() BulkConfigContextProfileRequestDa
 
 // GetDataSourceOk returns a tuple with the DataSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ConfigContextRequest) GetDataSourceOk() (*BulkConfigContextProfileRequestDataSource, bool) {
+func (o *ConfigContextRequest) GetDataSourceOk() (*DataSourceRef, bool) {
 	if o == nil || IsNil(o.DataSource) {
 		return nil, false
 	}
@@ -713,8 +713,8 @@ func (o *ConfigContextRequest) HasDataSource() bool {
 	return false
 }
 
-// SetDataSource gets a reference to the given BulkConfigContextProfileRequestDataSource and assigns it to the DataSource field.
-func (o *ConfigContextRequest) SetDataSource(v BulkConfigContextProfileRequestDataSource) {
+// SetDataSource gets a reference to the given DataSourceRef and assigns it to the DataSource field.
+func (o *ConfigContextRequest) SetDataSource(v DataSourceRef) {
 	o.DataSource = &v
 }
 

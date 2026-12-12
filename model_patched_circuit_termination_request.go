@@ -19,10 +19,10 @@ var _ MappedNullable = &PatchedCircuitTerminationRequest{}
 
 // PatchedCircuitTerminationRequest Adds support for custom fields and tags.
 type PatchedCircuitTerminationRequest struct {
-	Circuit         *BulkCircuitTerminationRequestCircuit `json:"circuit,omitempty"`
-	TermSide        *TerminationSide1                     `json:"term_side,omitempty"`
-	TerminationType NullableString                        `json:"termination_type,omitempty"`
-	TerminationId   NullableInt64                         `json:"termination_id,omitempty"`
+	Circuit         *CircuitRef       `json:"circuit,omitempty"`
+	TermSide        *TerminationSide1 `json:"term_side,omitempty"`
+	TerminationType NullableString    `json:"termination_type,omitempty"`
+	TerminationId   NullableInt64     `json:"termination_id,omitempty"`
 	// Physical circuit speed
 	PortSpeed NullableInt32 `json:"port_speed,omitempty"`
 	// Upstream speed, if different from port speed
@@ -59,9 +59,9 @@ func NewPatchedCircuitTerminationRequestWithDefaults() *PatchedCircuitTerminatio
 }
 
 // GetCircuit returns the Circuit field value if set, zero value otherwise.
-func (o *PatchedCircuitTerminationRequest) GetCircuit() BulkCircuitTerminationRequestCircuit {
+func (o *PatchedCircuitTerminationRequest) GetCircuit() CircuitRef {
 	if o == nil || IsNil(o.Circuit) {
-		var ret BulkCircuitTerminationRequestCircuit
+		var ret CircuitRef
 		return ret
 	}
 	return *o.Circuit
@@ -69,7 +69,7 @@ func (o *PatchedCircuitTerminationRequest) GetCircuit() BulkCircuitTerminationRe
 
 // GetCircuitOk returns a tuple with the Circuit field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedCircuitTerminationRequest) GetCircuitOk() (*BulkCircuitTerminationRequestCircuit, bool) {
+func (o *PatchedCircuitTerminationRequest) GetCircuitOk() (*CircuitRef, bool) {
 	if o == nil || IsNil(o.Circuit) {
 		return nil, false
 	}
@@ -85,8 +85,8 @@ func (o *PatchedCircuitTerminationRequest) HasCircuit() bool {
 	return false
 }
 
-// SetCircuit gets a reference to the given BulkCircuitTerminationRequestCircuit and assigns it to the Circuit field.
-func (o *PatchedCircuitTerminationRequest) SetCircuit(v BulkCircuitTerminationRequestCircuit) {
+// SetCircuit gets a reference to the given CircuitRef and assigns it to the Circuit field.
+func (o *PatchedCircuitTerminationRequest) SetCircuit(v CircuitRef) {
 	o.Circuit = &v
 }
 

@@ -19,13 +19,13 @@ var _ MappedNullable = &TunnelTerminationRequest{}
 
 // TunnelTerminationRequest Adds support for custom fields and tags.
 type TunnelTerminationRequest struct {
-	Tunnel               BulkTunnelTerminationRequestTunnel  `json:"tunnel"`
-	Role                 BulkTunnelTerminationRequestRole    `json:"role"`
-	TerminationType      string                              `json:"termination_type"`
-	TerminationId        NullableInt64                       `json:"termination_id,omitempty"`
-	OutsideIp            NullableBulkDeviceRequestPrimaryIp4 `json:"outside_ip,omitempty"`
-	Tags                 []NestedTagRequest                  `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}              `json:"custom_fields,omitempty"`
+	Tunnel               TunnelRef                        `json:"tunnel"`
+	Role                 BulkTunnelTerminationRequestRole `json:"role"`
+	TerminationType      string                           `json:"termination_type"`
+	TerminationId        NullableInt64                    `json:"termination_id,omitempty"`
+	OutsideIp            NullableIPAddressRef             `json:"outside_ip,omitempty"`
+	Tags                 []NestedTagRequest               `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}           `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,7 +35,7 @@ type _TunnelTerminationRequest TunnelTerminationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTunnelTerminationRequest(tunnel BulkTunnelTerminationRequestTunnel, role BulkTunnelTerminationRequestRole, terminationType string) *TunnelTerminationRequest {
+func NewTunnelTerminationRequest(tunnel TunnelRef, role BulkTunnelTerminationRequestRole, terminationType string) *TunnelTerminationRequest {
 	this := TunnelTerminationRequest{}
 	this.Tunnel = tunnel
 	this.Role = role
@@ -52,9 +52,9 @@ func NewTunnelTerminationRequestWithDefaults() *TunnelTerminationRequest {
 }
 
 // GetTunnel returns the Tunnel field value
-func (o *TunnelTerminationRequest) GetTunnel() BulkTunnelTerminationRequestTunnel {
+func (o *TunnelTerminationRequest) GetTunnel() TunnelRef {
 	if o == nil {
-		var ret BulkTunnelTerminationRequestTunnel
+		var ret TunnelRef
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *TunnelTerminationRequest) GetTunnel() BulkTunnelTerminationRequestTunne
 
 // GetTunnelOk returns a tuple with the Tunnel field value
 // and a boolean to check if the value has been set.
-func (o *TunnelTerminationRequest) GetTunnelOk() (*BulkTunnelTerminationRequestTunnel, bool) {
+func (o *TunnelTerminationRequest) GetTunnelOk() (*TunnelRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,7 +71,7 @@ func (o *TunnelTerminationRequest) GetTunnelOk() (*BulkTunnelTerminationRequestT
 }
 
 // SetTunnel sets field value
-func (o *TunnelTerminationRequest) SetTunnel(v BulkTunnelTerminationRequestTunnel) {
+func (o *TunnelTerminationRequest) SetTunnel(v TunnelRef) {
 	o.Tunnel = v
 }
 
@@ -167,9 +167,9 @@ func (o *TunnelTerminationRequest) UnsetTerminationId() {
 }
 
 // GetOutsideIp returns the OutsideIp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TunnelTerminationRequest) GetOutsideIp() BulkDeviceRequestPrimaryIp4 {
+func (o *TunnelTerminationRequest) GetOutsideIp() IPAddressRef {
 	if o == nil || IsNil(o.OutsideIp.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.OutsideIp.Get()
@@ -178,7 +178,7 @@ func (o *TunnelTerminationRequest) GetOutsideIp() BulkDeviceRequestPrimaryIp4 {
 // GetOutsideIpOk returns a tuple with the OutsideIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TunnelTerminationRequest) GetOutsideIpOk() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *TunnelTerminationRequest) GetOutsideIpOk() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -194,8 +194,8 @@ func (o *TunnelTerminationRequest) HasOutsideIp() bool {
 	return false
 }
 
-// SetOutsideIp gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the OutsideIp field.
-func (o *TunnelTerminationRequest) SetOutsideIp(v BulkDeviceRequestPrimaryIp4) {
+// SetOutsideIp gets a reference to the given NullableIPAddressRef and assigns it to the OutsideIp field.
+func (o *TunnelTerminationRequest) SetOutsideIp(v IPAddressRef) {
 	o.OutsideIp.Set(&v)
 }
 

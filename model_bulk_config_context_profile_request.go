@@ -23,11 +23,11 @@ type BulkConfigContextProfileRequest struct {
 	Name        string  `json:"name"`
 	Description *string `json:"description,omitempty"`
 	// A JSON schema specifying the structure of the context data for this profile
-	Schema               interface{}                                `json:"schema,omitempty"`
-	Tags                 []NestedTagRequest                         `json:"tags,omitempty"`
-	Owner                NullableASNRangeRequestOwner               `json:"owner,omitempty"`
-	Comments             *string                                    `json:"comments,omitempty"`
-	DataSource           *BulkConfigContextProfileRequestDataSource `json:"data_source,omitempty"`
+	Schema               interface{}        `json:"schema,omitempty"`
+	Tags                 []NestedTagRequest `json:"tags,omitempty"`
+	Owner                NullableOwnerRef   `json:"owner,omitempty"`
+	Comments             *string            `json:"comments,omitempty"`
+	DataSource           *DataSourceRef     `json:"data_source,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -198,9 +198,9 @@ func (o *BulkConfigContextProfileRequest) SetTags(v []NestedTagRequest) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkConfigContextProfileRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkConfigContextProfileRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -209,7 +209,7 @@ func (o *BulkConfigContextProfileRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkConfigContextProfileRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkConfigContextProfileRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -225,8 +225,8 @@ func (o *BulkConfigContextProfileRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkConfigContextProfileRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkConfigContextProfileRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -273,9 +273,9 @@ func (o *BulkConfigContextProfileRequest) SetComments(v string) {
 }
 
 // GetDataSource returns the DataSource field value if set, zero value otherwise.
-func (o *BulkConfigContextProfileRequest) GetDataSource() BulkConfigContextProfileRequestDataSource {
+func (o *BulkConfigContextProfileRequest) GetDataSource() DataSourceRef {
 	if o == nil || IsNil(o.DataSource) {
-		var ret BulkConfigContextProfileRequestDataSource
+		var ret DataSourceRef
 		return ret
 	}
 	return *o.DataSource
@@ -283,7 +283,7 @@ func (o *BulkConfigContextProfileRequest) GetDataSource() BulkConfigContextProfi
 
 // GetDataSourceOk returns a tuple with the DataSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BulkConfigContextProfileRequest) GetDataSourceOk() (*BulkConfigContextProfileRequestDataSource, bool) {
+func (o *BulkConfigContextProfileRequest) GetDataSourceOk() (*DataSourceRef, bool) {
 	if o == nil || IsNil(o.DataSource) {
 		return nil, false
 	}
@@ -299,8 +299,8 @@ func (o *BulkConfigContextProfileRequest) HasDataSource() bool {
 	return false
 }
 
-// SetDataSource gets a reference to the given BulkConfigContextProfileRequestDataSource and assigns it to the DataSource field.
-func (o *BulkConfigContextProfileRequest) SetDataSource(v BulkConfigContextProfileRequestDataSource) {
+// SetDataSource gets a reference to the given DataSourceRef and assigns it to the DataSource field.
+func (o *BulkConfigContextProfileRequest) SetDataSource(v DataSourceRef) {
 	o.DataSource = &v
 }
 

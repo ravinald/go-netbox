@@ -25,7 +25,7 @@ type BriefModuleBayType struct {
 	Name                 string                    `json:"name"`
 	Slug                 string                    `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
 	Manufacturer         NullableBriefManufacturer `json:"manufacturer,omitempty"`
-	Color                *BriefModuleBayTypeColor  `json:"color,omitempty"`
+	Color                *string                   `json:"color,omitempty"`
 	Description          *string                   `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -218,9 +218,9 @@ func (o *BriefModuleBayType) UnsetManufacturer() {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *BriefModuleBayType) GetColor() BriefModuleBayTypeColor {
+func (o *BriefModuleBayType) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -228,7 +228,7 @@ func (o *BriefModuleBayType) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BriefModuleBayType) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *BriefModuleBayType) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -244,8 +244,8 @@ func (o *BriefModuleBayType) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *BriefModuleBayType) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *BriefModuleBayType) SetColor(v string) {
 	o.Color = &v
 }
 

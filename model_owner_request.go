@@ -19,11 +19,11 @@ var _ MappedNullable = &OwnerRequest{}
 
 // OwnerRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type OwnerRequest struct {
-	Name                 string                        `json:"name"`
-	Group                NullableBulkOwnerRequestGroup `json:"group,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	UserGroups           []int64                       `json:"user_groups,omitempty"`
-	Users                []int64                       `json:"users,omitempty"`
+	Name                 string                `json:"name"`
+	Group                NullableOwnerGroupRef `json:"group,omitempty"`
+	Description          *string               `json:"description,omitempty"`
+	UserGroups           []int64               `json:"user_groups,omitempty"`
+	Users                []int64               `json:"users,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -72,9 +72,9 @@ func (o *OwnerRequest) SetName(v string) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OwnerRequest) GetGroup() BulkOwnerRequestGroup {
+func (o *OwnerRequest) GetGroup() OwnerGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkOwnerRequestGroup
+		var ret OwnerGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -83,7 +83,7 @@ func (o *OwnerRequest) GetGroup() BulkOwnerRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OwnerRequest) GetGroupOk() (*BulkOwnerRequestGroup, bool) {
+func (o *OwnerRequest) GetGroupOk() (*OwnerGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *OwnerRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkOwnerRequestGroup and assigns it to the Group field.
-func (o *OwnerRequest) SetGroup(v BulkOwnerRequestGroup) {
+// SetGroup gets a reference to the given NullableOwnerGroupRef and assigns it to the Group field.
+func (o *OwnerRequest) SetGroup(v OwnerGroupRef) {
 	o.Group.Set(&v)
 }
 

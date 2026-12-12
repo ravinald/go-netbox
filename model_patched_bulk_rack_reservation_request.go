@@ -20,13 +20,13 @@ var _ MappedNullable = &PatchedBulkRackReservationRequest{}
 // PatchedBulkRackReservationRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkRackReservationRequest struct {
 	Id                   int64                             `json:"id"`
-	Rack                 *BulkRackReservationRequestRack   `json:"rack,omitempty"`
+	Rack                 *RackRef                          `json:"rack,omitempty"`
 	Units                []int32                           `json:"units,omitempty"`
 	Status               *BulkRackReservationRequestStatus `json:"status,omitempty"`
-	User                 *BookmarkRequestUser              `json:"user,omitempty"`
-	Tenant               NullableASNRangeRequestTenant     `json:"tenant,omitempty"`
+	User                 *UserRef                          `json:"user,omitempty"`
+	Tenant               NullableTenantRef                 `json:"tenant,omitempty"`
 	Description          *string                           `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner      `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                  `json:"owner,omitempty"`
 	Comments             *string                           `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
@@ -78,9 +78,9 @@ func (o *PatchedBulkRackReservationRequest) SetId(v int64) {
 }
 
 // GetRack returns the Rack field value if set, zero value otherwise.
-func (o *PatchedBulkRackReservationRequest) GetRack() BulkRackReservationRequestRack {
+func (o *PatchedBulkRackReservationRequest) GetRack() RackRef {
 	if o == nil || IsNil(o.Rack) {
-		var ret BulkRackReservationRequestRack
+		var ret RackRef
 		return ret
 	}
 	return *o.Rack
@@ -88,7 +88,7 @@ func (o *PatchedBulkRackReservationRequest) GetRack() BulkRackReservationRequest
 
 // GetRackOk returns a tuple with the Rack field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkRackReservationRequest) GetRackOk() (*BulkRackReservationRequestRack, bool) {
+func (o *PatchedBulkRackReservationRequest) GetRackOk() (*RackRef, bool) {
 	if o == nil || IsNil(o.Rack) {
 		return nil, false
 	}
@@ -104,8 +104,8 @@ func (o *PatchedBulkRackReservationRequest) HasRack() bool {
 	return false
 }
 
-// SetRack gets a reference to the given BulkRackReservationRequestRack and assigns it to the Rack field.
-func (o *PatchedBulkRackReservationRequest) SetRack(v BulkRackReservationRequestRack) {
+// SetRack gets a reference to the given RackRef and assigns it to the Rack field.
+func (o *PatchedBulkRackReservationRequest) SetRack(v RackRef) {
 	o.Rack = &v
 }
 
@@ -174,9 +174,9 @@ func (o *PatchedBulkRackReservationRequest) SetStatus(v BulkRackReservationReque
 }
 
 // GetUser returns the User field value if set, zero value otherwise.
-func (o *PatchedBulkRackReservationRequest) GetUser() BookmarkRequestUser {
+func (o *PatchedBulkRackReservationRequest) GetUser() UserRef {
 	if o == nil || IsNil(o.User) {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 	return *o.User
@@ -184,7 +184,7 @@ func (o *PatchedBulkRackReservationRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkRackReservationRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *PatchedBulkRackReservationRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
@@ -200,15 +200,15 @@ func (o *PatchedBulkRackReservationRequest) HasUser() bool {
 	return false
 }
 
-// SetUser gets a reference to the given BookmarkRequestUser and assigns it to the User field.
-func (o *PatchedBulkRackReservationRequest) SetUser(v BookmarkRequestUser) {
+// SetUser gets a reference to the given UserRef and assigns it to the User field.
+func (o *PatchedBulkRackReservationRequest) SetUser(v UserRef) {
 	o.User = &v
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkRackReservationRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkRackReservationRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -217,7 +217,7 @@ func (o *PatchedBulkRackReservationRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkRackReservationRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkRackReservationRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -233,8 +233,8 @@ func (o *PatchedBulkRackReservationRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkRackReservationRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkRackReservationRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -281,9 +281,9 @@ func (o *PatchedBulkRackReservationRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkRackReservationRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkRackReservationRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -292,7 +292,7 @@ func (o *PatchedBulkRackReservationRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkRackReservationRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkRackReservationRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -308,8 +308,8 @@ func (o *PatchedBulkRackReservationRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkRackReservationRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkRackReservationRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

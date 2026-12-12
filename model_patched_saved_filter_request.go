@@ -19,16 +19,16 @@ var _ MappedNullable = &PatchedSavedFilterRequest{}
 
 // PatchedSavedFilterRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type PatchedSavedFilterRequest struct {
-	ObjectTypes          []string                     `json:"object_types,omitempty"`
-	Name                 *string                      `json:"name,omitempty"`
-	Slug                 *string                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description          *string                      `json:"description,omitempty"`
-	User                 NullableInt64                `json:"user,omitempty"`
-	Weight               *int32                       `json:"weight,omitempty"`
-	Enabled              *bool                        `json:"enabled,omitempty"`
-	Shared               *bool                        `json:"shared,omitempty"`
-	Parameters           interface{}                  `json:"parameters,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	ObjectTypes          []string         `json:"object_types,omitempty"`
+	Name                 *string          `json:"name,omitempty"`
+	Slug                 *string          `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description          *string          `json:"description,omitempty"`
+	User                 NullableInt64    `json:"user,omitempty"`
+	Weight               *int32           `json:"weight,omitempty"`
+	Enabled              *bool            `json:"enabled,omitempty"`
+	Shared               *bool            `json:"shared,omitempty"`
+	Parameters           interface{}      `json:"parameters,omitempty"`
+	Owner                NullableOwnerRef `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -352,9 +352,9 @@ func (o *PatchedSavedFilterRequest) SetParameters(v interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedSavedFilterRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedSavedFilterRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -363,7 +363,7 @@ func (o *PatchedSavedFilterRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedSavedFilterRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedSavedFilterRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -379,8 +379,8 @@ func (o *PatchedSavedFilterRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedSavedFilterRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedSavedFilterRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

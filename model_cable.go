@@ -32,7 +32,7 @@ type Cable struct {
 	Tenant               NullableBriefTenant          `json:"tenant,omitempty"`
 	Bundle               NullableBriefCableBundle     `json:"bundle,omitempty"`
 	Label                *string                      `json:"label,omitempty"`
-	Color                *BriefModuleBayTypeColor     `json:"color,omitempty"`
+	Color                *string                      `json:"color,omitempty"`
 	Length               NullableFloat64              `json:"length,omitempty"`
 	LengthUnit           NullableCableLengthUnit      `json:"length_unit,omitempty"`
 	Description          *string                      `json:"description,omitempty"`
@@ -461,9 +461,9 @@ func (o *Cable) SetLabel(v string) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *Cable) GetColor() BriefModuleBayTypeColor {
+func (o *Cable) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -471,7 +471,7 @@ func (o *Cable) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Cable) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *Cable) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -487,8 +487,8 @@ func (o *Cable) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *Cable) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *Cable) SetColor(v string) {
 	o.Color = &v
 }
 

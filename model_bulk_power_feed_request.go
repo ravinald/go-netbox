@@ -19,26 +19,26 @@ var _ MappedNullable = &BulkPowerFeedRequest{}
 
 // BulkPowerFeedRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkPowerFeedRequest struct {
-	Id         int64                              `json:"id"`
-	PowerPanel BulkPowerFeedRequestPowerPanel     `json:"power_panel"`
-	Rack       NullableBulkCoolingFeedRequestRack `json:"rack,omitempty"`
-	Name       string                             `json:"name"`
-	Status     *BulkCoolingFeedRequestStatus      `json:"status,omitempty"`
-	Type       *BulkPowerFeedRequestType          `json:"type,omitempty"`
-	Supply     *BulkPowerFeedRequestSupply        `json:"supply,omitempty"`
-	Phase      *BulkPowerFeedRequestPhase         `json:"phase,omitempty"`
-	Voltage    *int32                             `json:"voltage,omitempty"`
-	Amperage   *int32                             `json:"amperage,omitempty"`
+	Id         int64                         `json:"id"`
+	PowerPanel PowerPanelRef                 `json:"power_panel"`
+	Rack       NullableRackRef               `json:"rack,omitempty"`
+	Name       string                        `json:"name"`
+	Status     *BulkCoolingFeedRequestStatus `json:"status,omitempty"`
+	Type       *BulkPowerFeedRequestType     `json:"type,omitempty"`
+	Supply     *BulkPowerFeedRequestSupply   `json:"supply,omitempty"`
+	Phase      *BulkPowerFeedRequestPhase    `json:"phase,omitempty"`
+	Voltage    *int32                        `json:"voltage,omitempty"`
+	Amperage   *int32                        `json:"amperage,omitempty"`
 	// Maximum permissible draw (percentage)
 	MaxUtilization *int32 `json:"max_utilization,omitempty"`
 	// Treat as if a cable is connected
-	MarkConnected        *bool                         `json:"mark_connected,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	MarkConnected        *bool                  `json:"mark_connected,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -48,7 +48,7 @@ type _BulkPowerFeedRequest BulkPowerFeedRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkPowerFeedRequest(id int64, powerPanel BulkPowerFeedRequestPowerPanel, name string) *BulkPowerFeedRequest {
+func NewBulkPowerFeedRequest(id int64, powerPanel PowerPanelRef, name string) *BulkPowerFeedRequest {
 	this := BulkPowerFeedRequest{}
 	this.Id = id
 	this.PowerPanel = powerPanel
@@ -89,9 +89,9 @@ func (o *BulkPowerFeedRequest) SetId(v int64) {
 }
 
 // GetPowerPanel returns the PowerPanel field value
-func (o *BulkPowerFeedRequest) GetPowerPanel() BulkPowerFeedRequestPowerPanel {
+func (o *BulkPowerFeedRequest) GetPowerPanel() PowerPanelRef {
 	if o == nil {
-		var ret BulkPowerFeedRequestPowerPanel
+		var ret PowerPanelRef
 		return ret
 	}
 
@@ -100,7 +100,7 @@ func (o *BulkPowerFeedRequest) GetPowerPanel() BulkPowerFeedRequestPowerPanel {
 
 // GetPowerPanelOk returns a tuple with the PowerPanel field value
 // and a boolean to check if the value has been set.
-func (o *BulkPowerFeedRequest) GetPowerPanelOk() (*BulkPowerFeedRequestPowerPanel, bool) {
+func (o *BulkPowerFeedRequest) GetPowerPanelOk() (*PowerPanelRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -108,14 +108,14 @@ func (o *BulkPowerFeedRequest) GetPowerPanelOk() (*BulkPowerFeedRequestPowerPane
 }
 
 // SetPowerPanel sets field value
-func (o *BulkPowerFeedRequest) SetPowerPanel(v BulkPowerFeedRequestPowerPanel) {
+func (o *BulkPowerFeedRequest) SetPowerPanel(v PowerPanelRef) {
 	o.PowerPanel = v
 }
 
 // GetRack returns the Rack field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkPowerFeedRequest) GetRack() BulkCoolingFeedRequestRack {
+func (o *BulkPowerFeedRequest) GetRack() RackRef {
 	if o == nil || IsNil(o.Rack.Get()) {
-		var ret BulkCoolingFeedRequestRack
+		var ret RackRef
 		return ret
 	}
 	return *o.Rack.Get()
@@ -124,7 +124,7 @@ func (o *BulkPowerFeedRequest) GetRack() BulkCoolingFeedRequestRack {
 // GetRackOk returns a tuple with the Rack field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkPowerFeedRequest) GetRackOk() (*BulkCoolingFeedRequestRack, bool) {
+func (o *BulkPowerFeedRequest) GetRackOk() (*RackRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -140,8 +140,8 @@ func (o *BulkPowerFeedRequest) HasRack() bool {
 	return false
 }
 
-// SetRack gets a reference to the given NullableBulkCoolingFeedRequestRack and assigns it to the Rack field.
-func (o *BulkPowerFeedRequest) SetRack(v BulkCoolingFeedRequestRack) {
+// SetRack gets a reference to the given NullableRackRef and assigns it to the Rack field.
+func (o *BulkPowerFeedRequest) SetRack(v RackRef) {
 	o.Rack.Set(&v)
 }
 
@@ -468,9 +468,9 @@ func (o *BulkPowerFeedRequest) SetDescription(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkPowerFeedRequest) GetTenant() ASNRangeRequestTenant {
+func (o *BulkPowerFeedRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -479,7 +479,7 @@ func (o *BulkPowerFeedRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkPowerFeedRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *BulkPowerFeedRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -495,8 +495,8 @@ func (o *BulkPowerFeedRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *BulkPowerFeedRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *BulkPowerFeedRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -511,9 +511,9 @@ func (o *BulkPowerFeedRequest) UnsetTenant() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkPowerFeedRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkPowerFeedRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -522,7 +522,7 @@ func (o *BulkPowerFeedRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkPowerFeedRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkPowerFeedRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -538,8 +538,8 @@ func (o *BulkPowerFeedRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkPowerFeedRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkPowerFeedRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

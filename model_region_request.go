@@ -19,14 +19,14 @@ var _ MappedNullable = &RegionRequest{}
 
 // RegionRequest Base serializer class for models inheriting from NestedGroupModel.
 type RegionRequest struct {
-	Name                 string                       `json:"name"`
-	Slug                 string                       `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Parent               NullableNestedRegionRequest  `json:"parent,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
+	Name                 string                      `json:"name"`
+	Slug                 string                      `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Parent               NullableNestedRegionRequest `json:"parent,omitempty"`
+	Description          *string                     `json:"description,omitempty"`
+	Tags                 []NestedTagRequest          `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}      `json:"custom_fields,omitempty"`
+	Owner                NullableOwnerRef            `json:"owner,omitempty"`
+	Comments             *string                     `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -239,9 +239,9 @@ func (o *RegionRequest) SetCustomFields(v map[string]interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *RegionRequest) GetOwner() ASNRangeRequestOwner {
+func (o *RegionRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -250,7 +250,7 @@ func (o *RegionRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RegionRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *RegionRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -266,8 +266,8 @@ func (o *RegionRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *RegionRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *RegionRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

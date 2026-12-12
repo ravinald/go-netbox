@@ -19,14 +19,14 @@ var _ MappedNullable = &PatchedTenantRequest{}
 
 // PatchedTenantRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedTenantRequest struct {
-	Name                 *string                        `json:"name,omitempty"`
-	Slug                 *string                        `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Group                NullableBulkTenantRequestGroup `json:"group,omitempty"`
-	Description          *string                        `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner   `json:"owner,omitempty"`
-	Comments             *string                        `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest             `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}         `json:"custom_fields,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Group                NullableTenantGroupRef `json:"group,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -114,9 +114,9 @@ func (o *PatchedTenantRequest) SetSlug(v string) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedTenantRequest) GetGroup() BulkTenantRequestGroup {
+func (o *PatchedTenantRequest) GetGroup() TenantGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkTenantRequestGroup
+		var ret TenantGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -125,7 +125,7 @@ func (o *PatchedTenantRequest) GetGroup() BulkTenantRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedTenantRequest) GetGroupOk() (*BulkTenantRequestGroup, bool) {
+func (o *PatchedTenantRequest) GetGroupOk() (*TenantGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -141,8 +141,8 @@ func (o *PatchedTenantRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkTenantRequestGroup and assigns it to the Group field.
-func (o *PatchedTenantRequest) SetGroup(v BulkTenantRequestGroup) {
+// SetGroup gets a reference to the given NullableTenantGroupRef and assigns it to the Group field.
+func (o *PatchedTenantRequest) SetGroup(v TenantGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -189,9 +189,9 @@ func (o *PatchedTenantRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedTenantRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedTenantRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -200,7 +200,7 @@ func (o *PatchedTenantRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedTenantRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedTenantRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -216,8 +216,8 @@ func (o *PatchedTenantRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedTenantRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedTenantRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

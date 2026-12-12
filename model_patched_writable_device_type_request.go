@@ -20,10 +20,10 @@ var _ MappedNullable = &PatchedWritableDeviceTypeRequest{}
 
 // PatchedWritableDeviceTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableDeviceTypeRequest struct {
-	Manufacturer    *BriefDeviceTypeRequestManufacturer `json:"manufacturer,omitempty"`
-	DefaultPlatform NullableBulkDeviceRequestPlatform   `json:"default_platform,omitempty"`
-	Model           *string                             `json:"model,omitempty"`
-	Slug            *string                             `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Manufacturer    *ManufacturerRef    `json:"manufacturer,omitempty"`
+	DefaultPlatform NullablePlatformRef `json:"default_platform,omitempty"`
+	Model           *string             `json:"model,omitempty"`
+	Slug            *string             `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
 	// Discrete part number (optional)
 	PartNumber *string  `json:"part_number,omitempty"`
 	UHeight    *float64 `json:"u_height,omitempty"`
@@ -37,14 +37,14 @@ type PatchedWritableDeviceTypeRequest struct {
 	Weight        NullableFloat64                         `json:"weight,omitempty"`
 	WeightUnit    NullableBulkDeviceTypeRequestWeightUnit `json:"weight_unit,omitempty"`
 	// The date after which this device type is no longer supported by the manufacturer
-	EndOfLife            NullableString               `json:"end_of_life,omitempty"`
-	FrontImage           **os.File                    `json:"front_image,omitempty"`
-	RearImage            **os.File                    `json:"rear_image,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	EndOfLife            NullableString         `json:"end_of_life,omitempty"`
+	FrontImage           **os.File              `json:"front_image,omitempty"`
+	RearImage            **os.File              `json:"rear_image,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -72,9 +72,9 @@ func NewPatchedWritableDeviceTypeRequestWithDefaults() *PatchedWritableDeviceTyp
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise.
-func (o *PatchedWritableDeviceTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *PatchedWritableDeviceTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer) {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer
@@ -82,7 +82,7 @@ func (o *PatchedWritableDeviceTypeRequest) GetManufacturer() BriefDeviceTypeRequ
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableDeviceTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *PatchedWritableDeviceTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil || IsNil(o.Manufacturer) {
 		return nil, false
 	}
@@ -98,15 +98,15 @@ func (o *PatchedWritableDeviceTypeRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given BriefDeviceTypeRequestManufacturer and assigns it to the Manufacturer field.
-func (o *PatchedWritableDeviceTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+// SetManufacturer gets a reference to the given ManufacturerRef and assigns it to the Manufacturer field.
+func (o *PatchedWritableDeviceTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = &v
 }
 
 // GetDefaultPlatform returns the DefaultPlatform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableDeviceTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatform {
+func (o *PatchedWritableDeviceTypeRequest) GetDefaultPlatform() PlatformRef {
 	if o == nil || IsNil(o.DefaultPlatform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.DefaultPlatform.Get()
@@ -115,7 +115,7 @@ func (o *PatchedWritableDeviceTypeRequest) GetDefaultPlatform() BulkDeviceReques
 // GetDefaultPlatformOk returns a tuple with the DefaultPlatform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableDeviceTypeRequest) GetDefaultPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *PatchedWritableDeviceTypeRequest) GetDefaultPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -131,8 +131,8 @@ func (o *PatchedWritableDeviceTypeRequest) HasDefaultPlatform() bool {
 	return false
 }
 
-// SetDefaultPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the DefaultPlatform field.
-func (o *PatchedWritableDeviceTypeRequest) SetDefaultPlatform(v BulkDeviceRequestPlatform) {
+// SetDefaultPlatform gets a reference to the given NullablePlatformRef and assigns it to the DefaultPlatform field.
+func (o *PatchedWritableDeviceTypeRequest) SetDefaultPlatform(v PlatformRef) {
 	o.DefaultPlatform.Set(&v)
 }
 
@@ -693,9 +693,9 @@ func (o *PatchedWritableDeviceTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableDeviceTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableDeviceTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -704,7 +704,7 @@ func (o *PatchedWritableDeviceTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableDeviceTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableDeviceTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -720,8 +720,8 @@ func (o *PatchedWritableDeviceTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableDeviceTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableDeviceTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

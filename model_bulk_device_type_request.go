@@ -20,11 +20,11 @@ var _ MappedNullable = &BulkDeviceTypeRequest{}
 
 // BulkDeviceTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkDeviceTypeRequest struct {
-	Id              int64                              `json:"id"`
-	Manufacturer    BriefDeviceTypeRequestManufacturer `json:"manufacturer"`
-	DefaultPlatform NullableBulkDeviceRequestPlatform  `json:"default_platform,omitempty"`
-	Model           string                             `json:"model"`
-	Slug            string                             `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Id              int64               `json:"id"`
+	Manufacturer    ManufacturerRef     `json:"manufacturer"`
+	DefaultPlatform NullablePlatformRef `json:"default_platform,omitempty"`
+	Model           string              `json:"model"`
+	Slug            string              `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
 	// Discrete part number (optional)
 	PartNumber *string  `json:"part_number,omitempty"`
 	UHeight    *float64 `json:"u_height,omitempty"`
@@ -38,14 +38,14 @@ type BulkDeviceTypeRequest struct {
 	Weight        NullableFloat64                            `json:"weight,omitempty"`
 	WeightUnit    NullableBulkDeviceTypeRequestWeightUnit    `json:"weight_unit,omitempty"`
 	// The date after which this device type is no longer supported by the manufacturer
-	EndOfLife            NullableString               `json:"end_of_life,omitempty"`
-	FrontImage           **os.File                    `json:"front_image,omitempty"`
-	RearImage            **os.File                    `json:"rear_image,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	EndOfLife            NullableString         `json:"end_of_life,omitempty"`
+	FrontImage           **os.File              `json:"front_image,omitempty"`
+	RearImage            **os.File              `json:"rear_image,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -55,7 +55,7 @@ type _BulkDeviceTypeRequest BulkDeviceTypeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkDeviceTypeRequest(id int64, manufacturer BriefDeviceTypeRequestManufacturer, model string, slug string) *BulkDeviceTypeRequest {
+func NewBulkDeviceTypeRequest(id int64, manufacturer ManufacturerRef, model string, slug string) *BulkDeviceTypeRequest {
 	this := BulkDeviceTypeRequest{}
 	this.Id = id
 	this.Manufacturer = manufacturer
@@ -101,9 +101,9 @@ func (o *BulkDeviceTypeRequest) SetId(v int64) {
 }
 
 // GetManufacturer returns the Manufacturer field value
-func (o *BulkDeviceTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *BulkDeviceTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 
@@ -112,7 +112,7 @@ func (o *BulkDeviceTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufact
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value
 // and a boolean to check if the value has been set.
-func (o *BulkDeviceTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *BulkDeviceTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,14 +120,14 @@ func (o *BulkDeviceTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManu
 }
 
 // SetManufacturer sets field value
-func (o *BulkDeviceTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+func (o *BulkDeviceTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = v
 }
 
 // GetDefaultPlatform returns the DefaultPlatform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkDeviceTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatform {
+func (o *BulkDeviceTypeRequest) GetDefaultPlatform() PlatformRef {
 	if o == nil || IsNil(o.DefaultPlatform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.DefaultPlatform.Get()
@@ -136,7 +136,7 @@ func (o *BulkDeviceTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatform {
 // GetDefaultPlatformOk returns a tuple with the DefaultPlatform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkDeviceTypeRequest) GetDefaultPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *BulkDeviceTypeRequest) GetDefaultPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -152,8 +152,8 @@ func (o *BulkDeviceTypeRequest) HasDefaultPlatform() bool {
 	return false
 }
 
-// SetDefaultPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the DefaultPlatform field.
-func (o *BulkDeviceTypeRequest) SetDefaultPlatform(v BulkDeviceRequestPlatform) {
+// SetDefaultPlatform gets a reference to the given NullablePlatformRef and assigns it to the DefaultPlatform field.
+func (o *BulkDeviceTypeRequest) SetDefaultPlatform(v PlatformRef) {
 	o.DefaultPlatform.Set(&v)
 }
 
@@ -698,9 +698,9 @@ func (o *BulkDeviceTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkDeviceTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkDeviceTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -709,7 +709,7 @@ func (o *BulkDeviceTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkDeviceTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkDeviceTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -725,8 +725,8 @@ func (o *BulkDeviceTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkDeviceTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkDeviceTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

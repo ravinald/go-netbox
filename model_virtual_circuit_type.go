@@ -20,21 +20,21 @@ var _ MappedNullable = &VirtualCircuitType{}
 
 // VirtualCircuitType Base serializer class for models inheriting from OrganizationalModel.
 type VirtualCircuitType struct {
-	Id                   int64                    `json:"id"`
-	Url                  string                   `json:"url"`
-	DisplayUrl           *string                  `json:"display_url,omitempty"`
-	Display              string                   `json:"display"`
-	Name                 string                   `json:"name"`
-	Slug                 string                   `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Color                *BriefModuleBayTypeColor `json:"color,omitempty"`
-	Description          *string                  `json:"description,omitempty"`
-	Owner                NullableBriefOwner       `json:"owner,omitempty"`
-	Comments             *string                  `json:"comments,omitempty"`
-	Tags                 []NestedTag              `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}   `json:"custom_fields,omitempty"`
-	Created              NullableTime             `json:"created,omitempty"`
-	LastUpdated          NullableTime             `json:"last_updated,omitempty"`
-	VirtualCircuitCount  int64                    `json:"virtual_circuit_count"`
+	Id                   int64                  `json:"id"`
+	Url                  string                 `json:"url"`
+	DisplayUrl           *string                `json:"display_url,omitempty"`
+	Display              string                 `json:"display"`
+	Name                 string                 `json:"name"`
+	Slug                 string                 `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Color                *string                `json:"color,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableBriefOwner     `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTag            `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Created              NullableTime           `json:"created,omitempty"`
+	LastUpdated          NullableTime           `json:"last_updated,omitempty"`
+	VirtualCircuitCount  int64                  `json:"virtual_circuit_count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -216,9 +216,9 @@ func (o *VirtualCircuitType) SetSlug(v string) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *VirtualCircuitType) GetColor() BriefModuleBayTypeColor {
+func (o *VirtualCircuitType) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -226,7 +226,7 @@ func (o *VirtualCircuitType) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VirtualCircuitType) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *VirtualCircuitType) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -242,8 +242,8 @@ func (o *VirtualCircuitType) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *VirtualCircuitType) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *VirtualCircuitType) SetColor(v string) {
 	o.Color = &v
 }
 

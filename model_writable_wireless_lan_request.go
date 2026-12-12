@@ -21,16 +21,16 @@ var _ MappedNullable = &WritableWirelessLANRequest{}
 type WritableWirelessLANRequest struct {
 	Ssid                 string                                   `json:"ssid"`
 	Description          *string                                  `json:"description,omitempty"`
-	Group                NullableBulkWirelessLANRequestGroup      `json:"group,omitempty"`
+	Group                NullableWirelessLANGroupRef              `json:"group,omitempty"`
 	Status               *PatchedWritableWirelessLANRequestStatus `json:"status,omitempty"`
-	Vlan                 NullableBulkInterfaceRequestUntaggedVlan `json:"vlan,omitempty"`
+	Vlan                 NullableVLANRef                          `json:"vlan,omitempty"`
 	ScopeType            NullableString                           `json:"scope_type,omitempty"`
 	ScopeId              NullableInt64                            `json:"scope_id,omitempty"`
-	Tenant               NullableASNRangeRequestTenant            `json:"tenant,omitempty"`
+	Tenant               NullableTenantRef                        `json:"tenant,omitempty"`
 	AuthType             NullableAuthenticationType1              `json:"auth_type,omitempty"`
 	AuthCipher           NullableAuthenticationCipher             `json:"auth_cipher,omitempty"`
 	AuthPsk              *string                                  `json:"auth_psk,omitempty"`
-	Owner                NullableASNRangeRequestOwner             `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                         `json:"owner,omitempty"`
 	Comments             *string                                  `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                       `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                   `json:"custom_fields,omitempty"`
@@ -114,9 +114,9 @@ func (o *WritableWirelessLANRequest) SetDescription(v string) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLANRequest) GetGroup() BulkWirelessLANRequestGroup {
+func (o *WritableWirelessLANRequest) GetGroup() WirelessLANGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkWirelessLANRequestGroup
+		var ret WirelessLANGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -125,7 +125,7 @@ func (o *WritableWirelessLANRequest) GetGroup() BulkWirelessLANRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLANRequest) GetGroupOk() (*BulkWirelessLANRequestGroup, bool) {
+func (o *WritableWirelessLANRequest) GetGroupOk() (*WirelessLANGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -141,8 +141,8 @@ func (o *WritableWirelessLANRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkWirelessLANRequestGroup and assigns it to the Group field.
-func (o *WritableWirelessLANRequest) SetGroup(v BulkWirelessLANRequestGroup) {
+// SetGroup gets a reference to the given NullableWirelessLANGroupRef and assigns it to the Group field.
+func (o *WritableWirelessLANRequest) SetGroup(v WirelessLANGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -189,9 +189,9 @@ func (o *WritableWirelessLANRequest) SetStatus(v PatchedWritableWirelessLANReque
 }
 
 // GetVlan returns the Vlan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLANRequest) GetVlan() BulkInterfaceRequestUntaggedVlan {
+func (o *WritableWirelessLANRequest) GetVlan() VLANRef {
 	if o == nil || IsNil(o.Vlan.Get()) {
-		var ret BulkInterfaceRequestUntaggedVlan
+		var ret VLANRef
 		return ret
 	}
 	return *o.Vlan.Get()
@@ -200,7 +200,7 @@ func (o *WritableWirelessLANRequest) GetVlan() BulkInterfaceRequestUntaggedVlan 
 // GetVlanOk returns a tuple with the Vlan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLANRequest) GetVlanOk() (*BulkInterfaceRequestUntaggedVlan, bool) {
+func (o *WritableWirelessLANRequest) GetVlanOk() (*VLANRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -216,8 +216,8 @@ func (o *WritableWirelessLANRequest) HasVlan() bool {
 	return false
 }
 
-// SetVlan gets a reference to the given NullableBulkInterfaceRequestUntaggedVlan and assigns it to the Vlan field.
-func (o *WritableWirelessLANRequest) SetVlan(v BulkInterfaceRequestUntaggedVlan) {
+// SetVlan gets a reference to the given NullableVLANRef and assigns it to the Vlan field.
+func (o *WritableWirelessLANRequest) SetVlan(v VLANRef) {
 	o.Vlan.Set(&v)
 }
 
@@ -318,9 +318,9 @@ func (o *WritableWirelessLANRequest) UnsetScopeId() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLANRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableWirelessLANRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -329,7 +329,7 @@ func (o *WritableWirelessLANRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLANRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableWirelessLANRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -345,8 +345,8 @@ func (o *WritableWirelessLANRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableWirelessLANRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableWirelessLANRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -479,9 +479,9 @@ func (o *WritableWirelessLANRequest) SetAuthPsk(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLANRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableWirelessLANRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -490,7 +490,7 @@ func (o *WritableWirelessLANRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLANRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableWirelessLANRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -506,8 +506,8 @@ func (o *WritableWirelessLANRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableWirelessLANRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableWirelessLANRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

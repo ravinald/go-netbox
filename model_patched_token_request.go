@@ -21,7 +21,7 @@ var _ MappedNullable = &PatchedTokenRequest{}
 // PatchedTokenRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PatchedTokenRequest struct {
 	Version     *BulkTokenRequestVersion `json:"version,omitempty"`
-	User        *BookmarkRequestUser     `json:"user,omitempty"`
+	User        *UserRef                 `json:"user,omitempty"`
 	Description *string                  `json:"description,omitempty"`
 	Expires     NullableTime             `json:"expires,omitempty"`
 	LastUsed    NullableTime             `json:"last_used,omitempty"`
@@ -86,9 +86,9 @@ func (o *PatchedTokenRequest) SetVersion(v BulkTokenRequestVersion) {
 }
 
 // GetUser returns the User field value if set, zero value otherwise.
-func (o *PatchedTokenRequest) GetUser() BookmarkRequestUser {
+func (o *PatchedTokenRequest) GetUser() UserRef {
 	if o == nil || IsNil(o.User) {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 	return *o.User
@@ -96,7 +96,7 @@ func (o *PatchedTokenRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedTokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *PatchedTokenRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
@@ -112,8 +112,8 @@ func (o *PatchedTokenRequest) HasUser() bool {
 	return false
 }
 
-// SetUser gets a reference to the given BookmarkRequestUser and assigns it to the User field.
-func (o *PatchedTokenRequest) SetUser(v BookmarkRequestUser) {
+// SetUser gets a reference to the given UserRef and assigns it to the User field.
+func (o *PatchedTokenRequest) SetUser(v UserRef) {
 	o.User = &v
 }
 

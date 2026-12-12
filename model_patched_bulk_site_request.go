@@ -21,12 +21,12 @@ var _ MappedNullable = &PatchedBulkSiteRequest{}
 type PatchedBulkSiteRequest struct {
 	Id int64 `json:"id"`
 	// Full name of the site
-	Name   *string                       `json:"name,omitempty"`
-	Slug   *string                       `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Status *BulkLocationRequestStatus    `json:"status,omitempty"`
-	Region NullableBulkSiteRequestRegion `json:"region,omitempty"`
-	Group  NullableBulkSiteRequestGroup  `json:"group,omitempty"`
-	Tenant NullableASNRangeRequestTenant `json:"tenant,omitempty"`
+	Name   *string                    `json:"name,omitempty"`
+	Slug   *string                    `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Status *BulkLocationRequestStatus `json:"status,omitempty"`
+	Region NullableRegionRef          `json:"region,omitempty"`
+	Group  NullableSiteGroupRef       `json:"group,omitempty"`
+	Tenant NullableTenantRef          `json:"tenant,omitempty"`
 	// Local facility ID or description
 	Facility    *string        `json:"facility,omitempty"`
 	TimeZone    NullableString `json:"time_zone,omitempty"`
@@ -38,12 +38,12 @@ type PatchedBulkSiteRequest struct {
 	// GPS coordinate in decimal format (xx.yyyyyy)
 	Latitude NullableFloat64 `json:"latitude,omitempty"`
 	// GPS coordinate in decimal format (xx.yyyyyy)
-	Longitude            NullableFloat64              `json:"longitude,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Asns                 []int64                      `json:"asns,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Longitude            NullableFloat64        `json:"longitude,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Asns                 []int64                `json:"asns,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -188,9 +188,9 @@ func (o *PatchedBulkSiteRequest) SetStatus(v BulkLocationRequestStatus) {
 }
 
 // GetRegion returns the Region field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkSiteRequest) GetRegion() BulkSiteRequestRegion {
+func (o *PatchedBulkSiteRequest) GetRegion() RegionRef {
 	if o == nil || IsNil(o.Region.Get()) {
-		var ret BulkSiteRequestRegion
+		var ret RegionRef
 		return ret
 	}
 	return *o.Region.Get()
@@ -199,7 +199,7 @@ func (o *PatchedBulkSiteRequest) GetRegion() BulkSiteRequestRegion {
 // GetRegionOk returns a tuple with the Region field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkSiteRequest) GetRegionOk() (*BulkSiteRequestRegion, bool) {
+func (o *PatchedBulkSiteRequest) GetRegionOk() (*RegionRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -215,8 +215,8 @@ func (o *PatchedBulkSiteRequest) HasRegion() bool {
 	return false
 }
 
-// SetRegion gets a reference to the given NullableBulkSiteRequestRegion and assigns it to the Region field.
-func (o *PatchedBulkSiteRequest) SetRegion(v BulkSiteRequestRegion) {
+// SetRegion gets a reference to the given NullableRegionRef and assigns it to the Region field.
+func (o *PatchedBulkSiteRequest) SetRegion(v RegionRef) {
 	o.Region.Set(&v)
 }
 
@@ -231,9 +231,9 @@ func (o *PatchedBulkSiteRequest) UnsetRegion() {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkSiteRequest) GetGroup() BulkSiteRequestGroup {
+func (o *PatchedBulkSiteRequest) GetGroup() SiteGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkSiteRequestGroup
+		var ret SiteGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -242,7 +242,7 @@ func (o *PatchedBulkSiteRequest) GetGroup() BulkSiteRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkSiteRequest) GetGroupOk() (*BulkSiteRequestGroup, bool) {
+func (o *PatchedBulkSiteRequest) GetGroupOk() (*SiteGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -258,8 +258,8 @@ func (o *PatchedBulkSiteRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkSiteRequestGroup and assigns it to the Group field.
-func (o *PatchedBulkSiteRequest) SetGroup(v BulkSiteRequestGroup) {
+// SetGroup gets a reference to the given NullableSiteGroupRef and assigns it to the Group field.
+func (o *PatchedBulkSiteRequest) SetGroup(v SiteGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -274,9 +274,9 @@ func (o *PatchedBulkSiteRequest) UnsetGroup() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkSiteRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkSiteRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -285,7 +285,7 @@ func (o *PatchedBulkSiteRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkSiteRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkSiteRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -301,8 +301,8 @@ func (o *PatchedBulkSiteRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkSiteRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkSiteRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -574,9 +574,9 @@ func (o *PatchedBulkSiteRequest) UnsetLongitude() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkSiteRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkSiteRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -585,7 +585,7 @@ func (o *PatchedBulkSiteRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkSiteRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkSiteRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -601,8 +601,8 @@ func (o *PatchedBulkSiteRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkSiteRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkSiteRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

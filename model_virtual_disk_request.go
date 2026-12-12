@@ -19,13 +19,13 @@ var _ MappedNullable = &VirtualDiskRequest{}
 
 // VirtualDiskRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type VirtualDiskRequest struct {
-	VirtualMachine       BulkVMInterfaceRequestVirtualMachine `json:"virtual_machine"`
-	Name                 string                               `json:"name"`
-	Description          *string                              `json:"description,omitempty"`
-	Size                 int32                                `json:"size"`
-	Owner                NullableASNRangeRequestOwner         `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest                   `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}               `json:"custom_fields,omitempty"`
+	VirtualMachine       VirtualMachineRef      `json:"virtual_machine"`
+	Name                 string                 `json:"name"`
+	Description          *string                `json:"description,omitempty"`
+	Size                 int32                  `json:"size"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,7 +35,7 @@ type _VirtualDiskRequest VirtualDiskRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVirtualDiskRequest(virtualMachine BulkVMInterfaceRequestVirtualMachine, name string, size int32) *VirtualDiskRequest {
+func NewVirtualDiskRequest(virtualMachine VirtualMachineRef, name string, size int32) *VirtualDiskRequest {
 	this := VirtualDiskRequest{}
 	this.VirtualMachine = virtualMachine
 	this.Name = name
@@ -52,9 +52,9 @@ func NewVirtualDiskRequestWithDefaults() *VirtualDiskRequest {
 }
 
 // GetVirtualMachine returns the VirtualMachine field value
-func (o *VirtualDiskRequest) GetVirtualMachine() BulkVMInterfaceRequestVirtualMachine {
+func (o *VirtualDiskRequest) GetVirtualMachine() VirtualMachineRef {
 	if o == nil {
-		var ret BulkVMInterfaceRequestVirtualMachine
+		var ret VirtualMachineRef
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *VirtualDiskRequest) GetVirtualMachine() BulkVMInterfaceRequestVirtualMa
 
 // GetVirtualMachineOk returns a tuple with the VirtualMachine field value
 // and a boolean to check if the value has been set.
-func (o *VirtualDiskRequest) GetVirtualMachineOk() (*BulkVMInterfaceRequestVirtualMachine, bool) {
+func (o *VirtualDiskRequest) GetVirtualMachineOk() (*VirtualMachineRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,7 +71,7 @@ func (o *VirtualDiskRequest) GetVirtualMachineOk() (*BulkVMInterfaceRequestVirtu
 }
 
 // SetVirtualMachine sets field value
-func (o *VirtualDiskRequest) SetVirtualMachine(v BulkVMInterfaceRequestVirtualMachine) {
+func (o *VirtualDiskRequest) SetVirtualMachine(v VirtualMachineRef) {
 	o.VirtualMachine = v
 }
 
@@ -156,9 +156,9 @@ func (o *VirtualDiskRequest) SetSize(v int32) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualDiskRequest) GetOwner() ASNRangeRequestOwner {
+func (o *VirtualDiskRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -167,7 +167,7 @@ func (o *VirtualDiskRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualDiskRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *VirtualDiskRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -183,8 +183,8 @@ func (o *VirtualDiskRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *VirtualDiskRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *VirtualDiskRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

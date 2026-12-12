@@ -20,24 +20,24 @@ var _ MappedNullable = &Contact{}
 
 // Contact Base serializer class for models inheriting from PrimaryModel.
 type Contact struct {
-	Id                   int64                    `json:"id"`
-	Url                  string                   `json:"url"`
-	DisplayUrl           *string                  `json:"display_url,omitempty"`
-	Display              string                   `json:"display"`
-	Groups               []BriefContactGroup      `json:"groups,omitempty"`
-	Name                 string                   `json:"name"`
-	Title                *string                  `json:"title,omitempty"`
-	Phone                *string                  `json:"phone,omitempty"`
-	Email                *BulkContactRequestEmail `json:"email,omitempty"`
-	Address              *string                  `json:"address,omitempty"`
-	Link                 *BulkContactRequestLink  `json:"link,omitempty"`
-	Description          *string                  `json:"description,omitempty"`
-	Owner                NullableBriefOwner       `json:"owner,omitempty"`
-	Comments             *string                  `json:"comments,omitempty"`
-	Tags                 []NestedTag              `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}   `json:"custom_fields,omitempty"`
-	Created              NullableTime             `json:"created,omitempty"`
-	LastUpdated          NullableTime             `json:"last_updated,omitempty"`
+	Id                   int64                  `json:"id"`
+	Url                  string                 `json:"url"`
+	DisplayUrl           *string                `json:"display_url,omitempty"`
+	Display              string                 `json:"display"`
+	Groups               []BriefContactGroup    `json:"groups,omitempty"`
+	Name                 string                 `json:"name"`
+	Title                *string                `json:"title,omitempty"`
+	Phone                *string                `json:"phone,omitempty"`
+	Email                *string                `json:"email,omitempty"`
+	Address              *string                `json:"address,omitempty"`
+	Link                 *string                `json:"link,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableBriefOwner     `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTag            `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Created              NullableTime           `json:"created,omitempty"`
+	LastUpdated          NullableTime           `json:"last_updated,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -289,9 +289,9 @@ func (o *Contact) SetPhone(v string) {
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *Contact) GetEmail() BulkContactRequestEmail {
+func (o *Contact) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret BulkContactRequestEmail
+		var ret string
 		return ret
 	}
 	return *o.Email
@@ -299,7 +299,7 @@ func (o *Contact) GetEmail() BulkContactRequestEmail {
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Contact) GetEmailOk() (*BulkContactRequestEmail, bool) {
+func (o *Contact) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
 		return nil, false
 	}
@@ -315,8 +315,8 @@ func (o *Contact) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given BulkContactRequestEmail and assigns it to the Email field.
-func (o *Contact) SetEmail(v BulkContactRequestEmail) {
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *Contact) SetEmail(v string) {
 	o.Email = &v
 }
 
@@ -353,9 +353,9 @@ func (o *Contact) SetAddress(v string) {
 }
 
 // GetLink returns the Link field value if set, zero value otherwise.
-func (o *Contact) GetLink() BulkContactRequestLink {
+func (o *Contact) GetLink() string {
 	if o == nil || IsNil(o.Link) {
-		var ret BulkContactRequestLink
+		var ret string
 		return ret
 	}
 	return *o.Link
@@ -363,7 +363,7 @@ func (o *Contact) GetLink() BulkContactRequestLink {
 
 // GetLinkOk returns a tuple with the Link field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Contact) GetLinkOk() (*BulkContactRequestLink, bool) {
+func (o *Contact) GetLinkOk() (*string, bool) {
 	if o == nil || IsNil(o.Link) {
 		return nil, false
 	}
@@ -379,8 +379,8 @@ func (o *Contact) HasLink() bool {
 	return false
 }
 
-// SetLink gets a reference to the given BulkContactRequestLink and assigns it to the Link field.
-func (o *Contact) SetLink(v BulkContactRequestLink) {
+// SetLink gets a reference to the given string and assigns it to the Link field.
+func (o *Contact) SetLink(v string) {
 	o.Link = &v
 }
 

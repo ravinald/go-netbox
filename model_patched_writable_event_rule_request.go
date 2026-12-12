@@ -31,7 +31,7 @@ type PatchedWritableEventRuleRequest struct {
 	ActionObjectId       NullableInt64                   `json:"action_object_id,omitempty"`
 	Description          *string                         `json:"description,omitempty"`
 	CustomFields         map[string]interface{}          `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner    `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
 	Tags                 []NestedTagRequest              `json:"tags,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -399,9 +399,9 @@ func (o *PatchedWritableEventRuleRequest) SetCustomFields(v map[string]interface
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableEventRuleRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableEventRuleRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -410,7 +410,7 @@ func (o *PatchedWritableEventRuleRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableEventRuleRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableEventRuleRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -426,8 +426,8 @@ func (o *PatchedWritableEventRuleRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableEventRuleRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableEventRuleRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

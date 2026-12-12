@@ -33,11 +33,11 @@ type PatchedExportTemplateRequest struct {
 	// Extension to append to the rendered filename
 	FileExtension *string `json:"file_extension,omitempty"`
 	// Download file as attachment
-	AsAttachment *bool                                      `json:"as_attachment,omitempty"`
-	DataSource   *BulkConfigContextProfileRequestDataSource `json:"data_source,omitempty"`
+	AsAttachment *bool          `json:"as_attachment,omitempty"`
+	DataSource   *DataSourceRef `json:"data_source,omitempty"`
 	// Enable automatic synchronization of data when the data file is updated
-	AutoSyncEnabled      *bool                        `json:"auto_sync_enabled,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	AutoSyncEnabled      *bool            `json:"auto_sync_enabled,omitempty"`
+	Owner                NullableOwnerRef `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -350,9 +350,9 @@ func (o *PatchedExportTemplateRequest) SetAsAttachment(v bool) {
 }
 
 // GetDataSource returns the DataSource field value if set, zero value otherwise.
-func (o *PatchedExportTemplateRequest) GetDataSource() BulkConfigContextProfileRequestDataSource {
+func (o *PatchedExportTemplateRequest) GetDataSource() DataSourceRef {
 	if o == nil || IsNil(o.DataSource) {
-		var ret BulkConfigContextProfileRequestDataSource
+		var ret DataSourceRef
 		return ret
 	}
 	return *o.DataSource
@@ -360,7 +360,7 @@ func (o *PatchedExportTemplateRequest) GetDataSource() BulkConfigContextProfileR
 
 // GetDataSourceOk returns a tuple with the DataSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedExportTemplateRequest) GetDataSourceOk() (*BulkConfigContextProfileRequestDataSource, bool) {
+func (o *PatchedExportTemplateRequest) GetDataSourceOk() (*DataSourceRef, bool) {
 	if o == nil || IsNil(o.DataSource) {
 		return nil, false
 	}
@@ -376,8 +376,8 @@ func (o *PatchedExportTemplateRequest) HasDataSource() bool {
 	return false
 }
 
-// SetDataSource gets a reference to the given BulkConfigContextProfileRequestDataSource and assigns it to the DataSource field.
-func (o *PatchedExportTemplateRequest) SetDataSource(v BulkConfigContextProfileRequestDataSource) {
+// SetDataSource gets a reference to the given DataSourceRef and assigns it to the DataSource field.
+func (o *PatchedExportTemplateRequest) SetDataSource(v DataSourceRef) {
 	o.DataSource = &v
 }
 
@@ -414,9 +414,9 @@ func (o *PatchedExportTemplateRequest) SetAutoSyncEnabled(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedExportTemplateRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedExportTemplateRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -425,7 +425,7 @@ func (o *PatchedExportTemplateRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedExportTemplateRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedExportTemplateRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -441,8 +441,8 @@ func (o *PatchedExportTemplateRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedExportTemplateRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedExportTemplateRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

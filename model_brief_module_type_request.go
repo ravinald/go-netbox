@@ -19,10 +19,10 @@ var _ MappedNullable = &BriefModuleTypeRequest{}
 
 // BriefModuleTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefModuleTypeRequest struct {
-	Profile              NullableBriefModuleTypeRequestProfile `json:"profile,omitempty"`
-	Manufacturer         BriefDeviceTypeRequestManufacturer    `json:"manufacturer"`
-	Model                string                                `json:"model"`
-	Description          *string                               `json:"description,omitempty"`
+	Profile              NullableModuleTypeProfileRef `json:"profile,omitempty"`
+	Manufacturer         ManufacturerRef              `json:"manufacturer"`
+	Model                string                       `json:"model"`
+	Description          *string                      `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _BriefModuleTypeRequest BriefModuleTypeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefModuleTypeRequest(manufacturer BriefDeviceTypeRequestManufacturer, model string) *BriefModuleTypeRequest {
+func NewBriefModuleTypeRequest(manufacturer ManufacturerRef, model string) *BriefModuleTypeRequest {
 	this := BriefModuleTypeRequest{}
 	this.Manufacturer = manufacturer
 	this.Model = model
@@ -48,9 +48,9 @@ func NewBriefModuleTypeRequestWithDefaults() *BriefModuleTypeRequest {
 }
 
 // GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BriefModuleTypeRequest) GetProfile() BriefModuleTypeRequestProfile {
+func (o *BriefModuleTypeRequest) GetProfile() ModuleTypeProfileRef {
 	if o == nil || IsNil(o.Profile.Get()) {
-		var ret BriefModuleTypeRequestProfile
+		var ret ModuleTypeProfileRef
 		return ret
 	}
 	return *o.Profile.Get()
@@ -59,7 +59,7 @@ func (o *BriefModuleTypeRequest) GetProfile() BriefModuleTypeRequestProfile {
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BriefModuleTypeRequest) GetProfileOk() (*BriefModuleTypeRequestProfile, bool) {
+func (o *BriefModuleTypeRequest) GetProfileOk() (*ModuleTypeProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *BriefModuleTypeRequest) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given NullableBriefModuleTypeRequestProfile and assigns it to the Profile field.
-func (o *BriefModuleTypeRequest) SetProfile(v BriefModuleTypeRequestProfile) {
+// SetProfile gets a reference to the given NullableModuleTypeProfileRef and assigns it to the Profile field.
+func (o *BriefModuleTypeRequest) SetProfile(v ModuleTypeProfileRef) {
 	o.Profile.Set(&v)
 }
 
@@ -91,9 +91,9 @@ func (o *BriefModuleTypeRequest) UnsetProfile() {
 }
 
 // GetManufacturer returns the Manufacturer field value
-func (o *BriefModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *BriefModuleTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *BriefModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufac
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value
 // and a boolean to check if the value has been set.
-func (o *BriefModuleTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *BriefModuleTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *BriefModuleTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestMan
 }
 
 // SetManufacturer sets field value
-func (o *BriefModuleTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+func (o *BriefModuleTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = v
 }
 

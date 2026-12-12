@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedBulkRegionRequest{}
 
 // PatchedBulkRegionRequest Base serializer class for models inheriting from NestedGroupModel.
 type PatchedBulkRegionRequest struct {
-	Id                   int64                        `json:"id"`
-	Name                 *string                      `json:"name,omitempty"`
-	Slug                 *string                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Parent               NullableNestedRegionRequest  `json:"parent,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
+	Id                   int64                       `json:"id"`
+	Name                 *string                     `json:"name,omitempty"`
+	Slug                 *string                     `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Parent               NullableNestedRegionRequest `json:"parent,omitempty"`
+	Description          *string                     `json:"description,omitempty"`
+	Tags                 []NestedTagRequest          `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}      `json:"custom_fields,omitempty"`
+	Owner                NullableOwnerRef            `json:"owner,omitempty"`
+	Comments             *string                     `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -279,9 +279,9 @@ func (o *PatchedBulkRegionRequest) SetCustomFields(v map[string]interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkRegionRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkRegionRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -290,7 +290,7 @@ func (o *PatchedBulkRegionRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkRegionRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkRegionRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -306,8 +306,8 @@ func (o *PatchedBulkRegionRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkRegionRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkRegionRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

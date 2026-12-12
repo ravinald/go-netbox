@@ -20,9 +20,9 @@ var _ MappedNullable = &BriefCircuitRequest{}
 // BriefCircuitRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefCircuitRequest struct {
 	// Unique circuit ID
-	Cid                  string                      `json:"cid"`
-	Provider             BriefCircuitRequestProvider `json:"provider"`
-	Description          *string                     `json:"description,omitempty"`
+	Cid                  string      `json:"cid"`
+	Provider             ProviderRef `json:"provider"`
+	Description          *string     `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _BriefCircuitRequest BriefCircuitRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefCircuitRequest(cid string, provider BriefCircuitRequestProvider) *BriefCircuitRequest {
+func NewBriefCircuitRequest(cid string, provider ProviderRef) *BriefCircuitRequest {
 	this := BriefCircuitRequest{}
 	this.Cid = cid
 	this.Provider = provider
@@ -72,9 +72,9 @@ func (o *BriefCircuitRequest) SetCid(v string) {
 }
 
 // GetProvider returns the Provider field value
-func (o *BriefCircuitRequest) GetProvider() BriefCircuitRequestProvider {
+func (o *BriefCircuitRequest) GetProvider() ProviderRef {
 	if o == nil {
-		var ret BriefCircuitRequestProvider
+		var ret ProviderRef
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *BriefCircuitRequest) GetProvider() BriefCircuitRequestProvider {
 
 // GetProviderOk returns a tuple with the Provider field value
 // and a boolean to check if the value has been set.
-func (o *BriefCircuitRequest) GetProviderOk() (*BriefCircuitRequestProvider, bool) {
+func (o *BriefCircuitRequest) GetProviderOk() (*ProviderRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +91,7 @@ func (o *BriefCircuitRequest) GetProviderOk() (*BriefCircuitRequestProvider, boo
 }
 
 // SetProvider sets field value
-func (o *BriefCircuitRequest) SetProvider(v BriefCircuitRequestProvider) {
+func (o *BriefCircuitRequest) SetProvider(v ProviderRef) {
 	o.Provider = v
 }
 

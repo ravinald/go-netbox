@@ -23,11 +23,11 @@ type PatchedBulkConfigContextProfileRequest struct {
 	Name        *string `json:"name,omitempty"`
 	Description *string `json:"description,omitempty"`
 	// A JSON schema specifying the structure of the context data for this profile
-	Schema               interface{}                                `json:"schema,omitempty"`
-	Tags                 []NestedTagRequest                         `json:"tags,omitempty"`
-	Owner                NullableASNRangeRequestOwner               `json:"owner,omitempty"`
-	Comments             *string                                    `json:"comments,omitempty"`
-	DataSource           *BulkConfigContextProfileRequestDataSource `json:"data_source,omitempty"`
+	Schema               interface{}        `json:"schema,omitempty"`
+	Tags                 []NestedTagRequest `json:"tags,omitempty"`
+	Owner                NullableOwnerRef   `json:"owner,omitempty"`
+	Comments             *string            `json:"comments,omitempty"`
+	DataSource           *DataSourceRef     `json:"data_source,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -205,9 +205,9 @@ func (o *PatchedBulkConfigContextProfileRequest) SetTags(v []NestedTagRequest) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkConfigContextProfileRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkConfigContextProfileRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -216,7 +216,7 @@ func (o *PatchedBulkConfigContextProfileRequest) GetOwner() ASNRangeRequestOwner
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkConfigContextProfileRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkConfigContextProfileRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -232,8 +232,8 @@ func (o *PatchedBulkConfigContextProfileRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkConfigContextProfileRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkConfigContextProfileRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -280,9 +280,9 @@ func (o *PatchedBulkConfigContextProfileRequest) SetComments(v string) {
 }
 
 // GetDataSource returns the DataSource field value if set, zero value otherwise.
-func (o *PatchedBulkConfigContextProfileRequest) GetDataSource() BulkConfigContextProfileRequestDataSource {
+func (o *PatchedBulkConfigContextProfileRequest) GetDataSource() DataSourceRef {
 	if o == nil || IsNil(o.DataSource) {
-		var ret BulkConfigContextProfileRequestDataSource
+		var ret DataSourceRef
 		return ret
 	}
 	return *o.DataSource
@@ -290,7 +290,7 @@ func (o *PatchedBulkConfigContextProfileRequest) GetDataSource() BulkConfigConte
 
 // GetDataSourceOk returns a tuple with the DataSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkConfigContextProfileRequest) GetDataSourceOk() (*BulkConfigContextProfileRequestDataSource, bool) {
+func (o *PatchedBulkConfigContextProfileRequest) GetDataSourceOk() (*DataSourceRef, bool) {
 	if o == nil || IsNil(o.DataSource) {
 		return nil, false
 	}
@@ -306,8 +306,8 @@ func (o *PatchedBulkConfigContextProfileRequest) HasDataSource() bool {
 	return false
 }
 
-// SetDataSource gets a reference to the given BulkConfigContextProfileRequestDataSource and assigns it to the DataSource field.
-func (o *PatchedBulkConfigContextProfileRequest) SetDataSource(v BulkConfigContextProfileRequestDataSource) {
+// SetDataSource gets a reference to the given DataSourceRef and assigns it to the DataSource field.
+func (o *PatchedBulkConfigContextProfileRequest) SetDataSource(v DataSourceRef) {
 	o.DataSource = &v
 }
 

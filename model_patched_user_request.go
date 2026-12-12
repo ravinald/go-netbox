@@ -21,11 +21,11 @@ var _ MappedNullable = &PatchedUserRequest{}
 // PatchedUserRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PatchedUserRequest struct {
 	// Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
-	Username  *string       `json:"username,omitempty" validate:"regexp=^[\\\\w.@+-]+$"`
-	Password  *string       `json:"password,omitempty"`
-	FirstName *string       `json:"first_name,omitempty"`
-	LastName  *string       `json:"last_name,omitempty"`
-	Email     *EmailAddress `json:"email,omitempty"`
+	Username  *string `json:"username,omitempty" validate:"regexp=^[\\\\w.@+-]+$"`
+	Password  *string `json:"password,omitempty"`
+	FirstName *string `json:"first_name,omitempty"`
+	LastName  *string `json:"last_name,omitempty"`
+	Email     *string `json:"email,omitempty"`
 	// Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
 	IsActive             *bool        `json:"is_active,omitempty"`
 	DateJoined           *time.Time   `json:"date_joined,omitempty"`
@@ -183,9 +183,9 @@ func (o *PatchedUserRequest) SetLastName(v string) {
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *PatchedUserRequest) GetEmail() EmailAddress {
+func (o *PatchedUserRequest) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret EmailAddress
+		var ret string
 		return ret
 	}
 	return *o.Email
@@ -193,7 +193,7 @@ func (o *PatchedUserRequest) GetEmail() EmailAddress {
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedUserRequest) GetEmailOk() (*EmailAddress, bool) {
+func (o *PatchedUserRequest) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
 		return nil, false
 	}
@@ -209,8 +209,8 @@ func (o *PatchedUserRequest) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given EmailAddress and assigns it to the Email field.
-func (o *PatchedUserRequest) SetEmail(v EmailAddress) {
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *PatchedUserRequest) SetEmail(v string) {
 	o.Email = &v
 }
 
