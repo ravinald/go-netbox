@@ -5,7 +5,13 @@
 A Go API client for [NetBox](https://github.com/netbox-community/netbox), forked from [netbox-community/go-netbox](https://github.com/netbox-community/go-netbox) and regenerated for each NetBox release.
 
 Each tag equals the NetBox version whose OpenAPI schema produced it: `v4.7.6` is generated from NetBox 4.7.6.
-A scheduled workflow opens a pull request when NetBox publishes a release, and merging it creates the tag.
+A scheduled workflow opens a pull request when NetBox publishes a release, and merging it creates the tag, so the fork tracks every NetBox release from 4.7.6 on.
+
+> [!IMPORTANT]
+> This is not an official client.
+> It is maintained independently of NetBox Labs and the netbox-community organization, and neither supports it.
+> Report problems with this module here, not upstream.
+> Upstream's last release is `v4.3.0`; this fork's API differs from it where the [differences](#differences-from-upstream) below say so.
 
 ## Differences from upstream
 
