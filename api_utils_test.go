@@ -17,11 +17,6 @@ func HGetClient(t *testing.T) *APIClient {
 		t.Skip("NETBOX_TOKEN is not set")
 	}
 
-	cfg := NewConfiguration()
-	cfg.Servers[0].URL = srv
-	cfg.AddDefaultHeader("Authorization", "Token "+token)
-
-	client := NewAPIClient(cfg)
-	return client
+	return NewAPIClientFor(srv, token)
 
 }
