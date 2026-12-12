@@ -19,9 +19,9 @@ var _ MappedNullable = &BriefCoolingIntakeRequest{}
 
 // BriefCoolingIntakeRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BriefCoolingIntakeRequest struct {
-	Device               BriefCoolingIntakeRequestDevice `json:"device"`
-	Name                 string                          `json:"name"`
-	Description          *string                         `json:"description,omitempty"`
+	Device               DeviceRef `json:"device"`
+	Name                 string    `json:"name"`
+	Description          *string   `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _BriefCoolingIntakeRequest BriefCoolingIntakeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefCoolingIntakeRequest(device BriefCoolingIntakeRequestDevice, name string) *BriefCoolingIntakeRequest {
+func NewBriefCoolingIntakeRequest(device DeviceRef, name string) *BriefCoolingIntakeRequest {
 	this := BriefCoolingIntakeRequest{}
 	this.Device = device
 	this.Name = name
@@ -47,9 +47,9 @@ func NewBriefCoolingIntakeRequestWithDefaults() *BriefCoolingIntakeRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *BriefCoolingIntakeRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BriefCoolingIntakeRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *BriefCoolingIntakeRequest) GetDevice() BriefCoolingIntakeRequestDevice 
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BriefCoolingIntakeRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BriefCoolingIntakeRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *BriefCoolingIntakeRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDev
 }
 
 // SetDevice sets field value
-func (o *BriefCoolingIntakeRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BriefCoolingIntakeRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 

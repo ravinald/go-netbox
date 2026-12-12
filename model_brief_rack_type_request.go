@@ -19,10 +19,10 @@ var _ MappedNullable = &BriefRackTypeRequest{}
 
 // BriefRackTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefRackTypeRequest struct {
-	Manufacturer         BriefDeviceTypeRequestManufacturer `json:"manufacturer"`
-	Model                string                             `json:"model"`
-	Slug                 string                             `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description          *string                            `json:"description,omitempty"`
+	Manufacturer         ManufacturerRef `json:"manufacturer"`
+	Model                string          `json:"model"`
+	Slug                 string          `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description          *string         `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _BriefRackTypeRequest BriefRackTypeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefRackTypeRequest(manufacturer BriefDeviceTypeRequestManufacturer, model string, slug string) *BriefRackTypeRequest {
+func NewBriefRackTypeRequest(manufacturer ManufacturerRef, model string, slug string) *BriefRackTypeRequest {
 	this := BriefRackTypeRequest{}
 	this.Manufacturer = manufacturer
 	this.Model = model
@@ -49,9 +49,9 @@ func NewBriefRackTypeRequestWithDefaults() *BriefRackTypeRequest {
 }
 
 // GetManufacturer returns the Manufacturer field value
-func (o *BriefRackTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *BriefRackTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *BriefRackTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufactu
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value
 // and a boolean to check if the value has been set.
-func (o *BriefRackTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *BriefRackTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *BriefRackTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManuf
 }
 
 // SetManufacturer sets field value
-func (o *BriefRackTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+func (o *BriefRackTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = v
 }
 

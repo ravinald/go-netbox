@@ -24,7 +24,7 @@ type PatchedBulkIPSecPolicyRequest struct {
 	Description          *string                      `json:"description,omitempty"`
 	Proposals            []int64                      `json:"proposals,omitempty"`
 	PfsGroup             *BulkIKEProposalRequestGroup `json:"pfs_group,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	Owner                NullableOwnerRef             `json:"owner,omitempty"`
 	Comments             *string                      `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
@@ -204,9 +204,9 @@ func (o *PatchedBulkIPSecPolicyRequest) SetPfsGroup(v BulkIKEProposalRequestGrou
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkIPSecPolicyRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkIPSecPolicyRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -215,7 +215,7 @@ func (o *PatchedBulkIPSecPolicyRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkIPSecPolicyRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkIPSecPolicyRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -231,8 +231,8 @@ func (o *PatchedBulkIPSecPolicyRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkIPSecPolicyRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkIPSecPolicyRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

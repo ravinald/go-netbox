@@ -19,18 +19,18 @@ var _ MappedNullable = &PatchedWritableModuleRequest{}
 
 // PatchedWritableModuleRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableModuleRequest struct {
-	Device     *BriefCoolingIntakeRequestDevice `json:"device,omitempty"`
-	ModuleBay  *int64                           `json:"module_bay,omitempty"`
-	ModuleType *BulkModuleRequestModuleType     `json:"module_type,omitempty"`
-	Status     *BulkInventoryItemRequestStatus  `json:"status,omitempty"`
-	Serial     *string                          `json:"serial,omitempty"`
+	Device     *DeviceRef                      `json:"device,omitempty"`
+	ModuleBay  *int64                          `json:"module_bay,omitempty"`
+	ModuleType *ModuleTypeRef                  `json:"module_type,omitempty"`
+	Status     *BulkInventoryItemRequestStatus `json:"status,omitempty"`
+	Serial     *string                         `json:"serial,omitempty"`
 	// A unique tag used to identify this device
-	AssetTag     NullableString               `json:"asset_tag,omitempty"`
-	Description  *string                      `json:"description,omitempty"`
-	Owner        NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments     *string                      `json:"comments,omitempty"`
-	Tags         []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields map[string]interface{}       `json:"custom_fields,omitempty"`
+	AssetTag     NullableString         `json:"asset_tag,omitempty"`
+	Description  *string                `json:"description,omitempty"`
+	Owner        NullableOwnerRef       `json:"owner,omitempty"`
+	Comments     *string                `json:"comments,omitempty"`
+	Tags         []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields map[string]interface{} `json:"custom_fields,omitempty"`
 	// Automatically populate components associated with this module type (default: true)
 	ReplicateComponents *bool `json:"replicate_components,omitempty"`
 	// Adopt already existing components
@@ -66,9 +66,9 @@ func NewPatchedWritableModuleRequestWithDefaults() *PatchedWritableModuleRequest
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
-func (o *PatchedWritableModuleRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *PatchedWritableModuleRequest) GetDevice() DeviceRef {
 	if o == nil || IsNil(o.Device) {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.Device
@@ -76,7 +76,7 @@ func (o *PatchedWritableModuleRequest) GetDevice() BriefCoolingIntakeRequestDevi
 
 // GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableModuleRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *PatchedWritableModuleRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil || IsNil(o.Device) {
 		return nil, false
 	}
@@ -92,8 +92,8 @@ func (o *PatchedWritableModuleRequest) HasDevice() bool {
 	return false
 }
 
-// SetDevice gets a reference to the given BriefCoolingIntakeRequestDevice and assigns it to the Device field.
-func (o *PatchedWritableModuleRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+// SetDevice gets a reference to the given DeviceRef and assigns it to the Device field.
+func (o *PatchedWritableModuleRequest) SetDevice(v DeviceRef) {
 	o.Device = &v
 }
 
@@ -130,9 +130,9 @@ func (o *PatchedWritableModuleRequest) SetModuleBay(v int64) {
 }
 
 // GetModuleType returns the ModuleType field value if set, zero value otherwise.
-func (o *PatchedWritableModuleRequest) GetModuleType() BulkModuleRequestModuleType {
+func (o *PatchedWritableModuleRequest) GetModuleType() ModuleTypeRef {
 	if o == nil || IsNil(o.ModuleType) {
-		var ret BulkModuleRequestModuleType
+		var ret ModuleTypeRef
 		return ret
 	}
 	return *o.ModuleType
@@ -140,7 +140,7 @@ func (o *PatchedWritableModuleRequest) GetModuleType() BulkModuleRequestModuleTy
 
 // GetModuleTypeOk returns a tuple with the ModuleType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableModuleRequest) GetModuleTypeOk() (*BulkModuleRequestModuleType, bool) {
+func (o *PatchedWritableModuleRequest) GetModuleTypeOk() (*ModuleTypeRef, bool) {
 	if o == nil || IsNil(o.ModuleType) {
 		return nil, false
 	}
@@ -156,8 +156,8 @@ func (o *PatchedWritableModuleRequest) HasModuleType() bool {
 	return false
 }
 
-// SetModuleType gets a reference to the given BulkModuleRequestModuleType and assigns it to the ModuleType field.
-func (o *PatchedWritableModuleRequest) SetModuleType(v BulkModuleRequestModuleType) {
+// SetModuleType gets a reference to the given ModuleTypeRef and assigns it to the ModuleType field.
+func (o *PatchedWritableModuleRequest) SetModuleType(v ModuleTypeRef) {
 	o.ModuleType = &v
 }
 
@@ -301,9 +301,9 @@ func (o *PatchedWritableModuleRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableModuleRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableModuleRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -312,7 +312,7 @@ func (o *PatchedWritableModuleRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableModuleRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableModuleRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -328,8 +328,8 @@ func (o *PatchedWritableModuleRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableModuleRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableModuleRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

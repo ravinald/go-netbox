@@ -19,14 +19,14 @@ var _ MappedNullable = &InventoryItemTemplateRequest{}
 
 // InventoryItemTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type InventoryItemTemplateRequest struct {
-	DeviceType BulkDeviceBayTemplateRequestDeviceType `json:"device_type"`
-	Parent     NullableInt64                          `json:"parent,omitempty"`
+	DeviceType DeviceTypeRef `json:"device_type"`
+	Parent     NullableInt64 `json:"parent,omitempty"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name string `json:"name"`
 	// Physical label
-	Label        *string                                      `json:"label,omitempty"`
-	Role         NullableBulkInventoryItemRequestRole         `json:"role,omitempty"`
-	Manufacturer NullableBulkInventoryItemRequestManufacturer `json:"manufacturer,omitempty"`
+	Label        *string                      `json:"label,omitempty"`
+	Role         NullableInventoryItemRoleRef `json:"role,omitempty"`
+	Manufacturer NullableManufacturerRef      `json:"manufacturer,omitempty"`
 	// Manufacturer-assigned part identifier
 	PartId               *string        `json:"part_id,omitempty"`
 	Description          *string        `json:"description,omitempty"`
@@ -41,7 +41,7 @@ type _InventoryItemTemplateRequest InventoryItemTemplateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInventoryItemTemplateRequest(deviceType BulkDeviceBayTemplateRequestDeviceType, name string) *InventoryItemTemplateRequest {
+func NewInventoryItemTemplateRequest(deviceType DeviceTypeRef, name string) *InventoryItemTemplateRequest {
 	this := InventoryItemTemplateRequest{}
 	this.DeviceType = deviceType
 	this.Name = name
@@ -57,9 +57,9 @@ func NewInventoryItemTemplateRequestWithDefaults() *InventoryItemTemplateRequest
 }
 
 // GetDeviceType returns the DeviceType field value
-func (o *InventoryItemTemplateRequest) GetDeviceType() BulkDeviceBayTemplateRequestDeviceType {
+func (o *InventoryItemTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil {
-		var ret BulkDeviceBayTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 
@@ -68,7 +68,7 @@ func (o *InventoryItemTemplateRequest) GetDeviceType() BulkDeviceBayTemplateRequ
 
 // GetDeviceTypeOk returns a tuple with the DeviceType field value
 // and a boolean to check if the value has been set.
-func (o *InventoryItemTemplateRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequestDeviceType, bool) {
+func (o *InventoryItemTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -76,7 +76,7 @@ func (o *InventoryItemTemplateRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplate
 }
 
 // SetDeviceType sets field value
-func (o *InventoryItemTemplateRequest) SetDeviceType(v BulkDeviceBayTemplateRequestDeviceType) {
+func (o *InventoryItemTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType = v
 }
 
@@ -180,9 +180,9 @@ func (o *InventoryItemTemplateRequest) SetLabel(v string) {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *InventoryItemTemplateRequest) GetRole() BulkInventoryItemRequestRole {
+func (o *InventoryItemTemplateRequest) GetRole() InventoryItemRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkInventoryItemRequestRole
+		var ret InventoryItemRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -191,7 +191,7 @@ func (o *InventoryItemTemplateRequest) GetRole() BulkInventoryItemRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *InventoryItemTemplateRequest) GetRoleOk() (*BulkInventoryItemRequestRole, bool) {
+func (o *InventoryItemTemplateRequest) GetRoleOk() (*InventoryItemRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -207,8 +207,8 @@ func (o *InventoryItemTemplateRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkInventoryItemRequestRole and assigns it to the Role field.
-func (o *InventoryItemTemplateRequest) SetRole(v BulkInventoryItemRequestRole) {
+// SetRole gets a reference to the given NullableInventoryItemRoleRef and assigns it to the Role field.
+func (o *InventoryItemTemplateRequest) SetRole(v InventoryItemRoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -223,9 +223,9 @@ func (o *InventoryItemTemplateRequest) UnsetRole() {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *InventoryItemTemplateRequest) GetManufacturer() BulkInventoryItemRequestManufacturer {
+func (o *InventoryItemTemplateRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer.Get()) {
-		var ret BulkInventoryItemRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer.Get()
@@ -234,7 +234,7 @@ func (o *InventoryItemTemplateRequest) GetManufacturer() BulkInventoryItemReques
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *InventoryItemTemplateRequest) GetManufacturerOk() (*BulkInventoryItemRequestManufacturer, bool) {
+func (o *InventoryItemTemplateRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -250,8 +250,8 @@ func (o *InventoryItemTemplateRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given NullableBulkInventoryItemRequestManufacturer and assigns it to the Manufacturer field.
-func (o *InventoryItemTemplateRequest) SetManufacturer(v BulkInventoryItemRequestManufacturer) {
+// SetManufacturer gets a reference to the given NullableManufacturerRef and assigns it to the Manufacturer field.
+func (o *InventoryItemTemplateRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer.Set(&v)
 }
 

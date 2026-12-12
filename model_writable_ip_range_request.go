@@ -21,12 +21,12 @@ var _ MappedNullable = &WritableIPRangeRequest{}
 type WritableIPRangeRequest struct {
 	StartAddress string                               `json:"start_address"`
 	EndAddress   string                               `json:"end_address"`
-	Vrf          NullableBulkIPAddressRequestVrf      `json:"vrf,omitempty"`
-	Tenant       NullableASNRangeRequestTenant        `json:"tenant,omitempty"`
+	Vrf          NullableVRFRef                       `json:"vrf,omitempty"`
+	Tenant       NullableTenantRef                    `json:"tenant,omitempty"`
 	Status       *PatchedWritableIPRangeRequestStatus `json:"status,omitempty"`
-	Role         NullableASNRequestRole               `json:"role,omitempty"`
+	Role         NullableRoleRef                      `json:"role,omitempty"`
 	Description  *string                              `json:"description,omitempty"`
-	Owner        NullableASNRangeRequestOwner         `json:"owner,omitempty"`
+	Owner        NullableOwnerRef                     `json:"owner,omitempty"`
 	Comments     *string                              `json:"comments,omitempty"`
 	Tags         []NestedTagRequest                   `json:"tags,omitempty"`
 	CustomFields map[string]interface{}               `json:"custom_fields,omitempty"`
@@ -107,9 +107,9 @@ func (o *WritableIPRangeRequest) SetEndAddress(v string) {
 }
 
 // GetVrf returns the Vrf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableIPRangeRequest) GetVrf() BulkIPAddressRequestVrf {
+func (o *WritableIPRangeRequest) GetVrf() VRFRef {
 	if o == nil || IsNil(o.Vrf.Get()) {
-		var ret BulkIPAddressRequestVrf
+		var ret VRFRef
 		return ret
 	}
 	return *o.Vrf.Get()
@@ -118,7 +118,7 @@ func (o *WritableIPRangeRequest) GetVrf() BulkIPAddressRequestVrf {
 // GetVrfOk returns a tuple with the Vrf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableIPRangeRequest) GetVrfOk() (*BulkIPAddressRequestVrf, bool) {
+func (o *WritableIPRangeRequest) GetVrfOk() (*VRFRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +134,8 @@ func (o *WritableIPRangeRequest) HasVrf() bool {
 	return false
 }
 
-// SetVrf gets a reference to the given NullableBulkIPAddressRequestVrf and assigns it to the Vrf field.
-func (o *WritableIPRangeRequest) SetVrf(v BulkIPAddressRequestVrf) {
+// SetVrf gets a reference to the given NullableVRFRef and assigns it to the Vrf field.
+func (o *WritableIPRangeRequest) SetVrf(v VRFRef) {
 	o.Vrf.Set(&v)
 }
 
@@ -150,9 +150,9 @@ func (o *WritableIPRangeRequest) UnsetVrf() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableIPRangeRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableIPRangeRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -161,7 +161,7 @@ func (o *WritableIPRangeRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableIPRangeRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableIPRangeRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -177,8 +177,8 @@ func (o *WritableIPRangeRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableIPRangeRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableIPRangeRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -225,9 +225,9 @@ func (o *WritableIPRangeRequest) SetStatus(v PatchedWritableIPRangeRequestStatus
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableIPRangeRequest) GetRole() ASNRequestRole {
+func (o *WritableIPRangeRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -236,7 +236,7 @@ func (o *WritableIPRangeRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableIPRangeRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *WritableIPRangeRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -252,8 +252,8 @@ func (o *WritableIPRangeRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *WritableIPRangeRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *WritableIPRangeRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -300,9 +300,9 @@ func (o *WritableIPRangeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableIPRangeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableIPRangeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -311,7 +311,7 @@ func (o *WritableIPRangeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableIPRangeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableIPRangeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -327,8 +327,8 @@ func (o *WritableIPRangeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableIPRangeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableIPRangeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

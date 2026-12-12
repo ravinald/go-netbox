@@ -19,15 +19,15 @@ var _ MappedNullable = &WritableIPSecProfileRequest{}
 
 // WritableIPSecProfileRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableIPSecProfileRequest struct {
-	Name                 string                             `json:"name"`
-	Description          *string                            `json:"description,omitempty"`
-	Mode                 BulkIPSecProfileRequestMode        `json:"mode"`
-	IkePolicy            BulkIPSecProfileRequestIkePolicy   `json:"ike_policy"`
-	IpsecPolicy          BulkIPSecProfileRequestIpsecPolicy `json:"ipsec_policy"`
-	Owner                NullableASNRangeRequestOwner       `json:"owner,omitempty"`
-	Comments             *string                            `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                 `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}             `json:"custom_fields,omitempty"`
+	Name                 string                      `json:"name"`
+	Description          *string                     `json:"description,omitempty"`
+	Mode                 BulkIPSecProfileRequestMode `json:"mode"`
+	IkePolicy            IKEPolicyRef                `json:"ike_policy"`
+	IpsecPolicy          IPSecPolicyRef              `json:"ipsec_policy"`
+	Owner                NullableOwnerRef            `json:"owner,omitempty"`
+	Comments             *string                     `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest          `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}      `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _WritableIPSecProfileRequest WritableIPSecProfileRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableIPSecProfileRequest(name string, mode BulkIPSecProfileRequestMode, ikePolicy BulkIPSecProfileRequestIkePolicy, ipsecPolicy BulkIPSecProfileRequestIpsecPolicy) *WritableIPSecProfileRequest {
+func NewWritableIPSecProfileRequest(name string, mode BulkIPSecProfileRequestMode, ikePolicy IKEPolicyRef, ipsecPolicy IPSecPolicyRef) *WritableIPSecProfileRequest {
 	this := WritableIPSecProfileRequest{}
 	this.Name = name
 	this.Mode = mode
@@ -135,9 +135,9 @@ func (o *WritableIPSecProfileRequest) SetMode(v BulkIPSecProfileRequestMode) {
 }
 
 // GetIkePolicy returns the IkePolicy field value
-func (o *WritableIPSecProfileRequest) GetIkePolicy() BulkIPSecProfileRequestIkePolicy {
+func (o *WritableIPSecProfileRequest) GetIkePolicy() IKEPolicyRef {
 	if o == nil {
-		var ret BulkIPSecProfileRequestIkePolicy
+		var ret IKEPolicyRef
 		return ret
 	}
 
@@ -146,7 +146,7 @@ func (o *WritableIPSecProfileRequest) GetIkePolicy() BulkIPSecProfileRequestIkeP
 
 // GetIkePolicyOk returns a tuple with the IkePolicy field value
 // and a boolean to check if the value has been set.
-func (o *WritableIPSecProfileRequest) GetIkePolicyOk() (*BulkIPSecProfileRequestIkePolicy, bool) {
+func (o *WritableIPSecProfileRequest) GetIkePolicyOk() (*IKEPolicyRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -154,14 +154,14 @@ func (o *WritableIPSecProfileRequest) GetIkePolicyOk() (*BulkIPSecProfileRequest
 }
 
 // SetIkePolicy sets field value
-func (o *WritableIPSecProfileRequest) SetIkePolicy(v BulkIPSecProfileRequestIkePolicy) {
+func (o *WritableIPSecProfileRequest) SetIkePolicy(v IKEPolicyRef) {
 	o.IkePolicy = v
 }
 
 // GetIpsecPolicy returns the IpsecPolicy field value
-func (o *WritableIPSecProfileRequest) GetIpsecPolicy() BulkIPSecProfileRequestIpsecPolicy {
+func (o *WritableIPSecProfileRequest) GetIpsecPolicy() IPSecPolicyRef {
 	if o == nil {
-		var ret BulkIPSecProfileRequestIpsecPolicy
+		var ret IPSecPolicyRef
 		return ret
 	}
 
@@ -170,7 +170,7 @@ func (o *WritableIPSecProfileRequest) GetIpsecPolicy() BulkIPSecProfileRequestIp
 
 // GetIpsecPolicyOk returns a tuple with the IpsecPolicy field value
 // and a boolean to check if the value has been set.
-func (o *WritableIPSecProfileRequest) GetIpsecPolicyOk() (*BulkIPSecProfileRequestIpsecPolicy, bool) {
+func (o *WritableIPSecProfileRequest) GetIpsecPolicyOk() (*IPSecPolicyRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -178,14 +178,14 @@ func (o *WritableIPSecProfileRequest) GetIpsecPolicyOk() (*BulkIPSecProfileReque
 }
 
 // SetIpsecPolicy sets field value
-func (o *WritableIPSecProfileRequest) SetIpsecPolicy(v BulkIPSecProfileRequestIpsecPolicy) {
+func (o *WritableIPSecProfileRequest) SetIpsecPolicy(v IPSecPolicyRef) {
 	o.IpsecPolicy = v
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableIPSecProfileRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableIPSecProfileRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -194,7 +194,7 @@ func (o *WritableIPSecProfileRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableIPSecProfileRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableIPSecProfileRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -210,8 +210,8 @@ func (o *WritableIPSecProfileRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableIPSecProfileRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableIPSecProfileRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

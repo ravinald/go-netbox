@@ -19,8 +19,8 @@ var _ MappedNullable = &BriefModuleRequest{}
 
 // BriefModuleRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefModuleRequest struct {
-	Device               BriefCoolingIntakeRequestDevice `json:"device"`
-	ModuleBay            NestedModuleBayRequest          `json:"module_bay"`
+	Device               DeviceRef              `json:"device"`
+	ModuleBay            NestedModuleBayRequest `json:"module_bay"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _BriefModuleRequest BriefModuleRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefModuleRequest(device BriefCoolingIntakeRequestDevice, moduleBay NestedModuleBayRequest) *BriefModuleRequest {
+func NewBriefModuleRequest(device DeviceRef, moduleBay NestedModuleBayRequest) *BriefModuleRequest {
 	this := BriefModuleRequest{}
 	this.Device = device
 	this.ModuleBay = moduleBay
@@ -46,9 +46,9 @@ func NewBriefModuleRequestWithDefaults() *BriefModuleRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *BriefModuleRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BriefModuleRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *BriefModuleRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BriefModuleRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BriefModuleRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *BriefModuleRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bo
 }
 
 // SetDevice sets field value
-func (o *BriefModuleRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BriefModuleRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 

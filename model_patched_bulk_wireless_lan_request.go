@@ -19,22 +19,22 @@ var _ MappedNullable = &PatchedBulkWirelessLANRequest{}
 
 // PatchedBulkWirelessLANRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkWirelessLANRequest struct {
-	Id                   int64                                    `json:"id"`
-	Ssid                 *string                                  `json:"ssid,omitempty"`
-	Description          *string                                  `json:"description,omitempty"`
-	Group                NullableBulkWirelessLANRequestGroup      `json:"group,omitempty"`
-	Status               *BulkWirelessLANRequestStatus            `json:"status,omitempty"`
-	Vlan                 NullableBulkInterfaceRequestUntaggedVlan `json:"vlan,omitempty"`
-	ScopeType            NullableString                           `json:"scope_type,omitempty"`
-	ScopeId              NullableInt64                            `json:"scope_id,omitempty"`
-	Tenant               NullableASNRangeRequestTenant            `json:"tenant,omitempty"`
-	AuthType             *BulkWirelessLANRequestAuthType          `json:"auth_type,omitempty"`
-	AuthCipher           *BulkWirelessLANRequestAuthCipher        `json:"auth_cipher,omitempty"`
-	AuthPsk              *string                                  `json:"auth_psk,omitempty"`
-	Owner                NullableASNRangeRequestOwner             `json:"owner,omitempty"`
-	Comments             *string                                  `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                       `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                   `json:"custom_fields,omitempty"`
+	Id                   int64                             `json:"id"`
+	Ssid                 *string                           `json:"ssid,omitempty"`
+	Description          *string                           `json:"description,omitempty"`
+	Group                NullableWirelessLANGroupRef       `json:"group,omitempty"`
+	Status               *BulkWirelessLANRequestStatus     `json:"status,omitempty"`
+	Vlan                 NullableVLANRef                   `json:"vlan,omitempty"`
+	ScopeType            NullableString                    `json:"scope_type,omitempty"`
+	ScopeId              NullableInt64                     `json:"scope_id,omitempty"`
+	Tenant               NullableTenantRef                 `json:"tenant,omitempty"`
+	AuthType             *BulkWirelessLANRequestAuthType   `json:"auth_type,omitempty"`
+	AuthCipher           *BulkWirelessLANRequestAuthCipher `json:"auth_cipher,omitempty"`
+	AuthPsk              *string                           `json:"auth_psk,omitempty"`
+	Owner                NullableOwnerRef                  `json:"owner,omitempty"`
+	Comments             *string                           `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,9 +147,9 @@ func (o *PatchedBulkWirelessLANRequest) SetDescription(v string) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkWirelessLANRequest) GetGroup() BulkWirelessLANRequestGroup {
+func (o *PatchedBulkWirelessLANRequest) GetGroup() WirelessLANGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkWirelessLANRequestGroup
+		var ret WirelessLANGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -158,7 +158,7 @@ func (o *PatchedBulkWirelessLANRequest) GetGroup() BulkWirelessLANRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkWirelessLANRequest) GetGroupOk() (*BulkWirelessLANRequestGroup, bool) {
+func (o *PatchedBulkWirelessLANRequest) GetGroupOk() (*WirelessLANGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -174,8 +174,8 @@ func (o *PatchedBulkWirelessLANRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkWirelessLANRequestGroup and assigns it to the Group field.
-func (o *PatchedBulkWirelessLANRequest) SetGroup(v BulkWirelessLANRequestGroup) {
+// SetGroup gets a reference to the given NullableWirelessLANGroupRef and assigns it to the Group field.
+func (o *PatchedBulkWirelessLANRequest) SetGroup(v WirelessLANGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -222,9 +222,9 @@ func (o *PatchedBulkWirelessLANRequest) SetStatus(v BulkWirelessLANRequestStatus
 }
 
 // GetVlan returns the Vlan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkWirelessLANRequest) GetVlan() BulkInterfaceRequestUntaggedVlan {
+func (o *PatchedBulkWirelessLANRequest) GetVlan() VLANRef {
 	if o == nil || IsNil(o.Vlan.Get()) {
-		var ret BulkInterfaceRequestUntaggedVlan
+		var ret VLANRef
 		return ret
 	}
 	return *o.Vlan.Get()
@@ -233,7 +233,7 @@ func (o *PatchedBulkWirelessLANRequest) GetVlan() BulkInterfaceRequestUntaggedVl
 // GetVlanOk returns a tuple with the Vlan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkWirelessLANRequest) GetVlanOk() (*BulkInterfaceRequestUntaggedVlan, bool) {
+func (o *PatchedBulkWirelessLANRequest) GetVlanOk() (*VLANRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -249,8 +249,8 @@ func (o *PatchedBulkWirelessLANRequest) HasVlan() bool {
 	return false
 }
 
-// SetVlan gets a reference to the given NullableBulkInterfaceRequestUntaggedVlan and assigns it to the Vlan field.
-func (o *PatchedBulkWirelessLANRequest) SetVlan(v BulkInterfaceRequestUntaggedVlan) {
+// SetVlan gets a reference to the given NullableVLANRef and assigns it to the Vlan field.
+func (o *PatchedBulkWirelessLANRequest) SetVlan(v VLANRef) {
 	o.Vlan.Set(&v)
 }
 
@@ -351,9 +351,9 @@ func (o *PatchedBulkWirelessLANRequest) UnsetScopeId() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkWirelessLANRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkWirelessLANRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -362,7 +362,7 @@ func (o *PatchedBulkWirelessLANRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkWirelessLANRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkWirelessLANRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -378,8 +378,8 @@ func (o *PatchedBulkWirelessLANRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkWirelessLANRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkWirelessLANRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -490,9 +490,9 @@ func (o *PatchedBulkWirelessLANRequest) SetAuthPsk(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkWirelessLANRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkWirelessLANRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -501,7 +501,7 @@ func (o *PatchedBulkWirelessLANRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkWirelessLANRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkWirelessLANRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -517,8 +517,8 @@ func (o *PatchedBulkWirelessLANRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkWirelessLANRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkWirelessLANRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

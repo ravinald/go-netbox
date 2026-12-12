@@ -19,8 +19,8 @@ var _ MappedNullable = &BulkDeviceBayTemplateRequest{}
 
 // BulkDeviceBayTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type BulkDeviceBayTemplateRequest struct {
-	Id         int64                                  `json:"id"`
-	DeviceType BulkDeviceBayTemplateRequestDeviceType `json:"device_type"`
+	Id         int64         `json:"id"`
+	DeviceType DeviceTypeRef `json:"device_type"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name string `json:"name"`
 	// Physical label
@@ -36,7 +36,7 @@ type _BulkDeviceBayTemplateRequest BulkDeviceBayTemplateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkDeviceBayTemplateRequest(id int64, deviceType BulkDeviceBayTemplateRequestDeviceType, name string) *BulkDeviceBayTemplateRequest {
+func NewBulkDeviceBayTemplateRequest(id int64, deviceType DeviceTypeRef, name string) *BulkDeviceBayTemplateRequest {
 	this := BulkDeviceBayTemplateRequest{}
 	this.Id = id
 	this.DeviceType = deviceType
@@ -77,9 +77,9 @@ func (o *BulkDeviceBayTemplateRequest) SetId(v int64) {
 }
 
 // GetDeviceType returns the DeviceType field value
-func (o *BulkDeviceBayTemplateRequest) GetDeviceType() BulkDeviceBayTemplateRequestDeviceType {
+func (o *BulkDeviceBayTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil {
-		var ret BulkDeviceBayTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *BulkDeviceBayTemplateRequest) GetDeviceType() BulkDeviceBayTemplateRequ
 
 // GetDeviceTypeOk returns a tuple with the DeviceType field value
 // and a boolean to check if the value has been set.
-func (o *BulkDeviceBayTemplateRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequestDeviceType, bool) {
+func (o *BulkDeviceBayTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,7 +96,7 @@ func (o *BulkDeviceBayTemplateRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplate
 }
 
 // SetDeviceType sets field value
-func (o *BulkDeviceBayTemplateRequest) SetDeviceType(v BulkDeviceBayTemplateRequestDeviceType) {
+func (o *BulkDeviceBayTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType = v
 }
 

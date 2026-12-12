@@ -20,14 +20,14 @@ var _ MappedNullable = &VirtualDeviceContextRequest{}
 // VirtualDeviceContextRequest Base serializer class for models inheriting from PrimaryModel.
 type VirtualDeviceContextRequest struct {
 	Name                 string                                `json:"name"`
-	Device               BriefCoolingIntakeRequestDevice       `json:"device"`
+	Device               DeviceRef                             `json:"device"`
 	Identifier           NullableInt32                         `json:"identifier,omitempty"`
-	Tenant               NullableASNRangeRequestTenant         `json:"tenant,omitempty"`
-	PrimaryIp4           NullableBulkDeviceRequestPrimaryIp4   `json:"primary_ip4,omitempty"`
-	PrimaryIp6           NullableBulkDeviceRequestPrimaryIp4   `json:"primary_ip6,omitempty"`
+	Tenant               NullableTenantRef                     `json:"tenant,omitempty"`
+	PrimaryIp4           NullableIPAddressRef                  `json:"primary_ip4,omitempty"`
+	PrimaryIp6           NullableIPAddressRef                  `json:"primary_ip6,omitempty"`
 	Status               BulkVirtualDeviceContextRequestStatus `json:"status"`
 	Description          *string                               `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner          `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                      `json:"owner,omitempty"`
 	Comments             *string                               `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                    `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                `json:"custom_fields,omitempty"`
@@ -40,7 +40,7 @@ type _VirtualDeviceContextRequest VirtualDeviceContextRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVirtualDeviceContextRequest(name string, device BriefCoolingIntakeRequestDevice, status BulkVirtualDeviceContextRequestStatus) *VirtualDeviceContextRequest {
+func NewVirtualDeviceContextRequest(name string, device DeviceRef, status BulkVirtualDeviceContextRequestStatus) *VirtualDeviceContextRequest {
 	this := VirtualDeviceContextRequest{}
 	this.Name = name
 	this.Device = device
@@ -81,9 +81,9 @@ func (o *VirtualDeviceContextRequest) SetName(v string) {
 }
 
 // GetDevice returns the Device field value
-func (o *VirtualDeviceContextRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *VirtualDeviceContextRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -92,7 +92,7 @@ func (o *VirtualDeviceContextRequest) GetDevice() BriefCoolingIntakeRequestDevic
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *VirtualDeviceContextRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *VirtualDeviceContextRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -100,7 +100,7 @@ func (o *VirtualDeviceContextRequest) GetDeviceOk() (*BriefCoolingIntakeRequestD
 }
 
 // SetDevice sets field value
-func (o *VirtualDeviceContextRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *VirtualDeviceContextRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
@@ -148,9 +148,9 @@ func (o *VirtualDeviceContextRequest) UnsetIdentifier() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualDeviceContextRequest) GetTenant() ASNRangeRequestTenant {
+func (o *VirtualDeviceContextRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -159,7 +159,7 @@ func (o *VirtualDeviceContextRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualDeviceContextRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *VirtualDeviceContextRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,8 +175,8 @@ func (o *VirtualDeviceContextRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *VirtualDeviceContextRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *VirtualDeviceContextRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -191,9 +191,9 @@ func (o *VirtualDeviceContextRequest) UnsetTenant() {
 }
 
 // GetPrimaryIp4 returns the PrimaryIp4 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualDeviceContextRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
+func (o *VirtualDeviceContextRequest) GetPrimaryIp4() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp4.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp4.Get()
@@ -202,7 +202,7 @@ func (o *VirtualDeviceContextRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp
 // GetPrimaryIp4Ok returns a tuple with the PrimaryIp4 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualDeviceContextRequest) GetPrimaryIp4Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *VirtualDeviceContextRequest) GetPrimaryIp4Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -218,8 +218,8 @@ func (o *VirtualDeviceContextRequest) HasPrimaryIp4() bool {
 	return false
 }
 
-// SetPrimaryIp4 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp4 field.
-func (o *VirtualDeviceContextRequest) SetPrimaryIp4(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp4 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp4 field.
+func (o *VirtualDeviceContextRequest) SetPrimaryIp4(v IPAddressRef) {
 	o.PrimaryIp4.Set(&v)
 }
 
@@ -234,9 +234,9 @@ func (o *VirtualDeviceContextRequest) UnsetPrimaryIp4() {
 }
 
 // GetPrimaryIp6 returns the PrimaryIp6 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualDeviceContextRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
+func (o *VirtualDeviceContextRequest) GetPrimaryIp6() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp6.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp6.Get()
@@ -245,7 +245,7 @@ func (o *VirtualDeviceContextRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp
 // GetPrimaryIp6Ok returns a tuple with the PrimaryIp6 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualDeviceContextRequest) GetPrimaryIp6Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *VirtualDeviceContextRequest) GetPrimaryIp6Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -261,8 +261,8 @@ func (o *VirtualDeviceContextRequest) HasPrimaryIp6() bool {
 	return false
 }
 
-// SetPrimaryIp6 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp6 field.
-func (o *VirtualDeviceContextRequest) SetPrimaryIp6(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp6 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp6 field.
+func (o *VirtualDeviceContextRequest) SetPrimaryIp6(v IPAddressRef) {
 	o.PrimaryIp6.Set(&v)
 }
 
@@ -333,9 +333,9 @@ func (o *VirtualDeviceContextRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualDeviceContextRequest) GetOwner() ASNRangeRequestOwner {
+func (o *VirtualDeviceContextRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -344,7 +344,7 @@ func (o *VirtualDeviceContextRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualDeviceContextRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *VirtualDeviceContextRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -360,8 +360,8 @@ func (o *VirtualDeviceContextRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *VirtualDeviceContextRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *VirtualDeviceContextRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &BriefL2VPNTerminationRequest{}
 
 // BriefL2VPNTerminationRequest Adds support for custom fields and tags.
 type BriefL2VPNTerminationRequest struct {
-	L2vpn                BriefL2VPNTerminationRequestL2vpn `json:"l2vpn"`
+	L2vpn                L2VPNRef `json:"l2vpn"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -29,7 +29,7 @@ type _BriefL2VPNTerminationRequest BriefL2VPNTerminationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBriefL2VPNTerminationRequest(l2vpn BriefL2VPNTerminationRequestL2vpn) *BriefL2VPNTerminationRequest {
+func NewBriefL2VPNTerminationRequest(l2vpn L2VPNRef) *BriefL2VPNTerminationRequest {
 	this := BriefL2VPNTerminationRequest{}
 	this.L2vpn = l2vpn
 	return &this
@@ -44,9 +44,9 @@ func NewBriefL2VPNTerminationRequestWithDefaults() *BriefL2VPNTerminationRequest
 }
 
 // GetL2vpn returns the L2vpn field value
-func (o *BriefL2VPNTerminationRequest) GetL2vpn() BriefL2VPNTerminationRequestL2vpn {
+func (o *BriefL2VPNTerminationRequest) GetL2vpn() L2VPNRef {
 	if o == nil {
-		var ret BriefL2VPNTerminationRequestL2vpn
+		var ret L2VPNRef
 		return ret
 	}
 
@@ -55,7 +55,7 @@ func (o *BriefL2VPNTerminationRequest) GetL2vpn() BriefL2VPNTerminationRequestL2
 
 // GetL2vpnOk returns a tuple with the L2vpn field value
 // and a boolean to check if the value has been set.
-func (o *BriefL2VPNTerminationRequest) GetL2vpnOk() (*BriefL2VPNTerminationRequestL2vpn, bool) {
+func (o *BriefL2VPNTerminationRequest) GetL2vpnOk() (*L2VPNRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *BriefL2VPNTerminationRequest) GetL2vpnOk() (*BriefL2VPNTerminationReque
 }
 
 // SetL2vpn sets field value
-func (o *BriefL2VPNTerminationRequest) SetL2vpn(v BriefL2VPNTerminationRequestL2vpn) {
+func (o *BriefL2VPNTerminationRequest) SetL2vpn(v L2VPNRef) {
 	o.L2vpn = v
 }
 

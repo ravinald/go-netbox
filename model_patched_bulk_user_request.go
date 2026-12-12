@@ -22,11 +22,11 @@ var _ MappedNullable = &PatchedBulkUserRequest{}
 type PatchedBulkUserRequest struct {
 	Id int64 `json:"id"`
 	// Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
-	Username  *string       `json:"username,omitempty" validate:"regexp=^[\\\\w.@+-]+$"`
-	Password  *string       `json:"password,omitempty"`
-	FirstName *string       `json:"first_name,omitempty"`
-	LastName  *string       `json:"last_name,omitempty"`
-	Email     *EmailAddress `json:"email,omitempty"`
+	Username  *string `json:"username,omitempty" validate:"regexp=^[\\\\w.@+-]+$"`
+	Password  *string `json:"password,omitempty"`
+	FirstName *string `json:"first_name,omitempty"`
+	LastName  *string `json:"last_name,omitempty"`
+	Email     *string `json:"email,omitempty"`
 	// Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
 	IsActive             *bool        `json:"is_active,omitempty"`
 	DateJoined           *time.Time   `json:"date_joined,omitempty"`
@@ -209,9 +209,9 @@ func (o *PatchedBulkUserRequest) SetLastName(v string) {
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *PatchedBulkUserRequest) GetEmail() EmailAddress {
+func (o *PatchedBulkUserRequest) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret EmailAddress
+		var ret string
 		return ret
 	}
 	return *o.Email
@@ -219,7 +219,7 @@ func (o *PatchedBulkUserRequest) GetEmail() EmailAddress {
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkUserRequest) GetEmailOk() (*EmailAddress, bool) {
+func (o *PatchedBulkUserRequest) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *PatchedBulkUserRequest) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given EmailAddress and assigns it to the Email field.
-func (o *PatchedBulkUserRequest) SetEmail(v EmailAddress) {
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *PatchedBulkUserRequest) SetEmail(v string) {
 	o.Email = &v
 }
 

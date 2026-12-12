@@ -30,7 +30,7 @@ type PowerOutletTemplate struct {
 	// Physical label
 	Label                *string                        `json:"label,omitempty"`
 	Type                 NullablePowerOutletType        `json:"type,omitempty"`
-	Color                *BriefModuleBayTypeColor       `json:"color,omitempty"`
+	Color                *string                        `json:"color,omitempty"`
 	PowerPort            NullableBriefPowerPortTemplate `json:"power_port,omitempty"`
 	FeedLeg              NullablePowerOutletFeedLeg     `json:"feed_leg,omitempty"`
 	Description          *string                        `json:"description,omitempty"`
@@ -320,9 +320,9 @@ func (o *PowerOutletTemplate) UnsetType() {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PowerOutletTemplate) GetColor() BriefModuleBayTypeColor {
+func (o *PowerOutletTemplate) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -330,7 +330,7 @@ func (o *PowerOutletTemplate) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PowerOutletTemplate) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PowerOutletTemplate) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -346,8 +346,8 @@ func (o *PowerOutletTemplate) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PowerOutletTemplate) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PowerOutletTemplate) SetColor(v string) {
 	o.Color = &v
 }
 

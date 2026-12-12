@@ -19,18 +19,18 @@ var _ MappedNullable = &PatchedWritableClusterRequest{}
 
 // PatchedWritableClusterRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableClusterRequest struct {
-	Name                 *string                         `json:"name,omitempty"`
-	Type                 *BulkClusterRequestType         `json:"type,omitempty"`
-	Group                NullableBulkClusterRequestGroup `json:"group,omitempty"`
-	Status               *BulkClusterRequestStatus       `json:"status,omitempty"`
-	Tenant               NullableASNRangeRequestTenant   `json:"tenant,omitempty"`
-	ScopeType            NullableString                  `json:"scope_type,omitempty"`
-	ScopeId              NullableInt64                   `json:"scope_id,omitempty"`
-	Description          *string                         `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner    `json:"owner,omitempty"`
-	Comments             *string                         `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest              `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}          `json:"custom_fields,omitempty"`
+	Name                 *string                   `json:"name,omitempty"`
+	Type                 *ClusterTypeRef           `json:"type,omitempty"`
+	Group                NullableClusterGroupRef   `json:"group,omitempty"`
+	Status               *BulkClusterRequestStatus `json:"status,omitempty"`
+	Tenant               NullableTenantRef         `json:"tenant,omitempty"`
+	ScopeType            NullableString            `json:"scope_type,omitempty"`
+	ScopeId              NullableInt64             `json:"scope_id,omitempty"`
+	Description          *string                   `json:"description,omitempty"`
+	Owner                NullableOwnerRef          `json:"owner,omitempty"`
+	Comments             *string                   `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest        `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}    `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -86,9 +86,9 @@ func (o *PatchedWritableClusterRequest) SetName(v string) {
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
-func (o *PatchedWritableClusterRequest) GetType() BulkClusterRequestType {
+func (o *PatchedWritableClusterRequest) GetType() ClusterTypeRef {
 	if o == nil || IsNil(o.Type) {
-		var ret BulkClusterRequestType
+		var ret ClusterTypeRef
 		return ret
 	}
 	return *o.Type
@@ -96,7 +96,7 @@ func (o *PatchedWritableClusterRequest) GetType() BulkClusterRequestType {
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableClusterRequest) GetTypeOk() (*BulkClusterRequestType, bool) {
+func (o *PatchedWritableClusterRequest) GetTypeOk() (*ClusterTypeRef, bool) {
 	if o == nil || IsNil(o.Type) {
 		return nil, false
 	}
@@ -112,15 +112,15 @@ func (o *PatchedWritableClusterRequest) HasType() bool {
 	return false
 }
 
-// SetType gets a reference to the given BulkClusterRequestType and assigns it to the Type field.
-func (o *PatchedWritableClusterRequest) SetType(v BulkClusterRequestType) {
+// SetType gets a reference to the given ClusterTypeRef and assigns it to the Type field.
+func (o *PatchedWritableClusterRequest) SetType(v ClusterTypeRef) {
 	o.Type = &v
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableClusterRequest) GetGroup() BulkClusterRequestGroup {
+func (o *PatchedWritableClusterRequest) GetGroup() ClusterGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkClusterRequestGroup
+		var ret ClusterGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -129,7 +129,7 @@ func (o *PatchedWritableClusterRequest) GetGroup() BulkClusterRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableClusterRequest) GetGroupOk() (*BulkClusterRequestGroup, bool) {
+func (o *PatchedWritableClusterRequest) GetGroupOk() (*ClusterGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -145,8 +145,8 @@ func (o *PatchedWritableClusterRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkClusterRequestGroup and assigns it to the Group field.
-func (o *PatchedWritableClusterRequest) SetGroup(v BulkClusterRequestGroup) {
+// SetGroup gets a reference to the given NullableClusterGroupRef and assigns it to the Group field.
+func (o *PatchedWritableClusterRequest) SetGroup(v ClusterGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -193,9 +193,9 @@ func (o *PatchedWritableClusterRequest) SetStatus(v BulkClusterRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableClusterRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedWritableClusterRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -204,7 +204,7 @@ func (o *PatchedWritableClusterRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableClusterRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedWritableClusterRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,8 +220,8 @@ func (o *PatchedWritableClusterRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedWritableClusterRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedWritableClusterRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -354,9 +354,9 @@ func (o *PatchedWritableClusterRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableClusterRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableClusterRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -365,7 +365,7 @@ func (o *PatchedWritableClusterRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableClusterRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableClusterRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -381,8 +381,8 @@ func (o *PatchedWritableClusterRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableClusterRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableClusterRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

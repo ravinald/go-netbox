@@ -19,18 +19,18 @@ var _ MappedNullable = &TunnelRequest{}
 
 // TunnelRequest Base serializer class for models inheriting from PrimaryModel.
 type TunnelRequest struct {
-	Name                 string                                `json:"name"`
-	Status               BulkTunnelRequestStatus               `json:"status"`
-	Group                NullableBulkTunnelRequestGroup        `json:"group,omitempty"`
-	Encapsulation        BulkTunnelRequestEncapsulation        `json:"encapsulation"`
-	IpsecProfile         NullableBulkTunnelRequestIpsecProfile `json:"ipsec_profile,omitempty"`
-	Tenant               NullableASNRangeRequestTenant         `json:"tenant,omitempty"`
-	TunnelId             NullableInt64                         `json:"tunnel_id,omitempty"`
-	Description          *string                               `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner          `json:"owner,omitempty"`
-	Comments             *string                               `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                    `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                `json:"custom_fields,omitempty"`
+	Name                 string                         `json:"name"`
+	Status               BulkTunnelRequestStatus        `json:"status"`
+	Group                NullableTunnelGroupRef         `json:"group,omitempty"`
+	Encapsulation        BulkTunnelRequestEncapsulation `json:"encapsulation"`
+	IpsecProfile         NullableIPSecProfileRef        `json:"ipsec_profile,omitempty"`
+	Tenant               NullableTenantRef              `json:"tenant,omitempty"`
+	TunnelId             NullableInt64                  `json:"tunnel_id,omitempty"`
+	Description          *string                        `json:"description,omitempty"`
+	Owner                NullableOwnerRef               `json:"owner,omitempty"`
+	Comments             *string                        `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest             `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}         `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -105,9 +105,9 @@ func (o *TunnelRequest) SetStatus(v BulkTunnelRequestStatus) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TunnelRequest) GetGroup() BulkTunnelRequestGroup {
+func (o *TunnelRequest) GetGroup() TunnelGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkTunnelRequestGroup
+		var ret TunnelGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -116,7 +116,7 @@ func (o *TunnelRequest) GetGroup() BulkTunnelRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TunnelRequest) GetGroupOk() (*BulkTunnelRequestGroup, bool) {
+func (o *TunnelRequest) GetGroupOk() (*TunnelGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -132,8 +132,8 @@ func (o *TunnelRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkTunnelRequestGroup and assigns it to the Group field.
-func (o *TunnelRequest) SetGroup(v BulkTunnelRequestGroup) {
+// SetGroup gets a reference to the given NullableTunnelGroupRef and assigns it to the Group field.
+func (o *TunnelRequest) SetGroup(v TunnelGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -172,9 +172,9 @@ func (o *TunnelRequest) SetEncapsulation(v BulkTunnelRequestEncapsulation) {
 }
 
 // GetIpsecProfile returns the IpsecProfile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TunnelRequest) GetIpsecProfile() BulkTunnelRequestIpsecProfile {
+func (o *TunnelRequest) GetIpsecProfile() IPSecProfileRef {
 	if o == nil || IsNil(o.IpsecProfile.Get()) {
-		var ret BulkTunnelRequestIpsecProfile
+		var ret IPSecProfileRef
 		return ret
 	}
 	return *o.IpsecProfile.Get()
@@ -183,7 +183,7 @@ func (o *TunnelRequest) GetIpsecProfile() BulkTunnelRequestIpsecProfile {
 // GetIpsecProfileOk returns a tuple with the IpsecProfile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TunnelRequest) GetIpsecProfileOk() (*BulkTunnelRequestIpsecProfile, bool) {
+func (o *TunnelRequest) GetIpsecProfileOk() (*IPSecProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -199,8 +199,8 @@ func (o *TunnelRequest) HasIpsecProfile() bool {
 	return false
 }
 
-// SetIpsecProfile gets a reference to the given NullableBulkTunnelRequestIpsecProfile and assigns it to the IpsecProfile field.
-func (o *TunnelRequest) SetIpsecProfile(v BulkTunnelRequestIpsecProfile) {
+// SetIpsecProfile gets a reference to the given NullableIPSecProfileRef and assigns it to the IpsecProfile field.
+func (o *TunnelRequest) SetIpsecProfile(v IPSecProfileRef) {
 	o.IpsecProfile.Set(&v)
 }
 
@@ -215,9 +215,9 @@ func (o *TunnelRequest) UnsetIpsecProfile() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TunnelRequest) GetTenant() ASNRangeRequestTenant {
+func (o *TunnelRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -226,7 +226,7 @@ func (o *TunnelRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TunnelRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *TunnelRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -242,8 +242,8 @@ func (o *TunnelRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *TunnelRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *TunnelRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -333,9 +333,9 @@ func (o *TunnelRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TunnelRequest) GetOwner() ASNRangeRequestOwner {
+func (o *TunnelRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -344,7 +344,7 @@ func (o *TunnelRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TunnelRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *TunnelRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -360,8 +360,8 @@ func (o *TunnelRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *TunnelRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *TunnelRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

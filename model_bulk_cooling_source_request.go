@@ -20,19 +20,19 @@ var _ MappedNullable = &BulkCoolingSourceRequest{}
 // BulkCoolingSourceRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkCoolingSourceRequest struct {
 	Id        int64                                     `json:"id"`
-	Site      BulkCoolingSourceRequestSite              `json:"site"`
-	Location  NullableBulkCoolingSourceRequestLocation  `json:"location,omitempty"`
+	Site      SiteRef                                   `json:"site"`
+	Location  NullableLocationRef                       `json:"location,omitempty"`
 	Name      string                                    `json:"name"`
 	Type      BulkCoolingSourceRequestType              `json:"type"`
 	Status    *BulkCoolingFeedRequestStatus             `json:"status,omitempty"`
 	FluidType NullableBulkCoolingSourceRequestFluidType `json:"fluid_type,omitempty"`
 	// Total rated cooling capacity (kW)
-	CoolingCapacity      NullableFloat64              `json:"cooling_capacity,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	CoolingCapacity      NullableFloat64        `json:"cooling_capacity,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,7 +42,7 @@ type _BulkCoolingSourceRequest BulkCoolingSourceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkCoolingSourceRequest(id int64, site BulkCoolingSourceRequestSite, name string, type_ BulkCoolingSourceRequestType) *BulkCoolingSourceRequest {
+func NewBulkCoolingSourceRequest(id int64, site SiteRef, name string, type_ BulkCoolingSourceRequestType) *BulkCoolingSourceRequest {
 	this := BulkCoolingSourceRequest{}
 	this.Id = id
 	this.Site = site
@@ -84,9 +84,9 @@ func (o *BulkCoolingSourceRequest) SetId(v int64) {
 }
 
 // GetSite returns the Site field value
-func (o *BulkCoolingSourceRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *BulkCoolingSourceRequest) GetSite() SiteRef {
 	if o == nil {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 
@@ -95,7 +95,7 @@ func (o *BulkCoolingSourceRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value
 // and a boolean to check if the value has been set.
-func (o *BulkCoolingSourceRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *BulkCoolingSourceRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -103,14 +103,14 @@ func (o *BulkCoolingSourceRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, b
 }
 
 // SetSite sets field value
-func (o *BulkCoolingSourceRequest) SetSite(v BulkCoolingSourceRequestSite) {
+func (o *BulkCoolingSourceRequest) SetSite(v SiteRef) {
 	o.Site = v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCoolingSourceRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *BulkCoolingSourceRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -119,7 +119,7 @@ func (o *BulkCoolingSourceRequest) GetLocation() BulkCoolingSourceRequestLocatio
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCoolingSourceRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *BulkCoolingSourceRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -135,8 +135,8 @@ func (o *BulkCoolingSourceRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *BulkCoolingSourceRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *BulkCoolingSourceRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -349,9 +349,9 @@ func (o *BulkCoolingSourceRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCoolingSourceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkCoolingSourceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -360,7 +360,7 @@ func (o *BulkCoolingSourceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCoolingSourceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkCoolingSourceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -376,8 +376,8 @@ func (o *BulkCoolingSourceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkCoolingSourceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkCoolingSourceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

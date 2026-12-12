@@ -20,13 +20,13 @@ var _ MappedNullable = &RouteTargetRequest{}
 // RouteTargetRequest Base serializer class for models inheriting from PrimaryModel.
 type RouteTargetRequest struct {
 	// Route target value (formatted in accordance with RFC 4360)
-	Name                 string                        `json:"name"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Name                 string                 `json:"name"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -75,9 +75,9 @@ func (o *RouteTargetRequest) SetName(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *RouteTargetRequest) GetTenant() ASNRangeRequestTenant {
+func (o *RouteTargetRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -86,7 +86,7 @@ func (o *RouteTargetRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RouteTargetRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *RouteTargetRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,8 +102,8 @@ func (o *RouteTargetRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *RouteTargetRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *RouteTargetRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -150,9 +150,9 @@ func (o *RouteTargetRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *RouteTargetRequest) GetOwner() ASNRangeRequestOwner {
+func (o *RouteTargetRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -161,7 +161,7 @@ func (o *RouteTargetRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RouteTargetRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *RouteTargetRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -177,8 +177,8 @@ func (o *RouteTargetRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *RouteTargetRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *RouteTargetRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -119,3 +119,35 @@ func TestPaginateStopsWithoutIDs(t *testing.T) {
 		t.Fatalf("err = %v after %d calls; want a cursor error on call 2", err, calls)
 	}
 }
+
+func TestRefMarshalsAsID(t *testing.T) {
+	var site, role, deviceType int64 = 3, 4, 5
+	req := NewWritableDeviceRequest(DeviceTypeRef{Int64: &deviceType}, DeviceRoleRef{Int64: &role}, SiteRef{Int64: &site})
+	req.SetTenantNil()
+	body, err := json.Marshal(req)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(body, &got); err != nil {
+		t.Fatalf("unmarshal %s: %v", body, err)
+	}
+	for field, want := range map[string]any{"site": 3.0, "role": 4.0, "device_type": 5.0, "tenant": nil} {
+		if v, ok := got[field]; !ok || v != want {
+			t.Errorf("%s = %v (present %t), want %v in %s", field, v, ok, want, body)
+		}
+	}
+	if _, ok := got["cluster"]; ok {
+		t.Errorf("unset cluster was sent: %s", body)
+	}
+}
+
+func TestRefDecodesNestedObject(t *testing.T) {
+	var ref SiteRef
+	if err := json.Unmarshal([]byte(`{"name": "pdx1", "slug": "pdx1"}`), &ref); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if ref.BriefSiteRequest == nil || ref.BriefSiteRequest.GetSlug() != "pdx1" {
+		t.Fatalf("got %+v, want the nested site", ref)
+	}
+}

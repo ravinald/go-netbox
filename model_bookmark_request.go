@@ -19,9 +19,9 @@ var _ MappedNullable = &BookmarkRequest{}
 
 // BookmarkRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type BookmarkRequest struct {
-	ObjectType           string              `json:"object_type"`
-	ObjectId             int64               `json:"object_id"`
-	User                 BookmarkRequestUser `json:"user"`
+	ObjectType           string  `json:"object_type"`
+	ObjectId             int64   `json:"object_id"`
+	User                 UserRef `json:"user"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _BookmarkRequest BookmarkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBookmarkRequest(objectType string, objectId int64, user BookmarkRequestUser) *BookmarkRequest {
+func NewBookmarkRequest(objectType string, objectId int64, user UserRef) *BookmarkRequest {
 	this := BookmarkRequest{}
 	this.ObjectType = objectType
 	this.ObjectId = objectId
@@ -96,9 +96,9 @@ func (o *BookmarkRequest) SetObjectId(v int64) {
 }
 
 // GetUser returns the User field value
-func (o *BookmarkRequest) GetUser() BookmarkRequestUser {
+func (o *BookmarkRequest) GetUser() UserRef {
 	if o == nil {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 
@@ -107,7 +107,7 @@ func (o *BookmarkRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
-func (o *BookmarkRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *BookmarkRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -115,7 +115,7 @@ func (o *BookmarkRequest) GetUserOk() (*BookmarkRequestUser, bool) {
 }
 
 // SetUser sets field value
-func (o *BookmarkRequest) SetUser(v BookmarkRequestUser) {
+func (o *BookmarkRequest) SetUser(v UserRef) {
 	o.User = v
 }
 

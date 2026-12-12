@@ -19,13 +19,13 @@ var _ MappedNullable = &ModuleTypeProfileRequest{}
 
 // ModuleTypeProfileRequest Base serializer class for models inheriting from PrimaryModel.
 type ModuleTypeProfileRequest struct {
-	Name                 string                       `json:"name"`
-	Description          *string                      `json:"description,omitempty"`
-	Schema               interface{}                  `json:"schema,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Name                 string                 `json:"name"`
+	Description          *string                `json:"description,omitempty"`
+	Schema               interface{}            `json:"schema,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -139,9 +139,9 @@ func (o *ModuleTypeProfileRequest) SetSchema(v interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ModuleTypeProfileRequest) GetOwner() ASNRangeRequestOwner {
+func (o *ModuleTypeProfileRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -150,7 +150,7 @@ func (o *ModuleTypeProfileRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ModuleTypeProfileRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *ModuleTypeProfileRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -166,8 +166,8 @@ func (o *ModuleTypeProfileRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *ModuleTypeProfileRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *ModuleTypeProfileRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -19,18 +19,18 @@ var _ MappedNullable = &PatchedBulkIPRangeRequest{}
 
 // PatchedBulkIPRangeRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkIPRangeRequest struct {
-	Id           int64                           `json:"id"`
-	StartAddress *string                         `json:"start_address,omitempty"`
-	EndAddress   *string                         `json:"end_address,omitempty"`
-	Vrf          NullableBulkIPAddressRequestVrf `json:"vrf,omitempty"`
-	Tenant       NullableASNRangeRequestTenant   `json:"tenant,omitempty"`
-	Status       *BulkIPRangeRequestStatus       `json:"status,omitempty"`
-	Role         NullableASNRequestRole          `json:"role,omitempty"`
-	Description  *string                         `json:"description,omitempty"`
-	Owner        NullableASNRangeRequestOwner    `json:"owner,omitempty"`
-	Comments     *string                         `json:"comments,omitempty"`
-	Tags         []NestedTagRequest              `json:"tags,omitempty"`
-	CustomFields map[string]interface{}          `json:"custom_fields,omitempty"`
+	Id           int64                     `json:"id"`
+	StartAddress *string                   `json:"start_address,omitempty"`
+	EndAddress   *string                   `json:"end_address,omitempty"`
+	Vrf          NullableVRFRef            `json:"vrf,omitempty"`
+	Tenant       NullableTenantRef         `json:"tenant,omitempty"`
+	Status       *BulkIPRangeRequestStatus `json:"status,omitempty"`
+	Role         NullableRoleRef           `json:"role,omitempty"`
+	Description  *string                   `json:"description,omitempty"`
+	Owner        NullableOwnerRef          `json:"owner,omitempty"`
+	Comments     *string                   `json:"comments,omitempty"`
+	Tags         []NestedTagRequest        `json:"tags,omitempty"`
+	CustomFields map[string]interface{}    `json:"custom_fields,omitempty"`
 	// Prevent the creation of IP addresses within this range
 	MarkPopulated *bool `json:"mark_populated,omitempty"`
 	// Report space as fully utilized
@@ -147,9 +147,9 @@ func (o *PatchedBulkIPRangeRequest) SetEndAddress(v string) {
 }
 
 // GetVrf returns the Vrf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkIPRangeRequest) GetVrf() BulkIPAddressRequestVrf {
+func (o *PatchedBulkIPRangeRequest) GetVrf() VRFRef {
 	if o == nil || IsNil(o.Vrf.Get()) {
-		var ret BulkIPAddressRequestVrf
+		var ret VRFRef
 		return ret
 	}
 	return *o.Vrf.Get()
@@ -158,7 +158,7 @@ func (o *PatchedBulkIPRangeRequest) GetVrf() BulkIPAddressRequestVrf {
 // GetVrfOk returns a tuple with the Vrf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkIPRangeRequest) GetVrfOk() (*BulkIPAddressRequestVrf, bool) {
+func (o *PatchedBulkIPRangeRequest) GetVrfOk() (*VRFRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -174,8 +174,8 @@ func (o *PatchedBulkIPRangeRequest) HasVrf() bool {
 	return false
 }
 
-// SetVrf gets a reference to the given NullableBulkIPAddressRequestVrf and assigns it to the Vrf field.
-func (o *PatchedBulkIPRangeRequest) SetVrf(v BulkIPAddressRequestVrf) {
+// SetVrf gets a reference to the given NullableVRFRef and assigns it to the Vrf field.
+func (o *PatchedBulkIPRangeRequest) SetVrf(v VRFRef) {
 	o.Vrf.Set(&v)
 }
 
@@ -190,9 +190,9 @@ func (o *PatchedBulkIPRangeRequest) UnsetVrf() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkIPRangeRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkIPRangeRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -201,7 +201,7 @@ func (o *PatchedBulkIPRangeRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkIPRangeRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkIPRangeRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -217,8 +217,8 @@ func (o *PatchedBulkIPRangeRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkIPRangeRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkIPRangeRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -265,9 +265,9 @@ func (o *PatchedBulkIPRangeRequest) SetStatus(v BulkIPRangeRequestStatus) {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkIPRangeRequest) GetRole() ASNRequestRole {
+func (o *PatchedBulkIPRangeRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -276,7 +276,7 @@ func (o *PatchedBulkIPRangeRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkIPRangeRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *PatchedBulkIPRangeRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -292,8 +292,8 @@ func (o *PatchedBulkIPRangeRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *PatchedBulkIPRangeRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *PatchedBulkIPRangeRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -340,9 +340,9 @@ func (o *PatchedBulkIPRangeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkIPRangeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkIPRangeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -351,7 +351,7 @@ func (o *PatchedBulkIPRangeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkIPRangeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkIPRangeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -367,8 +367,8 @@ func (o *PatchedBulkIPRangeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkIPRangeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkIPRangeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

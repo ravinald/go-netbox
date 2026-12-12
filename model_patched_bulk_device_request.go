@@ -19,40 +19,40 @@ var _ MappedNullable = &PatchedBulkDeviceRequest{}
 
 // PatchedBulkDeviceRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkDeviceRequest struct {
-	Id         int64                                   `json:"id"`
-	Name       NullableString                          `json:"name,omitempty"`
-	DeviceType *BulkDeviceBayTemplateRequestDeviceType `json:"device_type,omitempty"`
-	Role       *BulkDeviceRequestRole                  `json:"role,omitempty"`
-	Tenant     NullableASNRangeRequestTenant           `json:"tenant,omitempty"`
-	Platform   NullableBulkDeviceRequestPlatform       `json:"platform,omitempty"`
+	Id         int64               `json:"id"`
+	Name       NullableString      `json:"name,omitempty"`
+	DeviceType *DeviceTypeRef      `json:"device_type,omitempty"`
+	Role       *DeviceRoleRef      `json:"role,omitempty"`
+	Tenant     NullableTenantRef   `json:"tenant,omitempty"`
+	Platform   NullablePlatformRef `json:"platform,omitempty"`
 	// Chassis serial number, assigned by the manufacturer
 	Serial *string `json:"serial,omitempty"`
 	// A unique tag used to identify this device
-	AssetTag NullableString                           `json:"asset_tag,omitempty"`
-	Site     *BulkCoolingSourceRequestSite            `json:"site,omitempty"`
-	Location NullableBulkCoolingSourceRequestLocation `json:"location,omitempty"`
-	Rack     NullableBulkCoolingFeedRequestRack       `json:"rack,omitempty"`
-	Position NullableFloat64                          `json:"position,omitempty"`
-	Face     *BulkDeviceRequestFace                   `json:"face,omitempty"`
+	AssetTag NullableString         `json:"asset_tag,omitempty"`
+	Site     *SiteRef               `json:"site,omitempty"`
+	Location NullableLocationRef    `json:"location,omitempty"`
+	Rack     NullableRackRef        `json:"rack,omitempty"`
+	Position NullableFloat64        `json:"position,omitempty"`
+	Face     *BulkDeviceRequestFace `json:"face,omitempty"`
 	// GPS coordinate in decimal format (xx.yyyyyy)
 	Latitude NullableFloat64 `json:"latitude,omitempty"`
 	// GPS coordinate in decimal format (xx.yyyyyy)
-	Longitude      NullableFloat64                         `json:"longitude,omitempty"`
-	Status         *BulkDeviceRequestStatus                `json:"status,omitempty"`
-	Airflow        *BulkDeviceRequestAirflow               `json:"airflow,omitempty"`
-	CoolingMethod  NullableBulkDeviceRequestCoolingMethod  `json:"cooling_method,omitempty"`
-	PrimaryIp4     NullableBulkDeviceRequestPrimaryIp4     `json:"primary_ip4,omitempty"`
-	PrimaryIp6     NullableBulkDeviceRequestPrimaryIp4     `json:"primary_ip6,omitempty"`
-	OobIp          NullableBulkDeviceRequestPrimaryIp4     `json:"oob_ip,omitempty"`
-	Cluster        NullableBulkDeviceRequestCluster        `json:"cluster,omitempty"`
-	VirtualChassis NullableBulkDeviceRequestVirtualChassis `json:"virtual_chassis,omitempty"`
-	VcPosition     NullableInt32                           `json:"vc_position,omitempty"`
+	Longitude      NullableFloat64                        `json:"longitude,omitempty"`
+	Status         *BulkDeviceRequestStatus               `json:"status,omitempty"`
+	Airflow        *BulkDeviceRequestAirflow              `json:"airflow,omitempty"`
+	CoolingMethod  NullableBulkDeviceRequestCoolingMethod `json:"cooling_method,omitempty"`
+	PrimaryIp4     NullableIPAddressRef                   `json:"primary_ip4,omitempty"`
+	PrimaryIp6     NullableIPAddressRef                   `json:"primary_ip6,omitempty"`
+	OobIp          NullableIPAddressRef                   `json:"oob_ip,omitempty"`
+	Cluster        NullableClusterRef                     `json:"cluster,omitempty"`
+	VirtualChassis NullableVirtualChassisRef              `json:"virtual_chassis,omitempty"`
+	VcPosition     NullableInt32                          `json:"vc_position,omitempty"`
 	// Virtual chassis master election priority
-	VcPriority     NullableInt32                           `json:"vc_priority,omitempty"`
-	Description    *string                                 `json:"description,omitempty"`
-	Owner          NullableASNRangeRequestOwner            `json:"owner,omitempty"`
-	Comments       *string                                 `json:"comments,omitempty"`
-	ConfigTemplate NullableBulkDeviceRequestConfigTemplate `json:"config_template,omitempty"`
+	VcPriority     NullableInt32             `json:"vc_priority,omitempty"`
+	Description    *string                   `json:"description,omitempty"`
+	Owner          NullableOwnerRef          `json:"owner,omitempty"`
+	Comments       *string                   `json:"comments,omitempty"`
+	ConfigTemplate NullableConfigTemplateRef `json:"config_template,omitempty"`
 	// Local config context data takes precedence over source contexts in the final rendered config context
 	LocalContextData     interface{}            `json:"local_context_data,omitempty"`
 	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
@@ -148,9 +148,9 @@ func (o *PatchedBulkDeviceRequest) UnsetName() {
 }
 
 // GetDeviceType returns the DeviceType field value if set, zero value otherwise.
-func (o *PatchedBulkDeviceRequest) GetDeviceType() BulkDeviceBayTemplateRequestDeviceType {
+func (o *PatchedBulkDeviceRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil || IsNil(o.DeviceType) {
-		var ret BulkDeviceBayTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 	return *o.DeviceType
@@ -158,7 +158,7 @@ func (o *PatchedBulkDeviceRequest) GetDeviceType() BulkDeviceBayTemplateRequestD
 
 // GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkDeviceRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequestDeviceType, bool) {
+func (o *PatchedBulkDeviceRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil || IsNil(o.DeviceType) {
 		return nil, false
 	}
@@ -174,15 +174,15 @@ func (o *PatchedBulkDeviceRequest) HasDeviceType() bool {
 	return false
 }
 
-// SetDeviceType gets a reference to the given BulkDeviceBayTemplateRequestDeviceType and assigns it to the DeviceType field.
-func (o *PatchedBulkDeviceRequest) SetDeviceType(v BulkDeviceBayTemplateRequestDeviceType) {
+// SetDeviceType gets a reference to the given DeviceTypeRef and assigns it to the DeviceType field.
+func (o *PatchedBulkDeviceRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType = &v
 }
 
 // GetRole returns the Role field value if set, zero value otherwise.
-func (o *PatchedBulkDeviceRequest) GetRole() BulkDeviceRequestRole {
+func (o *PatchedBulkDeviceRequest) GetRole() DeviceRoleRef {
 	if o == nil || IsNil(o.Role) {
-		var ret BulkDeviceRequestRole
+		var ret DeviceRoleRef
 		return ret
 	}
 	return *o.Role
@@ -190,7 +190,7 @@ func (o *PatchedBulkDeviceRequest) GetRole() BulkDeviceRequestRole {
 
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkDeviceRequest) GetRoleOk() (*BulkDeviceRequestRole, bool) {
+func (o *PatchedBulkDeviceRequest) GetRoleOk() (*DeviceRoleRef, bool) {
 	if o == nil || IsNil(o.Role) {
 		return nil, false
 	}
@@ -206,15 +206,15 @@ func (o *PatchedBulkDeviceRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given BulkDeviceRequestRole and assigns it to the Role field.
-func (o *PatchedBulkDeviceRequest) SetRole(v BulkDeviceRequestRole) {
+// SetRole gets a reference to the given DeviceRoleRef and assigns it to the Role field.
+func (o *PatchedBulkDeviceRequest) SetRole(v DeviceRoleRef) {
 	o.Role = &v
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkDeviceRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -223,7 +223,7 @@ func (o *PatchedBulkDeviceRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkDeviceRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -239,8 +239,8 @@ func (o *PatchedBulkDeviceRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkDeviceRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkDeviceRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -255,9 +255,9 @@ func (o *PatchedBulkDeviceRequest) UnsetTenant() {
 }
 
 // GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetPlatform() BulkDeviceRequestPlatform {
+func (o *PatchedBulkDeviceRequest) GetPlatform() PlatformRef {
 	if o == nil || IsNil(o.Platform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.Platform.Get()
@@ -266,7 +266,7 @@ func (o *PatchedBulkDeviceRequest) GetPlatform() BulkDeviceRequestPlatform {
 // GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *PatchedBulkDeviceRequest) GetPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -282,8 +282,8 @@ func (o *PatchedBulkDeviceRequest) HasPlatform() bool {
 	return false
 }
 
-// SetPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the Platform field.
-func (o *PatchedBulkDeviceRequest) SetPlatform(v BulkDeviceRequestPlatform) {
+// SetPlatform gets a reference to the given NullablePlatformRef and assigns it to the Platform field.
+func (o *PatchedBulkDeviceRequest) SetPlatform(v PlatformRef) {
 	o.Platform.Set(&v)
 }
 
@@ -373,9 +373,9 @@ func (o *PatchedBulkDeviceRequest) UnsetAssetTag() {
 }
 
 // GetSite returns the Site field value if set, zero value otherwise.
-func (o *PatchedBulkDeviceRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *PatchedBulkDeviceRequest) GetSite() SiteRef {
 	if o == nil || IsNil(o.Site) {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 	return *o.Site
@@ -383,7 +383,7 @@ func (o *PatchedBulkDeviceRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkDeviceRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *PatchedBulkDeviceRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil || IsNil(o.Site) {
 		return nil, false
 	}
@@ -399,15 +399,15 @@ func (o *PatchedBulkDeviceRequest) HasSite() bool {
 	return false
 }
 
-// SetSite gets a reference to the given BulkCoolingSourceRequestSite and assigns it to the Site field.
-func (o *PatchedBulkDeviceRequest) SetSite(v BulkCoolingSourceRequestSite) {
+// SetSite gets a reference to the given SiteRef and assigns it to the Site field.
+func (o *PatchedBulkDeviceRequest) SetSite(v SiteRef) {
 	o.Site = &v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *PatchedBulkDeviceRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -416,7 +416,7 @@ func (o *PatchedBulkDeviceRequest) GetLocation() BulkCoolingSourceRequestLocatio
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *PatchedBulkDeviceRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -432,8 +432,8 @@ func (o *PatchedBulkDeviceRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *PatchedBulkDeviceRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *PatchedBulkDeviceRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -448,9 +448,9 @@ func (o *PatchedBulkDeviceRequest) UnsetLocation() {
 }
 
 // GetRack returns the Rack field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetRack() BulkCoolingFeedRequestRack {
+func (o *PatchedBulkDeviceRequest) GetRack() RackRef {
 	if o == nil || IsNil(o.Rack.Get()) {
-		var ret BulkCoolingFeedRequestRack
+		var ret RackRef
 		return ret
 	}
 	return *o.Rack.Get()
@@ -459,7 +459,7 @@ func (o *PatchedBulkDeviceRequest) GetRack() BulkCoolingFeedRequestRack {
 // GetRackOk returns a tuple with the Rack field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetRackOk() (*BulkCoolingFeedRequestRack, bool) {
+func (o *PatchedBulkDeviceRequest) GetRackOk() (*RackRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -475,8 +475,8 @@ func (o *PatchedBulkDeviceRequest) HasRack() bool {
 	return false
 }
 
-// SetRack gets a reference to the given NullableBulkCoolingFeedRequestRack and assigns it to the Rack field.
-func (o *PatchedBulkDeviceRequest) SetRack(v BulkCoolingFeedRequestRack) {
+// SetRack gets a reference to the given NullableRackRef and assigns it to the Rack field.
+func (o *PatchedBulkDeviceRequest) SetRack(v RackRef) {
 	o.Rack.Set(&v)
 }
 
@@ -759,9 +759,9 @@ func (o *PatchedBulkDeviceRequest) UnsetCoolingMethod() {
 }
 
 // GetPrimaryIp4 returns the PrimaryIp4 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
+func (o *PatchedBulkDeviceRequest) GetPrimaryIp4() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp4.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp4.Get()
@@ -770,7 +770,7 @@ func (o *PatchedBulkDeviceRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp4Ok returns a tuple with the PrimaryIp4 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetPrimaryIp4Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *PatchedBulkDeviceRequest) GetPrimaryIp4Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -786,8 +786,8 @@ func (o *PatchedBulkDeviceRequest) HasPrimaryIp4() bool {
 	return false
 }
 
-// SetPrimaryIp4 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp4 field.
-func (o *PatchedBulkDeviceRequest) SetPrimaryIp4(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp4 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp4 field.
+func (o *PatchedBulkDeviceRequest) SetPrimaryIp4(v IPAddressRef) {
 	o.PrimaryIp4.Set(&v)
 }
 
@@ -802,9 +802,9 @@ func (o *PatchedBulkDeviceRequest) UnsetPrimaryIp4() {
 }
 
 // GetPrimaryIp6 returns the PrimaryIp6 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
+func (o *PatchedBulkDeviceRequest) GetPrimaryIp6() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp6.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp6.Get()
@@ -813,7 +813,7 @@ func (o *PatchedBulkDeviceRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp6Ok returns a tuple with the PrimaryIp6 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetPrimaryIp6Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *PatchedBulkDeviceRequest) GetPrimaryIp6Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -829,8 +829,8 @@ func (o *PatchedBulkDeviceRequest) HasPrimaryIp6() bool {
 	return false
 }
 
-// SetPrimaryIp6 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp6 field.
-func (o *PatchedBulkDeviceRequest) SetPrimaryIp6(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp6 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp6 field.
+func (o *PatchedBulkDeviceRequest) SetPrimaryIp6(v IPAddressRef) {
 	o.PrimaryIp6.Set(&v)
 }
 
@@ -845,9 +845,9 @@ func (o *PatchedBulkDeviceRequest) UnsetPrimaryIp6() {
 }
 
 // GetOobIp returns the OobIp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetOobIp() BulkDeviceRequestPrimaryIp4 {
+func (o *PatchedBulkDeviceRequest) GetOobIp() IPAddressRef {
 	if o == nil || IsNil(o.OobIp.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.OobIp.Get()
@@ -856,7 +856,7 @@ func (o *PatchedBulkDeviceRequest) GetOobIp() BulkDeviceRequestPrimaryIp4 {
 // GetOobIpOk returns a tuple with the OobIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetOobIpOk() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *PatchedBulkDeviceRequest) GetOobIpOk() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -872,8 +872,8 @@ func (o *PatchedBulkDeviceRequest) HasOobIp() bool {
 	return false
 }
 
-// SetOobIp gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the OobIp field.
-func (o *PatchedBulkDeviceRequest) SetOobIp(v BulkDeviceRequestPrimaryIp4) {
+// SetOobIp gets a reference to the given NullableIPAddressRef and assigns it to the OobIp field.
+func (o *PatchedBulkDeviceRequest) SetOobIp(v IPAddressRef) {
 	o.OobIp.Set(&v)
 }
 
@@ -888,9 +888,9 @@ func (o *PatchedBulkDeviceRequest) UnsetOobIp() {
 }
 
 // GetCluster returns the Cluster field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetCluster() BulkDeviceRequestCluster {
+func (o *PatchedBulkDeviceRequest) GetCluster() ClusterRef {
 	if o == nil || IsNil(o.Cluster.Get()) {
-		var ret BulkDeviceRequestCluster
+		var ret ClusterRef
 		return ret
 	}
 	return *o.Cluster.Get()
@@ -899,7 +899,7 @@ func (o *PatchedBulkDeviceRequest) GetCluster() BulkDeviceRequestCluster {
 // GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetClusterOk() (*BulkDeviceRequestCluster, bool) {
+func (o *PatchedBulkDeviceRequest) GetClusterOk() (*ClusterRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -915,8 +915,8 @@ func (o *PatchedBulkDeviceRequest) HasCluster() bool {
 	return false
 }
 
-// SetCluster gets a reference to the given NullableBulkDeviceRequestCluster and assigns it to the Cluster field.
-func (o *PatchedBulkDeviceRequest) SetCluster(v BulkDeviceRequestCluster) {
+// SetCluster gets a reference to the given NullableClusterRef and assigns it to the Cluster field.
+func (o *PatchedBulkDeviceRequest) SetCluster(v ClusterRef) {
 	o.Cluster.Set(&v)
 }
 
@@ -931,9 +931,9 @@ func (o *PatchedBulkDeviceRequest) UnsetCluster() {
 }
 
 // GetVirtualChassis returns the VirtualChassis field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetVirtualChassis() BulkDeviceRequestVirtualChassis {
+func (o *PatchedBulkDeviceRequest) GetVirtualChassis() VirtualChassisRef {
 	if o == nil || IsNil(o.VirtualChassis.Get()) {
-		var ret BulkDeviceRequestVirtualChassis
+		var ret VirtualChassisRef
 		return ret
 	}
 	return *o.VirtualChassis.Get()
@@ -942,7 +942,7 @@ func (o *PatchedBulkDeviceRequest) GetVirtualChassis() BulkDeviceRequestVirtualC
 // GetVirtualChassisOk returns a tuple with the VirtualChassis field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetVirtualChassisOk() (*BulkDeviceRequestVirtualChassis, bool) {
+func (o *PatchedBulkDeviceRequest) GetVirtualChassisOk() (*VirtualChassisRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -958,8 +958,8 @@ func (o *PatchedBulkDeviceRequest) HasVirtualChassis() bool {
 	return false
 }
 
-// SetVirtualChassis gets a reference to the given NullableBulkDeviceRequestVirtualChassis and assigns it to the VirtualChassis field.
-func (o *PatchedBulkDeviceRequest) SetVirtualChassis(v BulkDeviceRequestVirtualChassis) {
+// SetVirtualChassis gets a reference to the given NullableVirtualChassisRef and assigns it to the VirtualChassis field.
+func (o *PatchedBulkDeviceRequest) SetVirtualChassis(v VirtualChassisRef) {
 	o.VirtualChassis.Set(&v)
 }
 
@@ -1092,9 +1092,9 @@ func (o *PatchedBulkDeviceRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkDeviceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -1103,7 +1103,7 @@ func (o *PatchedBulkDeviceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkDeviceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1119,8 +1119,8 @@ func (o *PatchedBulkDeviceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkDeviceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkDeviceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -1167,9 +1167,9 @@ func (o *PatchedBulkDeviceRequest) SetComments(v string) {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *PatchedBulkDeviceRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -1178,7 +1178,7 @@ func (o *PatchedBulkDeviceRequest) GetConfigTemplate() BulkDeviceRequestConfigTe
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *PatchedBulkDeviceRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1194,8 +1194,8 @@ func (o *PatchedBulkDeviceRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *PatchedBulkDeviceRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *PatchedBulkDeviceRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 

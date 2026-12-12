@@ -19,13 +19,13 @@ var _ MappedNullable = &PatchedVirtualDiskRequest{}
 
 // PatchedVirtualDiskRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type PatchedVirtualDiskRequest struct {
-	VirtualMachine       *BulkVMInterfaceRequestVirtualMachine `json:"virtual_machine,omitempty"`
-	Name                 *string                               `json:"name,omitempty"`
-	Description          *string                               `json:"description,omitempty"`
-	Size                 *int32                                `json:"size,omitempty"`
-	Owner                NullableASNRangeRequestOwner          `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest                    `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                `json:"custom_fields,omitempty"`
+	VirtualMachine       *VirtualMachineRef     `json:"virtual_machine,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Size                 *int32                 `json:"size,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,9 +49,9 @@ func NewPatchedVirtualDiskRequestWithDefaults() *PatchedVirtualDiskRequest {
 }
 
 // GetVirtualMachine returns the VirtualMachine field value if set, zero value otherwise.
-func (o *PatchedVirtualDiskRequest) GetVirtualMachine() BulkVMInterfaceRequestVirtualMachine {
+func (o *PatchedVirtualDiskRequest) GetVirtualMachine() VirtualMachineRef {
 	if o == nil || IsNil(o.VirtualMachine) {
-		var ret BulkVMInterfaceRequestVirtualMachine
+		var ret VirtualMachineRef
 		return ret
 	}
 	return *o.VirtualMachine
@@ -59,7 +59,7 @@ func (o *PatchedVirtualDiskRequest) GetVirtualMachine() BulkVMInterfaceRequestVi
 
 // GetVirtualMachineOk returns a tuple with the VirtualMachine field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedVirtualDiskRequest) GetVirtualMachineOk() (*BulkVMInterfaceRequestVirtualMachine, bool) {
+func (o *PatchedVirtualDiskRequest) GetVirtualMachineOk() (*VirtualMachineRef, bool) {
 	if o == nil || IsNil(o.VirtualMachine) {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *PatchedVirtualDiskRequest) HasVirtualMachine() bool {
 	return false
 }
 
-// SetVirtualMachine gets a reference to the given BulkVMInterfaceRequestVirtualMachine and assigns it to the VirtualMachine field.
-func (o *PatchedVirtualDiskRequest) SetVirtualMachine(v BulkVMInterfaceRequestVirtualMachine) {
+// SetVirtualMachine gets a reference to the given VirtualMachineRef and assigns it to the VirtualMachine field.
+func (o *PatchedVirtualDiskRequest) SetVirtualMachine(v VirtualMachineRef) {
 	o.VirtualMachine = &v
 }
 
@@ -177,9 +177,9 @@ func (o *PatchedVirtualDiskRequest) SetSize(v int32) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedVirtualDiskRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedVirtualDiskRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -188,7 +188,7 @@ func (o *PatchedVirtualDiskRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedVirtualDiskRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedVirtualDiskRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -204,8 +204,8 @@ func (o *PatchedVirtualDiskRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedVirtualDiskRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedVirtualDiskRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

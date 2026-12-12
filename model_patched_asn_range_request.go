@@ -19,17 +19,17 @@ var _ MappedNullable = &PatchedASNRangeRequest{}
 
 // PatchedASNRangeRequest Base serializer class for models inheriting from OrganizationalModel.
 type PatchedASNRangeRequest struct {
-	Name                 *string                       `json:"name,omitempty"`
-	Slug                 *string                       `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Rir                  *ASNRangeRequestRir           `json:"rir,omitempty"`
-	Start                *int64                        `json:"start,omitempty"`
-	End                  *int64                        `json:"end,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Rir                  *RIRRef                `json:"rir,omitempty"`
+	Start                *int64                 `json:"start,omitempty"`
+	End                  *int64                 `json:"end,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -117,9 +117,9 @@ func (o *PatchedASNRangeRequest) SetSlug(v string) {
 }
 
 // GetRir returns the Rir field value if set, zero value otherwise.
-func (o *PatchedASNRangeRequest) GetRir() ASNRangeRequestRir {
+func (o *PatchedASNRangeRequest) GetRir() RIRRef {
 	if o == nil || IsNil(o.Rir) {
-		var ret ASNRangeRequestRir
+		var ret RIRRef
 		return ret
 	}
 	return *o.Rir
@@ -127,7 +127,7 @@ func (o *PatchedASNRangeRequest) GetRir() ASNRangeRequestRir {
 
 // GetRirOk returns a tuple with the Rir field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedASNRangeRequest) GetRirOk() (*ASNRangeRequestRir, bool) {
+func (o *PatchedASNRangeRequest) GetRirOk() (*RIRRef, bool) {
 	if o == nil || IsNil(o.Rir) {
 		return nil, false
 	}
@@ -143,8 +143,8 @@ func (o *PatchedASNRangeRequest) HasRir() bool {
 	return false
 }
 
-// SetRir gets a reference to the given ASNRangeRequestRir and assigns it to the Rir field.
-func (o *PatchedASNRangeRequest) SetRir(v ASNRangeRequestRir) {
+// SetRir gets a reference to the given RIRRef and assigns it to the Rir field.
+func (o *PatchedASNRangeRequest) SetRir(v RIRRef) {
 	o.Rir = &v
 }
 
@@ -213,9 +213,9 @@ func (o *PatchedASNRangeRequest) SetEnd(v int64) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedASNRangeRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedASNRangeRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -224,7 +224,7 @@ func (o *PatchedASNRangeRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedASNRangeRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedASNRangeRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -240,8 +240,8 @@ func (o *PatchedASNRangeRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedASNRangeRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedASNRangeRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -288,9 +288,9 @@ func (o *PatchedASNRangeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedASNRangeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedASNRangeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -299,7 +299,7 @@ func (o *PatchedASNRangeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedASNRangeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedASNRangeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -315,8 +315,8 @@ func (o *PatchedASNRangeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedASNRangeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedASNRangeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

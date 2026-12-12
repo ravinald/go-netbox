@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedBulkPowerPanelRequest{}
 
 // PatchedBulkPowerPanelRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkPowerPanelRequest struct {
-	Id                   int64                                    `json:"id"`
-	Site                 *BulkCoolingSourceRequestSite            `json:"site,omitempty"`
-	Location             NullableBulkCoolingSourceRequestLocation `json:"location,omitempty"`
-	Name                 *string                                  `json:"name,omitempty"`
-	Description          *string                                  `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner             `json:"owner,omitempty"`
-	Comments             *string                                  `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                       `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                   `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Site                 *SiteRef               `json:"site,omitempty"`
+	Location             NullableLocationRef    `json:"location,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -76,9 +76,9 @@ func (o *PatchedBulkPowerPanelRequest) SetId(v int64) {
 }
 
 // GetSite returns the Site field value if set, zero value otherwise.
-func (o *PatchedBulkPowerPanelRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *PatchedBulkPowerPanelRequest) GetSite() SiteRef {
 	if o == nil || IsNil(o.Site) {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 	return *o.Site
@@ -86,7 +86,7 @@ func (o *PatchedBulkPowerPanelRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkPowerPanelRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *PatchedBulkPowerPanelRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil || IsNil(o.Site) {
 		return nil, false
 	}
@@ -102,15 +102,15 @@ func (o *PatchedBulkPowerPanelRequest) HasSite() bool {
 	return false
 }
 
-// SetSite gets a reference to the given BulkCoolingSourceRequestSite and assigns it to the Site field.
-func (o *PatchedBulkPowerPanelRequest) SetSite(v BulkCoolingSourceRequestSite) {
+// SetSite gets a reference to the given SiteRef and assigns it to the Site field.
+func (o *PatchedBulkPowerPanelRequest) SetSite(v SiteRef) {
 	o.Site = &v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPowerPanelRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *PatchedBulkPowerPanelRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -119,7 +119,7 @@ func (o *PatchedBulkPowerPanelRequest) GetLocation() BulkCoolingSourceRequestLoc
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPowerPanelRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *PatchedBulkPowerPanelRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -135,8 +135,8 @@ func (o *PatchedBulkPowerPanelRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *PatchedBulkPowerPanelRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *PatchedBulkPowerPanelRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -215,9 +215,9 @@ func (o *PatchedBulkPowerPanelRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPowerPanelRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkPowerPanelRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -226,7 +226,7 @@ func (o *PatchedBulkPowerPanelRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPowerPanelRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkPowerPanelRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -242,8 +242,8 @@ func (o *PatchedBulkPowerPanelRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkPowerPanelRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkPowerPanelRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

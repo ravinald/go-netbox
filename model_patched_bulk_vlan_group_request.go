@@ -19,18 +19,18 @@ var _ MappedNullable = &PatchedBulkVLANGroupRequest{}
 
 // PatchedBulkVLANGroupRequest Base serializer class for models inheriting from OrganizationalModel.
 type PatchedBulkVLANGroupRequest struct {
-	Id                   int64                         `json:"id"`
-	Name                 *string                       `json:"name,omitempty"`
-	Slug                 *string                       `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	ScopeType            NullableString                `json:"scope_type,omitempty"`
-	ScopeId              NullableInt64                 `json:"scope_id,omitempty"`
-	VidRanges            [][]int32                     `json:"vid_ranges,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	ScopeType            NullableString         `json:"scope_type,omitempty"`
+	ScopeId              NullableInt64          `json:"scope_id,omitempty"`
+	VidRanges            [][]int32              `json:"vid_ranges,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -261,9 +261,9 @@ func (o *PatchedBulkVLANGroupRequest) SetVidRanges(v [][]int32) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkVLANGroupRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkVLANGroupRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -272,7 +272,7 @@ func (o *PatchedBulkVLANGroupRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkVLANGroupRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkVLANGroupRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -288,8 +288,8 @@ func (o *PatchedBulkVLANGroupRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkVLANGroupRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkVLANGroupRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -336,9 +336,9 @@ func (o *PatchedBulkVLANGroupRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkVLANGroupRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkVLANGroupRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -347,7 +347,7 @@ func (o *PatchedBulkVLANGroupRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkVLANGroupRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkVLANGroupRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -363,8 +363,8 @@ func (o *PatchedBulkVLANGroupRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkVLANGroupRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkVLANGroupRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

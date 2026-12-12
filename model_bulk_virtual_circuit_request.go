@@ -21,17 +21,17 @@ var _ MappedNullable = &BulkVirtualCircuitRequest{}
 type BulkVirtualCircuitRequest struct {
 	Id int64 `json:"id"`
 	// Unique circuit ID
-	Cid                  string                                    `json:"cid"`
-	ProviderNetwork      BriefVirtualCircuitRequestProviderNetwork `json:"provider_network"`
-	ProviderAccount      NullableBulkCircuitRequestProviderAccount `json:"provider_account,omitempty"`
-	Type                 BulkVirtualCircuitRequestType             `json:"type"`
-	Status               *BulkCircuitRequestStatus                 `json:"status,omitempty"`
-	Tenant               NullableASNRangeRequestTenant             `json:"tenant,omitempty"`
-	Description          *string                                   `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner              `json:"owner,omitempty"`
-	Comments             *string                                   `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                        `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                    `json:"custom_fields,omitempty"`
+	Cid                  string                     `json:"cid"`
+	ProviderNetwork      ProviderNetworkRef         `json:"provider_network"`
+	ProviderAccount      NullableProviderAccountRef `json:"provider_account,omitempty"`
+	Type                 VirtualCircuitTypeRef      `json:"type"`
+	Status               *BulkCircuitRequestStatus  `json:"status,omitempty"`
+	Tenant               NullableTenantRef          `json:"tenant,omitempty"`
+	Description          *string                    `json:"description,omitempty"`
+	Owner                NullableOwnerRef           `json:"owner,omitempty"`
+	Comments             *string                    `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest         `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}     `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,7 +41,7 @@ type _BulkVirtualCircuitRequest BulkVirtualCircuitRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkVirtualCircuitRequest(id int64, cid string, providerNetwork BriefVirtualCircuitRequestProviderNetwork, type_ BulkVirtualCircuitRequestType) *BulkVirtualCircuitRequest {
+func NewBulkVirtualCircuitRequest(id int64, cid string, providerNetwork ProviderNetworkRef, type_ VirtualCircuitTypeRef) *BulkVirtualCircuitRequest {
 	this := BulkVirtualCircuitRequest{}
 	this.Id = id
 	this.Cid = cid
@@ -107,9 +107,9 @@ func (o *BulkVirtualCircuitRequest) SetCid(v string) {
 }
 
 // GetProviderNetwork returns the ProviderNetwork field value
-func (o *BulkVirtualCircuitRequest) GetProviderNetwork() BriefVirtualCircuitRequestProviderNetwork {
+func (o *BulkVirtualCircuitRequest) GetProviderNetwork() ProviderNetworkRef {
 	if o == nil {
-		var ret BriefVirtualCircuitRequestProviderNetwork
+		var ret ProviderNetworkRef
 		return ret
 	}
 
@@ -118,7 +118,7 @@ func (o *BulkVirtualCircuitRequest) GetProviderNetwork() BriefVirtualCircuitRequ
 
 // GetProviderNetworkOk returns a tuple with the ProviderNetwork field value
 // and a boolean to check if the value has been set.
-func (o *BulkVirtualCircuitRequest) GetProviderNetworkOk() (*BriefVirtualCircuitRequestProviderNetwork, bool) {
+func (o *BulkVirtualCircuitRequest) GetProviderNetworkOk() (*ProviderNetworkRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -126,14 +126,14 @@ func (o *BulkVirtualCircuitRequest) GetProviderNetworkOk() (*BriefVirtualCircuit
 }
 
 // SetProviderNetwork sets field value
-func (o *BulkVirtualCircuitRequest) SetProviderNetwork(v BriefVirtualCircuitRequestProviderNetwork) {
+func (o *BulkVirtualCircuitRequest) SetProviderNetwork(v ProviderNetworkRef) {
 	o.ProviderNetwork = v
 }
 
 // GetProviderAccount returns the ProviderAccount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkVirtualCircuitRequest) GetProviderAccount() BulkCircuitRequestProviderAccount {
+func (o *BulkVirtualCircuitRequest) GetProviderAccount() ProviderAccountRef {
 	if o == nil || IsNil(o.ProviderAccount.Get()) {
-		var ret BulkCircuitRequestProviderAccount
+		var ret ProviderAccountRef
 		return ret
 	}
 	return *o.ProviderAccount.Get()
@@ -142,7 +142,7 @@ func (o *BulkVirtualCircuitRequest) GetProviderAccount() BulkCircuitRequestProvi
 // GetProviderAccountOk returns a tuple with the ProviderAccount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkVirtualCircuitRequest) GetProviderAccountOk() (*BulkCircuitRequestProviderAccount, bool) {
+func (o *BulkVirtualCircuitRequest) GetProviderAccountOk() (*ProviderAccountRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -158,8 +158,8 @@ func (o *BulkVirtualCircuitRequest) HasProviderAccount() bool {
 	return false
 }
 
-// SetProviderAccount gets a reference to the given NullableBulkCircuitRequestProviderAccount and assigns it to the ProviderAccount field.
-func (o *BulkVirtualCircuitRequest) SetProviderAccount(v BulkCircuitRequestProviderAccount) {
+// SetProviderAccount gets a reference to the given NullableProviderAccountRef and assigns it to the ProviderAccount field.
+func (o *BulkVirtualCircuitRequest) SetProviderAccount(v ProviderAccountRef) {
 	o.ProviderAccount.Set(&v)
 }
 
@@ -174,9 +174,9 @@ func (o *BulkVirtualCircuitRequest) UnsetProviderAccount() {
 }
 
 // GetType returns the Type field value
-func (o *BulkVirtualCircuitRequest) GetType() BulkVirtualCircuitRequestType {
+func (o *BulkVirtualCircuitRequest) GetType() VirtualCircuitTypeRef {
 	if o == nil {
-		var ret BulkVirtualCircuitRequestType
+		var ret VirtualCircuitTypeRef
 		return ret
 	}
 
@@ -185,7 +185,7 @@ func (o *BulkVirtualCircuitRequest) GetType() BulkVirtualCircuitRequestType {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *BulkVirtualCircuitRequest) GetTypeOk() (*BulkVirtualCircuitRequestType, bool) {
+func (o *BulkVirtualCircuitRequest) GetTypeOk() (*VirtualCircuitTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -193,7 +193,7 @@ func (o *BulkVirtualCircuitRequest) GetTypeOk() (*BulkVirtualCircuitRequestType,
 }
 
 // SetType sets field value
-func (o *BulkVirtualCircuitRequest) SetType(v BulkVirtualCircuitRequestType) {
+func (o *BulkVirtualCircuitRequest) SetType(v VirtualCircuitTypeRef) {
 	o.Type = v
 }
 
@@ -230,9 +230,9 @@ func (o *BulkVirtualCircuitRequest) SetStatus(v BulkCircuitRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkVirtualCircuitRequest) GetTenant() ASNRangeRequestTenant {
+func (o *BulkVirtualCircuitRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -241,7 +241,7 @@ func (o *BulkVirtualCircuitRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkVirtualCircuitRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *BulkVirtualCircuitRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -257,8 +257,8 @@ func (o *BulkVirtualCircuitRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *BulkVirtualCircuitRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *BulkVirtualCircuitRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -305,9 +305,9 @@ func (o *BulkVirtualCircuitRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkVirtualCircuitRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkVirtualCircuitRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -316,7 +316,7 @@ func (o *BulkVirtualCircuitRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkVirtualCircuitRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkVirtualCircuitRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -332,8 +332,8 @@ func (o *BulkVirtualCircuitRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkVirtualCircuitRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkVirtualCircuitRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

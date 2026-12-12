@@ -20,11 +20,11 @@ var _ MappedNullable = &PatchedNotificationRequest{}
 
 // PatchedNotificationRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PatchedNotificationRequest struct {
-	ObjectType           *string              `json:"object_type,omitempty"`
-	ObjectId             *int64               `json:"object_id,omitempty"`
-	User                 *BookmarkRequestUser `json:"user,omitempty"`
-	Read                 NullableTime         `json:"read,omitempty"`
-	EventType            *Event               `json:"event_type,omitempty"`
+	ObjectType           *string      `json:"object_type,omitempty"`
+	ObjectId             *int64       `json:"object_id,omitempty"`
+	User                 *UserRef     `json:"user,omitempty"`
+	Read                 NullableTime `json:"read,omitempty"`
+	EventType            *Event       `json:"event_type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -112,9 +112,9 @@ func (o *PatchedNotificationRequest) SetObjectId(v int64) {
 }
 
 // GetUser returns the User field value if set, zero value otherwise.
-func (o *PatchedNotificationRequest) GetUser() BookmarkRequestUser {
+func (o *PatchedNotificationRequest) GetUser() UserRef {
 	if o == nil || IsNil(o.User) {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 	return *o.User
@@ -122,7 +122,7 @@ func (o *PatchedNotificationRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedNotificationRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *PatchedNotificationRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
@@ -138,8 +138,8 @@ func (o *PatchedNotificationRequest) HasUser() bool {
 	return false
 }
 
-// SetUser gets a reference to the given BookmarkRequestUser and assigns it to the User field.
-func (o *PatchedNotificationRequest) SetUser(v BookmarkRequestUser) {
+// SetUser gets a reference to the given UserRef and assigns it to the User field.
+func (o *PatchedNotificationRequest) SetUser(v UserRef) {
 	o.User = &v
 }
 

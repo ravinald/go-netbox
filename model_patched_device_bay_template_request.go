@@ -19,7 +19,7 @@ var _ MappedNullable = &PatchedDeviceBayTemplateRequest{}
 
 // PatchedDeviceBayTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PatchedDeviceBayTemplateRequest struct {
-	DeviceType *BulkDeviceBayTemplateRequestDeviceType `json:"device_type,omitempty"`
+	DeviceType *DeviceTypeRef `json:"device_type,omitempty"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name *string `json:"name,omitempty"`
 	// Physical label
@@ -49,9 +49,9 @@ func NewPatchedDeviceBayTemplateRequestWithDefaults() *PatchedDeviceBayTemplateR
 }
 
 // GetDeviceType returns the DeviceType field value if set, zero value otherwise.
-func (o *PatchedDeviceBayTemplateRequest) GetDeviceType() BulkDeviceBayTemplateRequestDeviceType {
+func (o *PatchedDeviceBayTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil || IsNil(o.DeviceType) {
-		var ret BulkDeviceBayTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 	return *o.DeviceType
@@ -59,7 +59,7 @@ func (o *PatchedDeviceBayTemplateRequest) GetDeviceType() BulkDeviceBayTemplateR
 
 // GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedDeviceBayTemplateRequest) GetDeviceTypeOk() (*BulkDeviceBayTemplateRequestDeviceType, bool) {
+func (o *PatchedDeviceBayTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil || IsNil(o.DeviceType) {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *PatchedDeviceBayTemplateRequest) HasDeviceType() bool {
 	return false
 }
 
-// SetDeviceType gets a reference to the given BulkDeviceBayTemplateRequestDeviceType and assigns it to the DeviceType field.
-func (o *PatchedDeviceBayTemplateRequest) SetDeviceType(v BulkDeviceBayTemplateRequestDeviceType) {
+// SetDeviceType gets a reference to the given DeviceTypeRef and assigns it to the DeviceType field.
+func (o *PatchedDeviceBayTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType = &v
 }
 

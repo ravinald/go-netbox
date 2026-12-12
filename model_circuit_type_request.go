@@ -19,14 +19,14 @@ var _ MappedNullable = &CircuitTypeRequest{}
 
 // CircuitTypeRequest Base serializer class for models inheriting from OrganizationalModel.
 type CircuitTypeRequest struct {
-	Name                 string                       `json:"name"`
-	Slug                 string                       `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Color                *BriefModuleBayTypeColor     `json:"color,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Name                 string                 `json:"name"`
+	Slug                 string                 `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Color                *string                `json:"color,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -100,9 +100,9 @@ func (o *CircuitTypeRequest) SetSlug(v string) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *CircuitTypeRequest) GetColor() BriefModuleBayTypeColor {
+func (o *CircuitTypeRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -110,7 +110,7 @@ func (o *CircuitTypeRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CircuitTypeRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *CircuitTypeRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -126,8 +126,8 @@ func (o *CircuitTypeRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *CircuitTypeRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *CircuitTypeRequest) SetColor(v string) {
 	o.Color = &v
 }
 
@@ -164,9 +164,9 @@ func (o *CircuitTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CircuitTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *CircuitTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -175,7 +175,7 @@ func (o *CircuitTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CircuitTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *CircuitTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -191,8 +191,8 @@ func (o *CircuitTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *CircuitTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *CircuitTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

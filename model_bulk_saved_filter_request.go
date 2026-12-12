@@ -19,17 +19,17 @@ var _ MappedNullable = &BulkSavedFilterRequest{}
 
 // BulkSavedFilterRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BulkSavedFilterRequest struct {
-	Id                   int64                        `json:"id"`
-	ObjectTypes          []string                     `json:"object_types"`
-	Name                 string                       `json:"name"`
-	Slug                 string                       `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description          *string                      `json:"description,omitempty"`
-	User                 NullableInt64                `json:"user,omitempty"`
-	Weight               *int32                       `json:"weight,omitempty"`
-	Enabled              *bool                        `json:"enabled,omitempty"`
-	Shared               *bool                        `json:"shared,omitempty"`
-	Parameters           interface{}                  `json:"parameters"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
+	Id                   int64            `json:"id"`
+	ObjectTypes          []string         `json:"object_types"`
+	Name                 string           `json:"name"`
+	Slug                 string           `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description          *string          `json:"description,omitempty"`
+	User                 NullableInt64    `json:"user,omitempty"`
+	Weight               *int32           `json:"weight,omitempty"`
+	Enabled              *bool            `json:"enabled,omitempty"`
+	Shared               *bool            `json:"shared,omitempty"`
+	Parameters           interface{}      `json:"parameters"`
+	Owner                NullableOwnerRef `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -351,9 +351,9 @@ func (o *BulkSavedFilterRequest) SetParameters(v interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkSavedFilterRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkSavedFilterRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -362,7 +362,7 @@ func (o *BulkSavedFilterRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkSavedFilterRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkSavedFilterRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -378,8 +378,8 @@ func (o *BulkSavedFilterRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkSavedFilterRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkSavedFilterRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

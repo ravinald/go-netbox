@@ -19,20 +19,20 @@ var _ MappedNullable = &BulkCoolingOutflowRequest{}
 
 // BulkCoolingOutflowRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BulkCoolingOutflowRequest struct {
-	Id     int64                                `json:"id"`
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Id     int64             `json:"id"`
+	Device DeviceRef         `json:"device"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
-	Label                *string                                        `json:"label,omitempty"`
-	Type                 NullableBulkCoolingIntakeRequestType           `json:"type,omitempty"`
-	Diameter             NullableFloat64                                `json:"diameter,omitempty"`
-	DiameterUnit         NullableBulkCoolingIntakeRequestDiameterUnit   `json:"diameter_unit,omitempty"`
-	CoolingIntake        NullableBulkCoolingOutflowRequestCoolingIntake `json:"cooling_intake,omitempty"`
-	Description          *string                                        `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                   `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest                             `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                         `json:"custom_fields,omitempty"`
+	Label                *string                                      `json:"label,omitempty"`
+	Type                 NullableBulkCoolingIntakeRequestType         `json:"type,omitempty"`
+	Diameter             NullableFloat64                              `json:"diameter,omitempty"`
+	DiameterUnit         NullableBulkCoolingIntakeRequestDiameterUnit `json:"diameter_unit,omitempty"`
+	CoolingIntake        NullableCoolingIntakeRef                     `json:"cooling_intake,omitempty"`
+	Description          *string                                      `json:"description,omitempty"`
+	Owner                NullableOwnerRef                             `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest                           `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}                       `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,7 +42,7 @@ type _BulkCoolingOutflowRequest BulkCoolingOutflowRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkCoolingOutflowRequest(id int64, device BriefCoolingIntakeRequestDevice, name string) *BulkCoolingOutflowRequest {
+func NewBulkCoolingOutflowRequest(id int64, device DeviceRef, name string) *BulkCoolingOutflowRequest {
 	this := BulkCoolingOutflowRequest{}
 	this.Id = id
 	this.Device = device
@@ -83,9 +83,9 @@ func (o *BulkCoolingOutflowRequest) SetId(v int64) {
 }
 
 // GetDevice returns the Device field value
-func (o *BulkCoolingOutflowRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BulkCoolingOutflowRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -94,7 +94,7 @@ func (o *BulkCoolingOutflowRequest) GetDevice() BriefCoolingIntakeRequestDevice 
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BulkCoolingOutflowRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BulkCoolingOutflowRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,14 +102,14 @@ func (o *BulkCoolingOutflowRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDev
 }
 
 // SetDevice sets field value
-func (o *BulkCoolingOutflowRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BulkCoolingOutflowRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCoolingOutflowRequest) GetModule() BulkConsolePortRequestModule {
+func (o *BulkCoolingOutflowRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -118,7 +118,7 @@ func (o *BulkCoolingOutflowRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCoolingOutflowRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *BulkCoolingOutflowRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +134,8 @@ func (o *BulkCoolingOutflowRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *BulkCoolingOutflowRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *BulkCoolingOutflowRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -335,9 +335,9 @@ func (o *BulkCoolingOutflowRequest) UnsetDiameterUnit() {
 }
 
 // GetCoolingIntake returns the CoolingIntake field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCoolingOutflowRequest) GetCoolingIntake() BulkCoolingOutflowRequestCoolingIntake {
+func (o *BulkCoolingOutflowRequest) GetCoolingIntake() CoolingIntakeRef {
 	if o == nil || IsNil(o.CoolingIntake.Get()) {
-		var ret BulkCoolingOutflowRequestCoolingIntake
+		var ret CoolingIntakeRef
 		return ret
 	}
 	return *o.CoolingIntake.Get()
@@ -346,7 +346,7 @@ func (o *BulkCoolingOutflowRequest) GetCoolingIntake() BulkCoolingOutflowRequest
 // GetCoolingIntakeOk returns a tuple with the CoolingIntake field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCoolingOutflowRequest) GetCoolingIntakeOk() (*BulkCoolingOutflowRequestCoolingIntake, bool) {
+func (o *BulkCoolingOutflowRequest) GetCoolingIntakeOk() (*CoolingIntakeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -362,8 +362,8 @@ func (o *BulkCoolingOutflowRequest) HasCoolingIntake() bool {
 	return false
 }
 
-// SetCoolingIntake gets a reference to the given NullableBulkCoolingOutflowRequestCoolingIntake and assigns it to the CoolingIntake field.
-func (o *BulkCoolingOutflowRequest) SetCoolingIntake(v BulkCoolingOutflowRequestCoolingIntake) {
+// SetCoolingIntake gets a reference to the given NullableCoolingIntakeRef and assigns it to the CoolingIntake field.
+func (o *BulkCoolingOutflowRequest) SetCoolingIntake(v CoolingIntakeRef) {
 	o.CoolingIntake.Set(&v)
 }
 
@@ -410,9 +410,9 @@ func (o *BulkCoolingOutflowRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkCoolingOutflowRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkCoolingOutflowRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -421,7 +421,7 @@ func (o *BulkCoolingOutflowRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkCoolingOutflowRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkCoolingOutflowRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -437,8 +437,8 @@ func (o *BulkCoolingOutflowRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkCoolingOutflowRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkCoolingOutflowRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

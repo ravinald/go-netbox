@@ -26,6 +26,9 @@ A scheduled workflow opens a pull request when NetBox publishes a release, and m
   The client keeps the single-object form (`.WritableSiteRequest(...)`); send bulk creates as raw requests.
 - **Object IDs are `int64`**, following the NetBox 4.7.4 schema.
   `VLANGroup.VidRanges` is `[][]int32`, and `ASN.Asn` holds 32-bit private ASNs.
+- **References are named after their target.**
+  A field that takes an object ID or a nested object, such as a device's site, is a `SiteRef`, set with `netbox.SiteRef{Int64: &id}`.
+  Upstream named each after the first schema that used it, so the same field could be a `BulkCoolingSourceRequestSite`.
 - **`Paginate`** walks a list endpoint by ID cursor (`start`, NetBox 4.6 and later).
 - **v2 tokens.** `NewAPIClientFor` sends `Bearer` for a `nbt_` token and `Token` for a v1 token.
 
@@ -34,11 +37,12 @@ A scheduled workflow opens a pull request when NetBox publishes a release, and m
 Use `go get` to add the library as a dependency to your project. Do not forget to run `go mod init` first if necessary.
 
 ```shell
-go get github.com/ravinald/go-netbox/v4
-
-# Or install a specific version
 go get github.com/ravinald/go-netbox/v4@v4.7.6
 ```
+
+Pin the tag that matches your NetBox version, and upgrade it on purpose.
+The tags follow NetBox, not Go's compatibility rules: a patch tag removes a method or field whenever NetBox's schema drops it, so `go get -u` can break a build.
+NetBox 4.7.6, for one, dropped 60 filter methods that 4.7.5 had.
 
 **Note:** dependencies should be managed with [Go modules](https://go.dev/doc/modules/managing-dependencies).
 

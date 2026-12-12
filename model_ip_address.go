@@ -20,29 +20,30 @@ var _ MappedNullable = &IPAddress{}
 
 // IPAddress Base serializer class for models inheriting from PrimaryModel.
 type IPAddress struct {
-	Id                   int64                   `json:"id"`
-	Url                  string                  `json:"url"`
-	DisplayUrl           *string                 `json:"display_url,omitempty"`
-	Display              string                  `json:"display"`
-	Family               AggregateFamily         `json:"family"`
-	Address              string                  `json:"address"`
-	Vrf                  NullableBriefVRF        `json:"vrf,omitempty"`
-	Tenant               NullableBriefTenant     `json:"tenant,omitempty"`
-	Status               *IPAddressStatus        `json:"status,omitempty"`
-	Role                 *IPAddressRole          `json:"role,omitempty"`
-	AssignedObjectType   NullableString          `json:"assigned_object_type,omitempty"`
-	AssignedObjectId     NullableInt64           `json:"assigned_object_id,omitempty"`
-	AssignedObject       interface{}             `json:"assigned_object,omitempty"`
-	NatInside            NullableNestedIPAddress `json:"nat_inside,omitempty"`
-	NatOutside           []NestedIPAddress       `json:"nat_outside"`
-	DnsName              *BriefIPAddressDnsName  `json:"dns_name,omitempty"`
-	Description          *string                 `json:"description,omitempty"`
-	Owner                NullableBriefOwner      `json:"owner,omitempty"`
-	Comments             *string                 `json:"comments,omitempty"`
-	Tags                 []NestedTag             `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}  `json:"custom_fields,omitempty"`
-	Created              NullableTime            `json:"created,omitempty"`
-	LastUpdated          NullableTime            `json:"last_updated,omitempty"`
+	Id                 int64                   `json:"id"`
+	Url                string                  `json:"url"`
+	DisplayUrl         *string                 `json:"display_url,omitempty"`
+	Display            string                  `json:"display"`
+	Family             AggregateFamily         `json:"family"`
+	Address            string                  `json:"address"`
+	Vrf                NullableBriefVRF        `json:"vrf,omitempty"`
+	Tenant             NullableBriefTenant     `json:"tenant,omitempty"`
+	Status             *IPAddressStatus        `json:"status,omitempty"`
+	Role               *IPAddressRole          `json:"role,omitempty"`
+	AssignedObjectType NullableString          `json:"assigned_object_type,omitempty"`
+	AssignedObjectId   NullableInt64           `json:"assigned_object_id,omitempty"`
+	AssignedObject     interface{}             `json:"assigned_object,omitempty"`
+	NatInside          NullableNestedIPAddress `json:"nat_inside,omitempty"`
+	NatOutside         []NestedIPAddress       `json:"nat_outside"`
+	// Hostname or FQDN (not case-sensitive)
+	DnsName              *string                `json:"dns_name,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableBriefOwner     `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTag            `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Created              NullableTime           `json:"created,omitempty"`
+	LastUpdated          NullableTime           `json:"last_updated,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -560,9 +561,9 @@ func (o *IPAddress) SetNatOutside(v []NestedIPAddress) {
 }
 
 // GetDnsName returns the DnsName field value if set, zero value otherwise.
-func (o *IPAddress) GetDnsName() BriefIPAddressDnsName {
+func (o *IPAddress) GetDnsName() string {
 	if o == nil || IsNil(o.DnsName) {
-		var ret BriefIPAddressDnsName
+		var ret string
 		return ret
 	}
 	return *o.DnsName
@@ -570,7 +571,7 @@ func (o *IPAddress) GetDnsName() BriefIPAddressDnsName {
 
 // GetDnsNameOk returns a tuple with the DnsName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IPAddress) GetDnsNameOk() (*BriefIPAddressDnsName, bool) {
+func (o *IPAddress) GetDnsNameOk() (*string, bool) {
 	if o == nil || IsNil(o.DnsName) {
 		return nil, false
 	}
@@ -586,8 +587,8 @@ func (o *IPAddress) HasDnsName() bool {
 	return false
 }
 
-// SetDnsName gets a reference to the given BriefIPAddressDnsName and assigns it to the DnsName field.
-func (o *IPAddress) SetDnsName(v BriefIPAddressDnsName) {
+// SetDnsName gets a reference to the given string and assigns it to the DnsName field.
+func (o *IPAddress) SetDnsName(v string) {
 	o.DnsName = &v
 }
 

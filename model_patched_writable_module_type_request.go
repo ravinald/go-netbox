@@ -19,9 +19,9 @@ var _ MappedNullable = &PatchedWritableModuleTypeRequest{}
 
 // PatchedWritableModuleTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedWritableModuleTypeRequest struct {
-	Profile      NullableBriefModuleTypeRequestProfile `json:"profile,omitempty"`
-	Manufacturer *BriefDeviceTypeRequestManufacturer   `json:"manufacturer,omitempty"`
-	Model        *string                               `json:"model,omitempty"`
+	Profile      NullableModuleTypeProfileRef `json:"profile,omitempty"`
+	Manufacturer *ManufacturerRef             `json:"manufacturer,omitempty"`
+	Model        *string                      `json:"model,omitempty"`
 	// Discrete part number (optional)
 	PartNumber    *string                                 `json:"part_number,omitempty"`
 	Airflow       NullableBulkModuleTypeRequestAirflow    `json:"airflow,omitempty"`
@@ -29,14 +29,14 @@ type PatchedWritableModuleTypeRequest struct {
 	Weight        NullableFloat64                         `json:"weight,omitempty"`
 	WeightUnit    NullableBulkDeviceTypeRequestWeightUnit `json:"weight_unit,omitempty"`
 	// The date after which this module type is no longer supported by the manufacturer
-	EndOfLife            NullableString               `json:"end_of_life,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Attributes           interface{}                  `json:"attributes,omitempty"`
-	ModuleBayTypes       []int64                      `json:"module_bay_types,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	EndOfLife            NullableString         `json:"end_of_life,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Attributes           interface{}            `json:"attributes,omitempty"`
+	ModuleBayTypes       []int64                `json:"module_bay_types,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -60,9 +60,9 @@ func NewPatchedWritableModuleTypeRequestWithDefaults() *PatchedWritableModuleTyp
 }
 
 // GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableModuleTypeRequest) GetProfile() BriefModuleTypeRequestProfile {
+func (o *PatchedWritableModuleTypeRequest) GetProfile() ModuleTypeProfileRef {
 	if o == nil || IsNil(o.Profile.Get()) {
-		var ret BriefModuleTypeRequestProfile
+		var ret ModuleTypeProfileRef
 		return ret
 	}
 	return *o.Profile.Get()
@@ -71,7 +71,7 @@ func (o *PatchedWritableModuleTypeRequest) GetProfile() BriefModuleTypeRequestPr
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableModuleTypeRequest) GetProfileOk() (*BriefModuleTypeRequestProfile, bool) {
+func (o *PatchedWritableModuleTypeRequest) GetProfileOk() (*ModuleTypeProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -87,8 +87,8 @@ func (o *PatchedWritableModuleTypeRequest) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given NullableBriefModuleTypeRequestProfile and assigns it to the Profile field.
-func (o *PatchedWritableModuleTypeRequest) SetProfile(v BriefModuleTypeRequestProfile) {
+// SetProfile gets a reference to the given NullableModuleTypeProfileRef and assigns it to the Profile field.
+func (o *PatchedWritableModuleTypeRequest) SetProfile(v ModuleTypeProfileRef) {
 	o.Profile.Set(&v)
 }
 
@@ -103,9 +103,9 @@ func (o *PatchedWritableModuleTypeRequest) UnsetProfile() {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise.
-func (o *PatchedWritableModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *PatchedWritableModuleTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer) {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer
@@ -113,7 +113,7 @@ func (o *PatchedWritableModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequ
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableModuleTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *PatchedWritableModuleTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil || IsNil(o.Manufacturer) {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *PatchedWritableModuleTypeRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given BriefDeviceTypeRequestManufacturer and assigns it to the Manufacturer field.
-func (o *PatchedWritableModuleTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+// SetManufacturer gets a reference to the given ManufacturerRef and assigns it to the Manufacturer field.
+func (o *PatchedWritableModuleTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = &v
 }
 
@@ -511,9 +511,9 @@ func (o *PatchedWritableModuleTypeRequest) SetModuleBayTypes(v []int64) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableModuleTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableModuleTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -522,7 +522,7 @@ func (o *PatchedWritableModuleTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableModuleTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableModuleTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -538,8 +538,8 @@ func (o *PatchedWritableModuleTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableModuleTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableModuleTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

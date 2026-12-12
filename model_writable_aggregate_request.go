@@ -19,15 +19,15 @@ var _ MappedNullable = &WritableAggregateRequest{}
 
 // WritableAggregateRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableAggregateRequest struct {
-	Prefix               string                        `json:"prefix"`
-	Rir                  ASNRangeRequestRir            `json:"rir"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	DateAdded            NullableString                `json:"date_added,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Prefix               string                 `json:"prefix"`
+	Rir                  RIRRef                 `json:"rir"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	DateAdded            NullableString         `json:"date_added,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _WritableAggregateRequest WritableAggregateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableAggregateRequest(prefix string, rir ASNRangeRequestRir) *WritableAggregateRequest {
+func NewWritableAggregateRequest(prefix string, rir RIRRef) *WritableAggregateRequest {
 	this := WritableAggregateRequest{}
 	this.Prefix = prefix
 	this.Rir = rir
@@ -77,9 +77,9 @@ func (o *WritableAggregateRequest) SetPrefix(v string) {
 }
 
 // GetRir returns the Rir field value
-func (o *WritableAggregateRequest) GetRir() ASNRangeRequestRir {
+func (o *WritableAggregateRequest) GetRir() RIRRef {
 	if o == nil {
-		var ret ASNRangeRequestRir
+		var ret RIRRef
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *WritableAggregateRequest) GetRir() ASNRangeRequestRir {
 
 // GetRirOk returns a tuple with the Rir field value
 // and a boolean to check if the value has been set.
-func (o *WritableAggregateRequest) GetRirOk() (*ASNRangeRequestRir, bool) {
+func (o *WritableAggregateRequest) GetRirOk() (*RIRRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,14 +96,14 @@ func (o *WritableAggregateRequest) GetRirOk() (*ASNRangeRequestRir, bool) {
 }
 
 // SetRir sets field value
-func (o *WritableAggregateRequest) SetRir(v ASNRangeRequestRir) {
+func (o *WritableAggregateRequest) SetRir(v RIRRef) {
 	o.Rir = v
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableAggregateRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableAggregateRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -112,7 +112,7 @@ func (o *WritableAggregateRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableAggregateRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableAggregateRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -128,8 +128,8 @@ func (o *WritableAggregateRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableAggregateRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableAggregateRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -219,9 +219,9 @@ func (o *WritableAggregateRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableAggregateRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableAggregateRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -230,7 +230,7 @@ func (o *WritableAggregateRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableAggregateRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableAggregateRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -246,8 +246,8 @@ func (o *WritableAggregateRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableAggregateRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableAggregateRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

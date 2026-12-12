@@ -22,11 +22,11 @@ var _ MappedNullable = &BulkUserRequest{}
 type BulkUserRequest struct {
 	Id int64 `json:"id"`
 	// Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
-	Username  string        `json:"username" validate:"regexp=^[\\\\w.@+-]+$"`
-	Password  string        `json:"password"`
-	FirstName *string       `json:"first_name,omitempty"`
-	LastName  *string       `json:"last_name,omitempty"`
-	Email     *EmailAddress `json:"email,omitempty"`
+	Username  string  `json:"username" validate:"regexp=^[\\\\w.@+-]+$"`
+	Password  string  `json:"password"`
+	FirstName *string `json:"first_name,omitempty"`
+	LastName  *string `json:"last_name,omitempty"`
+	Email     *string `json:"email,omitempty"`
 	// Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
 	IsActive             *bool        `json:"is_active,omitempty"`
 	DateJoined           *time.Time   `json:"date_joined,omitempty"`
@@ -195,9 +195,9 @@ func (o *BulkUserRequest) SetLastName(v string) {
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *BulkUserRequest) GetEmail() EmailAddress {
+func (o *BulkUserRequest) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret EmailAddress
+		var ret string
 		return ret
 	}
 	return *o.Email
@@ -205,7 +205,7 @@ func (o *BulkUserRequest) GetEmail() EmailAddress {
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BulkUserRequest) GetEmailOk() (*EmailAddress, bool) {
+func (o *BulkUserRequest) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
 		return nil, false
 	}
@@ -221,8 +221,8 @@ func (o *BulkUserRequest) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given EmailAddress and assigns it to the Email field.
-func (o *BulkUserRequest) SetEmail(v EmailAddress) {
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *BulkUserRequest) SetEmail(v string) {
 	o.Email = &v
 }
 

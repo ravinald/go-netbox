@@ -19,17 +19,17 @@ var _ MappedNullable = &PowerOutletTemplateRequest{}
 
 // PowerOutletTemplateRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type PowerOutletTemplateRequest struct {
-	DeviceType NullableBulkConsolePortTemplateRequestDeviceType `json:"device_type,omitempty"`
-	ModuleType NullableBulkConsolePortTemplateRequestModuleType `json:"module_type,omitempty"`
+	DeviceType NullableDeviceTypeRef `json:"device_type,omitempty"`
+	ModuleType NullableModuleTypeRef `json:"module_type,omitempty"`
 	// {module} is accepted as a substitution for the module bay position when attached to a module type.
 	Name string `json:"name"`
 	// Physical label
-	Label                *string                                         `json:"label,omitempty"`
-	Type                 NullableBulkPowerOutletRequestType              `json:"type,omitempty"`
-	Color                *BriefModuleBayTypeColor                        `json:"color,omitempty"`
-	PowerPort            NullableBulkPowerOutletTemplateRequestPowerPort `json:"power_port,omitempty"`
-	FeedLeg              NullableBulkPowerOutletRequestFeedLeg           `json:"feed_leg,omitempty"`
-	Description          *string                                         `json:"description,omitempty"`
+	Label                *string                               `json:"label,omitempty"`
+	Type                 NullableBulkPowerOutletRequestType    `json:"type,omitempty"`
+	Color                *string                               `json:"color,omitempty"`
+	PowerPort            NullablePowerPortTemplateRef          `json:"power_port,omitempty"`
+	FeedLeg              NullableBulkPowerOutletRequestFeedLeg `json:"feed_leg,omitempty"`
+	Description          *string                               `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -54,9 +54,9 @@ func NewPowerOutletTemplateRequestWithDefaults() *PowerOutletTemplateRequest {
 }
 
 // GetDeviceType returns the DeviceType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PowerOutletTemplateRequest) GetDeviceType() BulkConsolePortTemplateRequestDeviceType {
+func (o *PowerOutletTemplateRequest) GetDeviceType() DeviceTypeRef {
 	if o == nil || IsNil(o.DeviceType.Get()) {
-		var ret BulkConsolePortTemplateRequestDeviceType
+		var ret DeviceTypeRef
 		return ret
 	}
 	return *o.DeviceType.Get()
@@ -65,7 +65,7 @@ func (o *PowerOutletTemplateRequest) GetDeviceType() BulkConsolePortTemplateRequ
 // GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PowerOutletTemplateRequest) GetDeviceTypeOk() (*BulkConsolePortTemplateRequestDeviceType, bool) {
+func (o *PowerOutletTemplateRequest) GetDeviceTypeOk() (*DeviceTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -81,8 +81,8 @@ func (o *PowerOutletTemplateRequest) HasDeviceType() bool {
 	return false
 }
 
-// SetDeviceType gets a reference to the given NullableBulkConsolePortTemplateRequestDeviceType and assigns it to the DeviceType field.
-func (o *PowerOutletTemplateRequest) SetDeviceType(v BulkConsolePortTemplateRequestDeviceType) {
+// SetDeviceType gets a reference to the given NullableDeviceTypeRef and assigns it to the DeviceType field.
+func (o *PowerOutletTemplateRequest) SetDeviceType(v DeviceTypeRef) {
 	o.DeviceType.Set(&v)
 }
 
@@ -97,9 +97,9 @@ func (o *PowerOutletTemplateRequest) UnsetDeviceType() {
 }
 
 // GetModuleType returns the ModuleType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PowerOutletTemplateRequest) GetModuleType() BulkConsolePortTemplateRequestModuleType {
+func (o *PowerOutletTemplateRequest) GetModuleType() ModuleTypeRef {
 	if o == nil || IsNil(o.ModuleType.Get()) {
-		var ret BulkConsolePortTemplateRequestModuleType
+		var ret ModuleTypeRef
 		return ret
 	}
 	return *o.ModuleType.Get()
@@ -108,7 +108,7 @@ func (o *PowerOutletTemplateRequest) GetModuleType() BulkConsolePortTemplateRequ
 // GetModuleTypeOk returns a tuple with the ModuleType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PowerOutletTemplateRequest) GetModuleTypeOk() (*BulkConsolePortTemplateRequestModuleType, bool) {
+func (o *PowerOutletTemplateRequest) GetModuleTypeOk() (*ModuleTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,8 +124,8 @@ func (o *PowerOutletTemplateRequest) HasModuleType() bool {
 	return false
 }
 
-// SetModuleType gets a reference to the given NullableBulkConsolePortTemplateRequestModuleType and assigns it to the ModuleType field.
-func (o *PowerOutletTemplateRequest) SetModuleType(v BulkConsolePortTemplateRequestModuleType) {
+// SetModuleType gets a reference to the given NullableModuleTypeRef and assigns it to the ModuleType field.
+func (o *PowerOutletTemplateRequest) SetModuleType(v ModuleTypeRef) {
 	o.ModuleType.Set(&v)
 }
 
@@ -239,9 +239,9 @@ func (o *PowerOutletTemplateRequest) UnsetType() {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PowerOutletTemplateRequest) GetColor() BriefModuleBayTypeColor {
+func (o *PowerOutletTemplateRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -249,7 +249,7 @@ func (o *PowerOutletTemplateRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PowerOutletTemplateRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PowerOutletTemplateRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -265,15 +265,15 @@ func (o *PowerOutletTemplateRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PowerOutletTemplateRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PowerOutletTemplateRequest) SetColor(v string) {
 	o.Color = &v
 }
 
 // GetPowerPort returns the PowerPort field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PowerOutletTemplateRequest) GetPowerPort() BulkPowerOutletTemplateRequestPowerPort {
+func (o *PowerOutletTemplateRequest) GetPowerPort() PowerPortTemplateRef {
 	if o == nil || IsNil(o.PowerPort.Get()) {
-		var ret BulkPowerOutletTemplateRequestPowerPort
+		var ret PowerPortTemplateRef
 		return ret
 	}
 	return *o.PowerPort.Get()
@@ -282,7 +282,7 @@ func (o *PowerOutletTemplateRequest) GetPowerPort() BulkPowerOutletTemplateReque
 // GetPowerPortOk returns a tuple with the PowerPort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PowerOutletTemplateRequest) GetPowerPortOk() (*BulkPowerOutletTemplateRequestPowerPort, bool) {
+func (o *PowerOutletTemplateRequest) GetPowerPortOk() (*PowerPortTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -298,8 +298,8 @@ func (o *PowerOutletTemplateRequest) HasPowerPort() bool {
 	return false
 }
 
-// SetPowerPort gets a reference to the given NullableBulkPowerOutletTemplateRequestPowerPort and assigns it to the PowerPort field.
-func (o *PowerOutletTemplateRequest) SetPowerPort(v BulkPowerOutletTemplateRequestPowerPort) {
+// SetPowerPort gets a reference to the given NullablePowerPortTemplateRef and assigns it to the PowerPort field.
+func (o *PowerOutletTemplateRequest) SetPowerPort(v PowerPortTemplateRef) {
 	o.PowerPort.Set(&v)
 }
 

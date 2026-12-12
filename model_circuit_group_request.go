@@ -19,14 +19,14 @@ var _ MappedNullable = &CircuitGroupRequest{}
 
 // CircuitGroupRequest Base serializer class for models inheriting from OrganizationalModel.
 type CircuitGroupRequest struct {
-	Name                 string                        `json:"name"`
-	Slug                 string                        `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description          *string                       `json:"description,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Name                 string                 `json:"name"`
+	Slug                 string                 `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description          *string                `json:"description,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -132,9 +132,9 @@ func (o *CircuitGroupRequest) SetDescription(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CircuitGroupRequest) GetTenant() ASNRangeRequestTenant {
+func (o *CircuitGroupRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -143,7 +143,7 @@ func (o *CircuitGroupRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CircuitGroupRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *CircuitGroupRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -159,8 +159,8 @@ func (o *CircuitGroupRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *CircuitGroupRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *CircuitGroupRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -175,9 +175,9 @@ func (o *CircuitGroupRequest) UnsetTenant() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CircuitGroupRequest) GetOwner() ASNRangeRequestOwner {
+func (o *CircuitGroupRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -186,7 +186,7 @@ func (o *CircuitGroupRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CircuitGroupRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *CircuitGroupRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -202,8 +202,8 @@ func (o *CircuitGroupRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *CircuitGroupRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *CircuitGroupRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

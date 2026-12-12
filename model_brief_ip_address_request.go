@@ -19,10 +19,11 @@ var _ MappedNullable = &BriefIPAddressRequest{}
 
 // BriefIPAddressRequest Base serializer class for models inheriting from PrimaryModel.
 type BriefIPAddressRequest struct {
-	Address              string                         `json:"address"`
-	NatInside            NullableNestedIPAddressRequest `json:"nat_inside,omitempty"`
-	DnsName              *BriefIPAddressDnsName         `json:"dns_name,omitempty"`
-	Description          *string                        `json:"description,omitempty"`
+	Address   string                         `json:"address"`
+	NatInside NullableNestedIPAddressRequest `json:"nat_inside,omitempty"`
+	// Hostname or FQDN (not case-sensitive)
+	DnsName              *string `json:"dns_name,omitempty"`
+	Description          *string `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -114,9 +115,9 @@ func (o *BriefIPAddressRequest) UnsetNatInside() {
 }
 
 // GetDnsName returns the DnsName field value if set, zero value otherwise.
-func (o *BriefIPAddressRequest) GetDnsName() BriefIPAddressDnsName {
+func (o *BriefIPAddressRequest) GetDnsName() string {
 	if o == nil || IsNil(o.DnsName) {
-		var ret BriefIPAddressDnsName
+		var ret string
 		return ret
 	}
 	return *o.DnsName
@@ -124,7 +125,7 @@ func (o *BriefIPAddressRequest) GetDnsName() BriefIPAddressDnsName {
 
 // GetDnsNameOk returns a tuple with the DnsName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BriefIPAddressRequest) GetDnsNameOk() (*BriefIPAddressDnsName, bool) {
+func (o *BriefIPAddressRequest) GetDnsNameOk() (*string, bool) {
 	if o == nil || IsNil(o.DnsName) {
 		return nil, false
 	}
@@ -140,8 +141,8 @@ func (o *BriefIPAddressRequest) HasDnsName() bool {
 	return false
 }
 
-// SetDnsName gets a reference to the given BriefIPAddressDnsName and assigns it to the DnsName field.
-func (o *BriefIPAddressRequest) SetDnsName(v BriefIPAddressDnsName) {
+// SetDnsName gets a reference to the given string and assigns it to the DnsName field.
+func (o *BriefIPAddressRequest) SetDnsName(v string) {
 	o.DnsName = &v
 }
 

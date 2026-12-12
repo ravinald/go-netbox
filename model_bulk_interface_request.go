@@ -19,28 +19,28 @@ var _ MappedNullable = &BulkInterfaceRequest{}
 
 // BulkInterfaceRequest Mixin for Interface and VMInterface serializers that adds a `mac_address` shortcut field for creating/updating the primary MACAddress in a single request. The validated write is centralized on the interface model (BaseInterface.set_primary_mac_address); this mixin is a thin adapter that owns the permission check, the shortcut-vs-primary_mac_address conflict guard, and translating the model's validation errors into API errors.
 type BulkInterfaceRequest struct {
-	Id     int64                                `json:"id"`
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Vdcs   []int64                              `json:"vdcs,omitempty"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Id     int64             `json:"id"`
+	Device DeviceRef         `json:"device"`
+	Vdcs   []int64           `json:"vdcs,omitempty"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
 	Label *string                  `json:"label,omitempty"`
 	Type  BulkInterfaceRequestType `json:"type"`
 	// The number of channels into which this interface is channelized
 	Channels NullableInt32 `json:"channels,omitempty"`
 	// The channel on the parent interface to which this subinterface is bound
-	ChannelId         NullableInt32                                 `json:"channel_id,omitempty"`
-	Enabled           *bool                                         `json:"enabled,omitempty"`
-	Parent            NullableNestedInterfaceRequest                `json:"parent,omitempty"`
-	Bridge            NullableNestedInterfaceRequest                `json:"bridge,omitempty"`
-	Lag               NullableNestedInterfaceRequest                `json:"lag,omitempty"`
-	Mtu               NullableInt32                                 `json:"mtu,omitempty"`
-	MacAddress        NullableString                                `json:"mac_address,omitempty"`
-	PrimaryMacAddress NullableBulkInterfaceRequestPrimaryMacAddress `json:"primary_mac_address,omitempty"`
-	Speed             NullableInt64                                 `json:"speed,omitempty"`
-	Duplex            NullableBulkInterfaceRequestDuplex            `json:"duplex,omitempty"`
-	Wwn               NullableString                                `json:"wwn,omitempty"`
+	ChannelId         NullableInt32                      `json:"channel_id,omitempty"`
+	Enabled           *bool                              `json:"enabled,omitempty"`
+	Parent            NullableNestedInterfaceRequest     `json:"parent,omitempty"`
+	Bridge            NullableNestedInterfaceRequest     `json:"bridge,omitempty"`
+	Lag               NullableNestedInterfaceRequest     `json:"lag,omitempty"`
+	Mtu               NullableInt32                      `json:"mtu,omitempty"`
+	MacAddress        NullableString                     `json:"mac_address,omitempty"`
+	PrimaryMacAddress NullableMACAddressRef              `json:"primary_mac_address,omitempty"`
+	Speed             NullableInt64                      `json:"speed,omitempty"`
+	Duplex            NullableBulkInterfaceRequestDuplex `json:"duplex,omitempty"`
+	Wwn               NullableString                     `json:"wwn,omitempty"`
 	// This interface is used only for out-of-band management
 	MgmtOnly    *bool                          `json:"mgmt_only,omitempty"`
 	Description *string                        `json:"description,omitempty"`
@@ -52,19 +52,19 @@ type BulkInterfaceRequest struct {
 	// Populated by selected channel (if set)
 	RfChannelFrequency NullableFloat64 `json:"rf_channel_frequency,omitempty"`
 	// Populated by selected channel (if set)
-	RfChannelWidth        NullableFloat64                                   `json:"rf_channel_width,omitempty"`
-	TxPower               NullableInt32                                     `json:"tx_power,omitempty"`
-	UntaggedVlan          NullableBulkInterfaceRequestUntaggedVlan          `json:"untagged_vlan,omitempty"`
-	TaggedVlans           []int64                                           `json:"tagged_vlans,omitempty"`
-	QinqSvlan             NullableBulkInterfaceRequestUntaggedVlan          `json:"qinq_svlan,omitempty"`
-	VlanTranslationPolicy NullableBulkInterfaceRequestVlanTranslationPolicy `json:"vlan_translation_policy,omitempty"`
+	RfChannelWidth        NullableFloat64                  `json:"rf_channel_width,omitempty"`
+	TxPower               NullableInt32                    `json:"tx_power,omitempty"`
+	UntaggedVlan          NullableVLANRef                  `json:"untagged_vlan,omitempty"`
+	TaggedVlans           []int64                          `json:"tagged_vlans,omitempty"`
+	QinqSvlan             NullableVLANRef                  `json:"qinq_svlan,omitempty"`
+	VlanTranslationPolicy NullableVLANTranslationPolicyRef `json:"vlan_translation_policy,omitempty"`
 	// Treat as if a cable is connected
-	MarkConnected        *bool                           `json:"mark_connected,omitempty"`
-	WirelessLans         []int64                         `json:"wireless_lans,omitempty"`
-	Vrf                  NullableBulkIPAddressRequestVrf `json:"vrf,omitempty"`
-	Owner                NullableASNRangeRequestOwner    `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest              `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}          `json:"custom_fields,omitempty"`
+	MarkConnected        *bool                  `json:"mark_connected,omitempty"`
+	WirelessLans         []int64                `json:"wireless_lans,omitempty"`
+	Vrf                  NullableVRFRef         `json:"vrf,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,7 +74,7 @@ type _BulkInterfaceRequest BulkInterfaceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkInterfaceRequest(id int64, device BriefCoolingIntakeRequestDevice, name string, type_ BulkInterfaceRequestType) *BulkInterfaceRequest {
+func NewBulkInterfaceRequest(id int64, device DeviceRef, name string, type_ BulkInterfaceRequestType) *BulkInterfaceRequest {
 	this := BulkInterfaceRequest{}
 	this.Id = id
 	this.Device = device
@@ -116,9 +116,9 @@ func (o *BulkInterfaceRequest) SetId(v int64) {
 }
 
 // GetDevice returns the Device field value
-func (o *BulkInterfaceRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BulkInterfaceRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -127,7 +127,7 @@ func (o *BulkInterfaceRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BulkInterfaceRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BulkInterfaceRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -135,7 +135,7 @@ func (o *BulkInterfaceRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, 
 }
 
 // SetDevice sets field value
-func (o *BulkInterfaceRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BulkInterfaceRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
@@ -172,9 +172,9 @@ func (o *BulkInterfaceRequest) SetVdcs(v []int64) {
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetModule() BulkConsolePortRequestModule {
+func (o *BulkInterfaceRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -183,7 +183,7 @@ func (o *BulkInterfaceRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *BulkInterfaceRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -199,8 +199,8 @@ func (o *BulkInterfaceRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *BulkInterfaceRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *BulkInterfaceRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -628,9 +628,9 @@ func (o *BulkInterfaceRequest) UnsetMacAddress() {
 }
 
 // GetPrimaryMacAddress returns the PrimaryMacAddress field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetPrimaryMacAddress() BulkInterfaceRequestPrimaryMacAddress {
+func (o *BulkInterfaceRequest) GetPrimaryMacAddress() MACAddressRef {
 	if o == nil || IsNil(o.PrimaryMacAddress.Get()) {
-		var ret BulkInterfaceRequestPrimaryMacAddress
+		var ret MACAddressRef
 		return ret
 	}
 	return *o.PrimaryMacAddress.Get()
@@ -639,7 +639,7 @@ func (o *BulkInterfaceRequest) GetPrimaryMacAddress() BulkInterfaceRequestPrimar
 // GetPrimaryMacAddressOk returns a tuple with the PrimaryMacAddress field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetPrimaryMacAddressOk() (*BulkInterfaceRequestPrimaryMacAddress, bool) {
+func (o *BulkInterfaceRequest) GetPrimaryMacAddressOk() (*MACAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -655,8 +655,8 @@ func (o *BulkInterfaceRequest) HasPrimaryMacAddress() bool {
 	return false
 }
 
-// SetPrimaryMacAddress gets a reference to the given NullableBulkInterfaceRequestPrimaryMacAddress and assigns it to the PrimaryMacAddress field.
-func (o *BulkInterfaceRequest) SetPrimaryMacAddress(v BulkInterfaceRequestPrimaryMacAddress) {
+// SetPrimaryMacAddress gets a reference to the given NullableMACAddressRef and assigns it to the PrimaryMacAddress field.
+func (o *BulkInterfaceRequest) SetPrimaryMacAddress(v MACAddressRef) {
 	o.PrimaryMacAddress.Set(&v)
 }
 
@@ -1153,9 +1153,9 @@ func (o *BulkInterfaceRequest) UnsetTxPower() {
 }
 
 // GetUntaggedVlan returns the UntaggedVlan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetUntaggedVlan() BulkInterfaceRequestUntaggedVlan {
+func (o *BulkInterfaceRequest) GetUntaggedVlan() VLANRef {
 	if o == nil || IsNil(o.UntaggedVlan.Get()) {
-		var ret BulkInterfaceRequestUntaggedVlan
+		var ret VLANRef
 		return ret
 	}
 	return *o.UntaggedVlan.Get()
@@ -1164,7 +1164,7 @@ func (o *BulkInterfaceRequest) GetUntaggedVlan() BulkInterfaceRequestUntaggedVla
 // GetUntaggedVlanOk returns a tuple with the UntaggedVlan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetUntaggedVlanOk() (*BulkInterfaceRequestUntaggedVlan, bool) {
+func (o *BulkInterfaceRequest) GetUntaggedVlanOk() (*VLANRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1180,8 +1180,8 @@ func (o *BulkInterfaceRequest) HasUntaggedVlan() bool {
 	return false
 }
 
-// SetUntaggedVlan gets a reference to the given NullableBulkInterfaceRequestUntaggedVlan and assigns it to the UntaggedVlan field.
-func (o *BulkInterfaceRequest) SetUntaggedVlan(v BulkInterfaceRequestUntaggedVlan) {
+// SetUntaggedVlan gets a reference to the given NullableVLANRef and assigns it to the UntaggedVlan field.
+func (o *BulkInterfaceRequest) SetUntaggedVlan(v VLANRef) {
 	o.UntaggedVlan.Set(&v)
 }
 
@@ -1228,9 +1228,9 @@ func (o *BulkInterfaceRequest) SetTaggedVlans(v []int64) {
 }
 
 // GetQinqSvlan returns the QinqSvlan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetQinqSvlan() BulkInterfaceRequestUntaggedVlan {
+func (o *BulkInterfaceRequest) GetQinqSvlan() VLANRef {
 	if o == nil || IsNil(o.QinqSvlan.Get()) {
-		var ret BulkInterfaceRequestUntaggedVlan
+		var ret VLANRef
 		return ret
 	}
 	return *o.QinqSvlan.Get()
@@ -1239,7 +1239,7 @@ func (o *BulkInterfaceRequest) GetQinqSvlan() BulkInterfaceRequestUntaggedVlan {
 // GetQinqSvlanOk returns a tuple with the QinqSvlan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetQinqSvlanOk() (*BulkInterfaceRequestUntaggedVlan, bool) {
+func (o *BulkInterfaceRequest) GetQinqSvlanOk() (*VLANRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1255,8 +1255,8 @@ func (o *BulkInterfaceRequest) HasQinqSvlan() bool {
 	return false
 }
 
-// SetQinqSvlan gets a reference to the given NullableBulkInterfaceRequestUntaggedVlan and assigns it to the QinqSvlan field.
-func (o *BulkInterfaceRequest) SetQinqSvlan(v BulkInterfaceRequestUntaggedVlan) {
+// SetQinqSvlan gets a reference to the given NullableVLANRef and assigns it to the QinqSvlan field.
+func (o *BulkInterfaceRequest) SetQinqSvlan(v VLANRef) {
 	o.QinqSvlan.Set(&v)
 }
 
@@ -1271,9 +1271,9 @@ func (o *BulkInterfaceRequest) UnsetQinqSvlan() {
 }
 
 // GetVlanTranslationPolicy returns the VlanTranslationPolicy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetVlanTranslationPolicy() BulkInterfaceRequestVlanTranslationPolicy {
+func (o *BulkInterfaceRequest) GetVlanTranslationPolicy() VLANTranslationPolicyRef {
 	if o == nil || IsNil(o.VlanTranslationPolicy.Get()) {
-		var ret BulkInterfaceRequestVlanTranslationPolicy
+		var ret VLANTranslationPolicyRef
 		return ret
 	}
 	return *o.VlanTranslationPolicy.Get()
@@ -1282,7 +1282,7 @@ func (o *BulkInterfaceRequest) GetVlanTranslationPolicy() BulkInterfaceRequestVl
 // GetVlanTranslationPolicyOk returns a tuple with the VlanTranslationPolicy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetVlanTranslationPolicyOk() (*BulkInterfaceRequestVlanTranslationPolicy, bool) {
+func (o *BulkInterfaceRequest) GetVlanTranslationPolicyOk() (*VLANTranslationPolicyRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1298,8 +1298,8 @@ func (o *BulkInterfaceRequest) HasVlanTranslationPolicy() bool {
 	return false
 }
 
-// SetVlanTranslationPolicy gets a reference to the given NullableBulkInterfaceRequestVlanTranslationPolicy and assigns it to the VlanTranslationPolicy field.
-func (o *BulkInterfaceRequest) SetVlanTranslationPolicy(v BulkInterfaceRequestVlanTranslationPolicy) {
+// SetVlanTranslationPolicy gets a reference to the given NullableVLANTranslationPolicyRef and assigns it to the VlanTranslationPolicy field.
+func (o *BulkInterfaceRequest) SetVlanTranslationPolicy(v VLANTranslationPolicyRef) {
 	o.VlanTranslationPolicy.Set(&v)
 }
 
@@ -1378,9 +1378,9 @@ func (o *BulkInterfaceRequest) SetWirelessLans(v []int64) {
 }
 
 // GetVrf returns the Vrf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetVrf() BulkIPAddressRequestVrf {
+func (o *BulkInterfaceRequest) GetVrf() VRFRef {
 	if o == nil || IsNil(o.Vrf.Get()) {
-		var ret BulkIPAddressRequestVrf
+		var ret VRFRef
 		return ret
 	}
 	return *o.Vrf.Get()
@@ -1389,7 +1389,7 @@ func (o *BulkInterfaceRequest) GetVrf() BulkIPAddressRequestVrf {
 // GetVrfOk returns a tuple with the Vrf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetVrfOk() (*BulkIPAddressRequestVrf, bool) {
+func (o *BulkInterfaceRequest) GetVrfOk() (*VRFRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1405,8 +1405,8 @@ func (o *BulkInterfaceRequest) HasVrf() bool {
 	return false
 }
 
-// SetVrf gets a reference to the given NullableBulkIPAddressRequestVrf and assigns it to the Vrf field.
-func (o *BulkInterfaceRequest) SetVrf(v BulkIPAddressRequestVrf) {
+// SetVrf gets a reference to the given NullableVRFRef and assigns it to the Vrf field.
+func (o *BulkInterfaceRequest) SetVrf(v VRFRef) {
 	o.Vrf.Set(&v)
 }
 
@@ -1421,9 +1421,9 @@ func (o *BulkInterfaceRequest) UnsetVrf() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkInterfaceRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkInterfaceRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -1432,7 +1432,7 @@ func (o *BulkInterfaceRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkInterfaceRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkInterfaceRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1448,8 +1448,8 @@ func (o *BulkInterfaceRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkInterfaceRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkInterfaceRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

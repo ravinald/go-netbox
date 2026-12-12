@@ -19,16 +19,16 @@ var _ MappedNullable = &PatchedBulkAggregateRequest{}
 
 // PatchedBulkAggregateRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkAggregateRequest struct {
-	Id                   int64                         `json:"id"`
-	Prefix               *string                       `json:"prefix,omitempty"`
-	Rir                  *ASNRangeRequestRir           `json:"rir,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	DateAdded            NullableString                `json:"date_added,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Prefix               *string                `json:"prefix,omitempty"`
+	Rir                  *RIRRef                `json:"rir,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	DateAdded            NullableString         `json:"date_added,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -109,9 +109,9 @@ func (o *PatchedBulkAggregateRequest) SetPrefix(v string) {
 }
 
 // GetRir returns the Rir field value if set, zero value otherwise.
-func (o *PatchedBulkAggregateRequest) GetRir() ASNRangeRequestRir {
+func (o *PatchedBulkAggregateRequest) GetRir() RIRRef {
 	if o == nil || IsNil(o.Rir) {
-		var ret ASNRangeRequestRir
+		var ret RIRRef
 		return ret
 	}
 	return *o.Rir
@@ -119,7 +119,7 @@ func (o *PatchedBulkAggregateRequest) GetRir() ASNRangeRequestRir {
 
 // GetRirOk returns a tuple with the Rir field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkAggregateRequest) GetRirOk() (*ASNRangeRequestRir, bool) {
+func (o *PatchedBulkAggregateRequest) GetRirOk() (*RIRRef, bool) {
 	if o == nil || IsNil(o.Rir) {
 		return nil, false
 	}
@@ -135,15 +135,15 @@ func (o *PatchedBulkAggregateRequest) HasRir() bool {
 	return false
 }
 
-// SetRir gets a reference to the given ASNRangeRequestRir and assigns it to the Rir field.
-func (o *PatchedBulkAggregateRequest) SetRir(v ASNRangeRequestRir) {
+// SetRir gets a reference to the given RIRRef and assigns it to the Rir field.
+func (o *PatchedBulkAggregateRequest) SetRir(v RIRRef) {
 	o.Rir = &v
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkAggregateRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkAggregateRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -152,7 +152,7 @@ func (o *PatchedBulkAggregateRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkAggregateRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkAggregateRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -168,8 +168,8 @@ func (o *PatchedBulkAggregateRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkAggregateRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkAggregateRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -259,9 +259,9 @@ func (o *PatchedBulkAggregateRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkAggregateRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkAggregateRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -270,7 +270,7 @@ func (o *PatchedBulkAggregateRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkAggregateRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkAggregateRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -286,8 +286,8 @@ func (o *PatchedBulkAggregateRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkAggregateRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkAggregateRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

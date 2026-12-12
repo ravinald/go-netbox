@@ -24,14 +24,14 @@ type PatchedBulkDeviceRoleRequest struct {
 	Slug  *string `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
 	Color *string `json:"color,omitempty" validate:"regexp=^[0-9a-f]{6}$"`
 	// Virtual machines may be assigned to this role
-	VmRole               *bool                                   `json:"vm_role,omitempty"`
-	ConfigTemplate       NullableBulkDeviceRequestConfigTemplate `json:"config_template,omitempty"`
-	Parent               NullableNestedDeviceRoleRequest         `json:"parent,omitempty"`
-	Description          *string                                 `json:"description,omitempty"`
-	Tags                 []NestedTagRequest                      `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                  `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner            `json:"owner,omitempty"`
-	Comments             *string                                 `json:"comments,omitempty"`
+	VmRole               *bool                           `json:"vm_role,omitempty"`
+	ConfigTemplate       NullableConfigTemplateRef       `json:"config_template,omitempty"`
+	Parent               NullableNestedDeviceRoleRequest `json:"parent,omitempty"`
+	Description          *string                         `json:"description,omitempty"`
+	Tags                 []NestedTagRequest              `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}          `json:"custom_fields,omitempty"`
+	Owner                NullableOwnerRef                `json:"owner,omitempty"`
+	Comments             *string                         `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -208,9 +208,9 @@ func (o *PatchedBulkDeviceRoleRequest) SetVmRole(v bool) {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRoleRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *PatchedBulkDeviceRoleRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -219,7 +219,7 @@ func (o *PatchedBulkDeviceRoleRequest) GetConfigTemplate() BulkDeviceRequestConf
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRoleRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *PatchedBulkDeviceRoleRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *PatchedBulkDeviceRoleRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *PatchedBulkDeviceRoleRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *PatchedBulkDeviceRoleRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 
@@ -390,9 +390,9 @@ func (o *PatchedBulkDeviceRoleRequest) SetCustomFields(v map[string]interface{})
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkDeviceRoleRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkDeviceRoleRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -401,7 +401,7 @@ func (o *PatchedBulkDeviceRoleRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkDeviceRoleRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkDeviceRoleRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -417,8 +417,8 @@ func (o *PatchedBulkDeviceRoleRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkDeviceRoleRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkDeviceRoleRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

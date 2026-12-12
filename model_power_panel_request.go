@@ -19,14 +19,14 @@ var _ MappedNullable = &PowerPanelRequest{}
 
 // PowerPanelRequest Base serializer class for models inheriting from PrimaryModel.
 type PowerPanelRequest struct {
-	Site                 BulkCoolingSourceRequestSite             `json:"site"`
-	Location             NullableBulkCoolingSourceRequestLocation `json:"location,omitempty"`
-	Name                 string                                   `json:"name"`
-	Description          *string                                  `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner             `json:"owner,omitempty"`
-	Comments             *string                                  `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                       `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                   `json:"custom_fields,omitempty"`
+	Site                 SiteRef                `json:"site"`
+	Location             NullableLocationRef    `json:"location,omitempty"`
+	Name                 string                 `json:"name"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _PowerPanelRequest PowerPanelRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPowerPanelRequest(site BulkCoolingSourceRequestSite, name string) *PowerPanelRequest {
+func NewPowerPanelRequest(site SiteRef, name string) *PowerPanelRequest {
 	this := PowerPanelRequest{}
 	this.Site = site
 	this.Name = name
@@ -52,9 +52,9 @@ func NewPowerPanelRequestWithDefaults() *PowerPanelRequest {
 }
 
 // GetSite returns the Site field value
-func (o *PowerPanelRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *PowerPanelRequest) GetSite() SiteRef {
 	if o == nil {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *PowerPanelRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value
 // and a boolean to check if the value has been set.
-func (o *PowerPanelRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *PowerPanelRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,14 +71,14 @@ func (o *PowerPanelRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
 }
 
 // SetSite sets field value
-func (o *PowerPanelRequest) SetSite(v BulkCoolingSourceRequestSite) {
+func (o *PowerPanelRequest) SetSite(v SiteRef) {
 	o.Site = v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PowerPanelRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *PowerPanelRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -87,7 +87,7 @@ func (o *PowerPanelRequest) GetLocation() BulkCoolingSourceRequestLocation {
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PowerPanelRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *PowerPanelRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -103,8 +103,8 @@ func (o *PowerPanelRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *PowerPanelRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *PowerPanelRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -175,9 +175,9 @@ func (o *PowerPanelRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PowerPanelRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PowerPanelRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -186,7 +186,7 @@ func (o *PowerPanelRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PowerPanelRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PowerPanelRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -202,8 +202,8 @@ func (o *PowerPanelRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PowerPanelRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PowerPanelRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

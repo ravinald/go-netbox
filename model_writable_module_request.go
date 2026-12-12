@@ -19,18 +19,18 @@ var _ MappedNullable = &WritableModuleRequest{}
 
 // WritableModuleRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableModuleRequest struct {
-	Device     BriefCoolingIntakeRequestDevice `json:"device"`
+	Device     DeviceRef                       `json:"device"`
 	ModuleBay  int64                           `json:"module_bay"`
-	ModuleType BulkModuleRequestModuleType     `json:"module_type"`
+	ModuleType ModuleTypeRef                   `json:"module_type"`
 	Status     *BulkInventoryItemRequestStatus `json:"status,omitempty"`
 	Serial     *string                         `json:"serial,omitempty"`
 	// A unique tag used to identify this device
-	AssetTag     NullableString               `json:"asset_tag,omitempty"`
-	Description  *string                      `json:"description,omitempty"`
-	Owner        NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments     *string                      `json:"comments,omitempty"`
-	Tags         []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields map[string]interface{}       `json:"custom_fields,omitempty"`
+	AssetTag     NullableString         `json:"asset_tag,omitempty"`
+	Description  *string                `json:"description,omitempty"`
+	Owner        NullableOwnerRef       `json:"owner,omitempty"`
+	Comments     *string                `json:"comments,omitempty"`
+	Tags         []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields map[string]interface{} `json:"custom_fields,omitempty"`
 	// Automatically populate components associated with this module type (default: true)
 	ReplicateComponents *bool `json:"replicate_components,omitempty"`
 	// Adopt already existing components
@@ -44,7 +44,7 @@ type _WritableModuleRequest WritableModuleRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableModuleRequest(device BriefCoolingIntakeRequestDevice, moduleBay int64, moduleType BulkModuleRequestModuleType) *WritableModuleRequest {
+func NewWritableModuleRequest(device DeviceRef, moduleBay int64, moduleType ModuleTypeRef) *WritableModuleRequest {
 	this := WritableModuleRequest{}
 	this.Device = device
 	this.ModuleBay = moduleBay
@@ -69,9 +69,9 @@ func NewWritableModuleRequestWithDefaults() *WritableModuleRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *WritableModuleRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *WritableModuleRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -80,7 +80,7 @@ func (o *WritableModuleRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *WritableModuleRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *WritableModuleRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,7 +88,7 @@ func (o *WritableModuleRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice,
 }
 
 // SetDevice sets field value
-func (o *WritableModuleRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *WritableModuleRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
@@ -117,9 +117,9 @@ func (o *WritableModuleRequest) SetModuleBay(v int64) {
 }
 
 // GetModuleType returns the ModuleType field value
-func (o *WritableModuleRequest) GetModuleType() BulkModuleRequestModuleType {
+func (o *WritableModuleRequest) GetModuleType() ModuleTypeRef {
 	if o == nil {
-		var ret BulkModuleRequestModuleType
+		var ret ModuleTypeRef
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *WritableModuleRequest) GetModuleType() BulkModuleRequestModuleType {
 
 // GetModuleTypeOk returns a tuple with the ModuleType field value
 // and a boolean to check if the value has been set.
-func (o *WritableModuleRequest) GetModuleTypeOk() (*BulkModuleRequestModuleType, bool) {
+func (o *WritableModuleRequest) GetModuleTypeOk() (*ModuleTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *WritableModuleRequest) GetModuleTypeOk() (*BulkModuleRequestModuleType,
 }
 
 // SetModuleType sets field value
-func (o *WritableModuleRequest) SetModuleType(v BulkModuleRequestModuleType) {
+func (o *WritableModuleRequest) SetModuleType(v ModuleTypeRef) {
 	o.ModuleType = v
 }
 
@@ -280,9 +280,9 @@ func (o *WritableModuleRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableModuleRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableModuleRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -291,7 +291,7 @@ func (o *WritableModuleRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableModuleRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableModuleRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -307,8 +307,8 @@ func (o *WritableModuleRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableModuleRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableModuleRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

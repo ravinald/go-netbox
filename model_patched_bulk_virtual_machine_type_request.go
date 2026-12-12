@@ -19,17 +19,17 @@ var _ MappedNullable = &PatchedBulkVirtualMachineTypeRequest{}
 
 // PatchedBulkVirtualMachineTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkVirtualMachineTypeRequest struct {
-	Id                   int64                             `json:"id"`
-	Name                 *string                           `json:"name,omitempty"`
-	Slug                 *string                           `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	DefaultPlatform      NullableBulkDeviceRequestPlatform `json:"default_platform,omitempty"`
-	DefaultVcpus         NullableFloat64                   `json:"default_vcpus,omitempty"`
-	DefaultMemory        NullableInt32                     `json:"default_memory,omitempty"`
-	Description          *string                           `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner      `json:"owner,omitempty"`
-	Comments             *string                           `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	DefaultPlatform      NullablePlatformRef    `json:"default_platform,omitempty"`
+	DefaultVcpus         NullableFloat64        `json:"default_vcpus,omitempty"`
+	DefaultMemory        NullableInt32          `json:"default_memory,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -142,9 +142,9 @@ func (o *PatchedBulkVirtualMachineTypeRequest) SetSlug(v string) {
 }
 
 // GetDefaultPlatform returns the DefaultPlatform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkVirtualMachineTypeRequest) GetDefaultPlatform() BulkDeviceRequestPlatform {
+func (o *PatchedBulkVirtualMachineTypeRequest) GetDefaultPlatform() PlatformRef {
 	if o == nil || IsNil(o.DefaultPlatform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.DefaultPlatform.Get()
@@ -153,7 +153,7 @@ func (o *PatchedBulkVirtualMachineTypeRequest) GetDefaultPlatform() BulkDeviceRe
 // GetDefaultPlatformOk returns a tuple with the DefaultPlatform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkVirtualMachineTypeRequest) GetDefaultPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *PatchedBulkVirtualMachineTypeRequest) GetDefaultPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -169,8 +169,8 @@ func (o *PatchedBulkVirtualMachineTypeRequest) HasDefaultPlatform() bool {
 	return false
 }
 
-// SetDefaultPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the DefaultPlatform field.
-func (o *PatchedBulkVirtualMachineTypeRequest) SetDefaultPlatform(v BulkDeviceRequestPlatform) {
+// SetDefaultPlatform gets a reference to the given NullablePlatformRef and assigns it to the DefaultPlatform field.
+func (o *PatchedBulkVirtualMachineTypeRequest) SetDefaultPlatform(v PlatformRef) {
 	o.DefaultPlatform.Set(&v)
 }
 
@@ -303,9 +303,9 @@ func (o *PatchedBulkVirtualMachineTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkVirtualMachineTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkVirtualMachineTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -314,7 +314,7 @@ func (o *PatchedBulkVirtualMachineTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkVirtualMachineTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkVirtualMachineTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -330,8 +330,8 @@ func (o *PatchedBulkVirtualMachineTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkVirtualMachineTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkVirtualMachineTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

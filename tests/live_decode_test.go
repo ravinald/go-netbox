@@ -31,7 +31,7 @@ func TestLiveDecode(t *testing.T) {
 	dev := h.defaults.Device
 
 	iface, res, err := c.DcimAPI.DcimInterfacesCreate(ctx).WritableInterfaceRequest(*netbox.NewWritableInterfaceRequest(
-		netbox.BriefCoolingIntakeRequestDevice{Int64: &dev.Id}, "eth0", netbox.BULKINTERFACEREQUESTTYPE__1000BASE_T,
+		netbox.DeviceRef{Int64: &dev.Id}, "eth0", netbox.BULKINTERFACEREQUESTTYPE__1000BASE_T,
 	)).Execute()
 	mustOK(t, "create interface", res, err)
 
@@ -63,13 +63,13 @@ func TestLiveDecode(t *testing.T) {
 
 	ct, res, err := c.VirtualizationAPI.VirtualizationClusterTypesCreate(ctx).ClusterTypeRequest(*netbox.NewClusterTypeRequest("ct-"+randString(6), "ct-"+randString(6))).Execute()
 	mustOK(t, "create cluster type", res, err)
-	cl, res, err := c.VirtualizationAPI.VirtualizationClustersCreate(ctx).WritableClusterRequest(*netbox.NewWritableClusterRequest("cl-"+randString(6), netbox.BulkClusterRequestType{Int64: &ct.Id})).Execute()
+	cl, res, err := c.VirtualizationAPI.VirtualizationClustersCreate(ctx).WritableClusterRequest(*netbox.NewWritableClusterRequest("cl-"+randString(6), netbox.ClusterTypeRef{Int64: &ct.Id})).Execute()
 	mustOK(t, "create cluster", res, err)
 	vmReq := netbox.NewWritableVirtualMachineRequest("vm-" + randString(6))
-	vmReq.SetCluster(netbox.BulkDeviceRequestCluster{Int64: &cl.Id})
+	vmReq.SetCluster(netbox.ClusterRef{Int64: &cl.Id})
 	vm, res, err := c.VirtualizationAPI.VirtualizationVirtualMachinesCreate(ctx).WritableVirtualMachineRequest(*vmReq).Execute()
 	mustOK(t, "create virtual machine", res, err)
-	vmi, res, err := c.VirtualizationAPI.VirtualizationInterfacesCreate(ctx).WritableVMInterfaceRequest(*netbox.NewWritableVMInterfaceRequest(netbox.BulkVMInterfaceRequestVirtualMachine{Int64: &vm.Id}, "ens5")).Execute()
+	vmi, res, err := c.VirtualizationAPI.VirtualizationInterfacesCreate(ctx).WritableVMInterfaceRequest(*netbox.NewWritableVMInterfaceRequest(netbox.VirtualMachineRef{Int64: &vm.Id}, "ens5")).Execute()
 	mustOK(t, "create vm interface", res, err)
 	h.AddCleanup(cleanupFunc(func(t *testing.T, c *netbox.APIClient) {
 		bg := context.Background()

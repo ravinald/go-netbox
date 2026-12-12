@@ -19,9 +19,9 @@ var _ MappedNullable = &WritableCoolingIntakeRequest{}
 
 // WritableCoolingIntakeRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type WritableCoolingIntakeRequest struct {
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Device DeviceRef         `json:"device"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
 	Label        *string                                         `json:"label,omitempty"`
 	Type         NullablePatchedWritableCoolingIntakeRequestType `json:"type,omitempty"`
@@ -30,11 +30,11 @@ type WritableCoolingIntakeRequest struct {
 	MaxFlow      NullableFloat64                                 `json:"max_flow,omitempty"`
 	MaxFlowUnit  NullableBulkCoolingFeedRequestMaxFlowUnit       `json:"max_flow_unit,omitempty"`
 	// The upstream cooling outflow supplying this intake
-	CoolingOutflow       NullableInt64                `json:"cooling_outflow,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	CoolingOutflow       NullableInt64          `json:"cooling_outflow,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,7 +44,7 @@ type _WritableCoolingIntakeRequest WritableCoolingIntakeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableCoolingIntakeRequest(device BriefCoolingIntakeRequestDevice, name string) *WritableCoolingIntakeRequest {
+func NewWritableCoolingIntakeRequest(device DeviceRef, name string) *WritableCoolingIntakeRequest {
 	this := WritableCoolingIntakeRequest{}
 	this.Device = device
 	this.Name = name
@@ -60,9 +60,9 @@ func NewWritableCoolingIntakeRequestWithDefaults() *WritableCoolingIntakeRequest
 }
 
 // GetDevice returns the Device field value
-func (o *WritableCoolingIntakeRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *WritableCoolingIntakeRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -71,7 +71,7 @@ func (o *WritableCoolingIntakeRequest) GetDevice() BriefCoolingIntakeRequestDevi
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *WritableCoolingIntakeRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *WritableCoolingIntakeRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -79,14 +79,14 @@ func (o *WritableCoolingIntakeRequest) GetDeviceOk() (*BriefCoolingIntakeRequest
 }
 
 // SetDevice sets field value
-func (o *WritableCoolingIntakeRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *WritableCoolingIntakeRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableCoolingIntakeRequest) GetModule() BulkConsolePortRequestModule {
+func (o *WritableCoolingIntakeRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -95,7 +95,7 @@ func (o *WritableCoolingIntakeRequest) GetModule() BulkConsolePortRequestModule 
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableCoolingIntakeRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *WritableCoolingIntakeRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -111,8 +111,8 @@ func (o *WritableCoolingIntakeRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *WritableCoolingIntakeRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *WritableCoolingIntakeRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -473,9 +473,9 @@ func (o *WritableCoolingIntakeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableCoolingIntakeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableCoolingIntakeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -484,7 +484,7 @@ func (o *WritableCoolingIntakeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableCoolingIntakeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableCoolingIntakeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -500,8 +500,8 @@ func (o *WritableCoolingIntakeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableCoolingIntakeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableCoolingIntakeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

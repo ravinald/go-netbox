@@ -20,7 +20,7 @@ var _ MappedNullable = &PatchedBulkCircuitGroupAssignmentRequest{}
 // PatchedBulkCircuitGroupAssignmentRequest Base serializer for group assignments under CircuitSerializer.
 type PatchedBulkCircuitGroupAssignmentRequest struct {
 	Id                   int64                                               `json:"id"`
-	Group                *BriefCircuitGroupAssignmentSerializerRequestGroup  `json:"group,omitempty"`
+	Group                *CircuitGroupRef                                    `json:"group,omitempty"`
 	MemberType           *string                                             `json:"member_type,omitempty"`
 	MemberId             *int64                                              `json:"member_id,omitempty"`
 	Priority             *BriefCircuitGroupAssignmentSerializerPriorityValue `json:"priority,omitempty"`
@@ -74,9 +74,9 @@ func (o *PatchedBulkCircuitGroupAssignmentRequest) SetId(v int64) {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise.
-func (o *PatchedBulkCircuitGroupAssignmentRequest) GetGroup() BriefCircuitGroupAssignmentSerializerRequestGroup {
+func (o *PatchedBulkCircuitGroupAssignmentRequest) GetGroup() CircuitGroupRef {
 	if o == nil || IsNil(o.Group) {
-		var ret BriefCircuitGroupAssignmentSerializerRequestGroup
+		var ret CircuitGroupRef
 		return ret
 	}
 	return *o.Group
@@ -84,7 +84,7 @@ func (o *PatchedBulkCircuitGroupAssignmentRequest) GetGroup() BriefCircuitGroupA
 
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkCircuitGroupAssignmentRequest) GetGroupOk() (*BriefCircuitGroupAssignmentSerializerRequestGroup, bool) {
+func (o *PatchedBulkCircuitGroupAssignmentRequest) GetGroupOk() (*CircuitGroupRef, bool) {
 	if o == nil || IsNil(o.Group) {
 		return nil, false
 	}
@@ -100,8 +100,8 @@ func (o *PatchedBulkCircuitGroupAssignmentRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given BriefCircuitGroupAssignmentSerializerRequestGroup and assigns it to the Group field.
-func (o *PatchedBulkCircuitGroupAssignmentRequest) SetGroup(v BriefCircuitGroupAssignmentSerializerRequestGroup) {
+// SetGroup gets a reference to the given CircuitGroupRef and assigns it to the Group field.
+func (o *PatchedBulkCircuitGroupAssignmentRequest) SetGroup(v CircuitGroupRef) {
 	o.Group = &v
 }
 

@@ -19,12 +19,12 @@ var _ MappedNullable = &PatchedBulkL2VPNTerminationRequest{}
 
 // PatchedBulkL2VPNTerminationRequest Adds support for custom fields and tags.
 type PatchedBulkL2VPNTerminationRequest struct {
-	Id                   int64                              `json:"id"`
-	L2vpn                *BriefL2VPNTerminationRequestL2vpn `json:"l2vpn,omitempty"`
-	AssignedObjectType   *string                            `json:"assigned_object_type,omitempty"`
-	AssignedObjectId     *int64                             `json:"assigned_object_id,omitempty"`
-	Tags                 []NestedTagRequest                 `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}             `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	L2vpn                *L2VPNRef              `json:"l2vpn,omitempty"`
+	AssignedObjectType   *string                `json:"assigned_object_type,omitempty"`
+	AssignedObjectId     *int64                 `json:"assigned_object_id,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -73,9 +73,9 @@ func (o *PatchedBulkL2VPNTerminationRequest) SetId(v int64) {
 }
 
 // GetL2vpn returns the L2vpn field value if set, zero value otherwise.
-func (o *PatchedBulkL2VPNTerminationRequest) GetL2vpn() BriefL2VPNTerminationRequestL2vpn {
+func (o *PatchedBulkL2VPNTerminationRequest) GetL2vpn() L2VPNRef {
 	if o == nil || IsNil(o.L2vpn) {
-		var ret BriefL2VPNTerminationRequestL2vpn
+		var ret L2VPNRef
 		return ret
 	}
 	return *o.L2vpn
@@ -83,7 +83,7 @@ func (o *PatchedBulkL2VPNTerminationRequest) GetL2vpn() BriefL2VPNTerminationReq
 
 // GetL2vpnOk returns a tuple with the L2vpn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkL2VPNTerminationRequest) GetL2vpnOk() (*BriefL2VPNTerminationRequestL2vpn, bool) {
+func (o *PatchedBulkL2VPNTerminationRequest) GetL2vpnOk() (*L2VPNRef, bool) {
 	if o == nil || IsNil(o.L2vpn) {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *PatchedBulkL2VPNTerminationRequest) HasL2vpn() bool {
 	return false
 }
 
-// SetL2vpn gets a reference to the given BriefL2VPNTerminationRequestL2vpn and assigns it to the L2vpn field.
-func (o *PatchedBulkL2VPNTerminationRequest) SetL2vpn(v BriefL2VPNTerminationRequestL2vpn) {
+// SetL2vpn gets a reference to the given L2VPNRef and assigns it to the L2vpn field.
+func (o *PatchedBulkL2VPNTerminationRequest) SetL2vpn(v L2VPNRef) {
 	o.L2vpn = &v
 }
 

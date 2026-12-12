@@ -19,30 +19,30 @@ var _ MappedNullable = &VirtualMachineRequest{}
 
 // VirtualMachineRequest Base serializer class for models inheriting from PrimaryModel.
 type VirtualMachineRequest struct {
-	Name               string                                              `json:"name"`
-	VirtualMachineType NullableBulkVirtualMachineRequestVirtualMachineType `json:"virtual_machine_type,omitempty"`
-	Role               NullableBulkVirtualMachineRequestRole               `json:"role,omitempty"`
-	Status             *BulkVirtualMachineRequestStatus                    `json:"status,omitempty"`
-	StartOnBoot        *BulkVirtualMachineRequestStartOnBoot               `json:"start_on_boot,omitempty"`
-	Site               NullableBulkVLANRequestSite                         `json:"site,omitempty"`
-	Cluster            NullableBulkDeviceRequestCluster                    `json:"cluster,omitempty"`
-	Device             NullableBulkDeviceBayRequestInstalledDevice         `json:"device,omitempty"`
-	Platform           NullableBulkDeviceRequestPlatform                   `json:"platform,omitempty"`
-	PrimaryIp4         NullableBulkDeviceRequestPrimaryIp4                 `json:"primary_ip4,omitempty"`
-	PrimaryIp6         NullableBulkDeviceRequestPrimaryIp4                 `json:"primary_ip6,omitempty"`
-	Vcpus              NullableFloat64                                     `json:"vcpus,omitempty"`
-	Memory             NullableInt32                                       `json:"memory,omitempty"`
-	Disk               NullableInt32                                       `json:"disk,omitempty"`
-	Description        *string                                             `json:"description,omitempty"`
-	Serial             *string                                             `json:"serial,omitempty"`
-	Tenant             NullableASNRangeRequestTenant                       `json:"tenant,omitempty"`
-	Owner              NullableASNRangeRequestOwner                        `json:"owner,omitempty"`
-	Comments           *string                                             `json:"comments,omitempty"`
-	Tags               []NestedTagRequest                                  `json:"tags,omitempty"`
+	Name               string                                `json:"name"`
+	VirtualMachineType NullableVirtualMachineTypeRef         `json:"virtual_machine_type,omitempty"`
+	Role               NullableDeviceRoleRef                 `json:"role,omitempty"`
+	Status             *BulkVirtualMachineRequestStatus      `json:"status,omitempty"`
+	StartOnBoot        *BulkVirtualMachineRequestStartOnBoot `json:"start_on_boot,omitempty"`
+	Site               NullableSiteRef                       `json:"site,omitempty"`
+	Cluster            NullableClusterRef                    `json:"cluster,omitempty"`
+	Device             NullableDeviceRef                     `json:"device,omitempty"`
+	Platform           NullablePlatformRef                   `json:"platform,omitempty"`
+	PrimaryIp4         NullableIPAddressRef                  `json:"primary_ip4,omitempty"`
+	PrimaryIp6         NullableIPAddressRef                  `json:"primary_ip6,omitempty"`
+	Vcpus              NullableFloat64                       `json:"vcpus,omitempty"`
+	Memory             NullableInt32                         `json:"memory,omitempty"`
+	Disk               NullableInt32                         `json:"disk,omitempty"`
+	Description        *string                               `json:"description,omitempty"`
+	Serial             *string                               `json:"serial,omitempty"`
+	Tenant             NullableTenantRef                     `json:"tenant,omitempty"`
+	Owner              NullableOwnerRef                      `json:"owner,omitempty"`
+	Comments           *string                               `json:"comments,omitempty"`
+	Tags               []NestedTagRequest                    `json:"tags,omitempty"`
 	// Local config context data takes precedence over source contexts in the final rendered config context
-	LocalContextData     interface{}                             `json:"local_context_data,omitempty"`
-	ConfigTemplate       NullableBulkDeviceRequestConfigTemplate `json:"config_template,omitempty"`
-	CustomFields         map[string]interface{}                  `json:"custom_fields,omitempty"`
+	LocalContextData     interface{}               `json:"local_context_data,omitempty"`
+	ConfigTemplate       NullableConfigTemplateRef `json:"config_template,omitempty"`
+	CustomFields         map[string]interface{}    `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -91,9 +91,9 @@ func (o *VirtualMachineRequest) SetName(v string) {
 }
 
 // GetVirtualMachineType returns the VirtualMachineType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetVirtualMachineType() BulkVirtualMachineRequestVirtualMachineType {
+func (o *VirtualMachineRequest) GetVirtualMachineType() VirtualMachineTypeRef {
 	if o == nil || IsNil(o.VirtualMachineType.Get()) {
-		var ret BulkVirtualMachineRequestVirtualMachineType
+		var ret VirtualMachineTypeRef
 		return ret
 	}
 	return *o.VirtualMachineType.Get()
@@ -102,7 +102,7 @@ func (o *VirtualMachineRequest) GetVirtualMachineType() BulkVirtualMachineReques
 // GetVirtualMachineTypeOk returns a tuple with the VirtualMachineType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetVirtualMachineTypeOk() (*BulkVirtualMachineRequestVirtualMachineType, bool) {
+func (o *VirtualMachineRequest) GetVirtualMachineTypeOk() (*VirtualMachineTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,8 +118,8 @@ func (o *VirtualMachineRequest) HasVirtualMachineType() bool {
 	return false
 }
 
-// SetVirtualMachineType gets a reference to the given NullableBulkVirtualMachineRequestVirtualMachineType and assigns it to the VirtualMachineType field.
-func (o *VirtualMachineRequest) SetVirtualMachineType(v BulkVirtualMachineRequestVirtualMachineType) {
+// SetVirtualMachineType gets a reference to the given NullableVirtualMachineTypeRef and assigns it to the VirtualMachineType field.
+func (o *VirtualMachineRequest) SetVirtualMachineType(v VirtualMachineTypeRef) {
 	o.VirtualMachineType.Set(&v)
 }
 
@@ -134,9 +134,9 @@ func (o *VirtualMachineRequest) UnsetVirtualMachineType() {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetRole() BulkVirtualMachineRequestRole {
+func (o *VirtualMachineRequest) GetRole() DeviceRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkVirtualMachineRequestRole
+		var ret DeviceRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -145,7 +145,7 @@ func (o *VirtualMachineRequest) GetRole() BulkVirtualMachineRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetRoleOk() (*BulkVirtualMachineRequestRole, bool) {
+func (o *VirtualMachineRequest) GetRoleOk() (*DeviceRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -161,8 +161,8 @@ func (o *VirtualMachineRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkVirtualMachineRequestRole and assigns it to the Role field.
-func (o *VirtualMachineRequest) SetRole(v BulkVirtualMachineRequestRole) {
+// SetRole gets a reference to the given NullableDeviceRoleRef and assigns it to the Role field.
+func (o *VirtualMachineRequest) SetRole(v DeviceRoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -241,9 +241,9 @@ func (o *VirtualMachineRequest) SetStartOnBoot(v BulkVirtualMachineRequestStartO
 }
 
 // GetSite returns the Site field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetSite() BulkVLANRequestSite {
+func (o *VirtualMachineRequest) GetSite() SiteRef {
 	if o == nil || IsNil(o.Site.Get()) {
-		var ret BulkVLANRequestSite
+		var ret SiteRef
 		return ret
 	}
 	return *o.Site.Get()
@@ -252,7 +252,7 @@ func (o *VirtualMachineRequest) GetSite() BulkVLANRequestSite {
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetSiteOk() (*BulkVLANRequestSite, bool) {
+func (o *VirtualMachineRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -268,8 +268,8 @@ func (o *VirtualMachineRequest) HasSite() bool {
 	return false
 }
 
-// SetSite gets a reference to the given NullableBulkVLANRequestSite and assigns it to the Site field.
-func (o *VirtualMachineRequest) SetSite(v BulkVLANRequestSite) {
+// SetSite gets a reference to the given NullableSiteRef and assigns it to the Site field.
+func (o *VirtualMachineRequest) SetSite(v SiteRef) {
 	o.Site.Set(&v)
 }
 
@@ -284,9 +284,9 @@ func (o *VirtualMachineRequest) UnsetSite() {
 }
 
 // GetCluster returns the Cluster field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetCluster() BulkDeviceRequestCluster {
+func (o *VirtualMachineRequest) GetCluster() ClusterRef {
 	if o == nil || IsNil(o.Cluster.Get()) {
-		var ret BulkDeviceRequestCluster
+		var ret ClusterRef
 		return ret
 	}
 	return *o.Cluster.Get()
@@ -295,7 +295,7 @@ func (o *VirtualMachineRequest) GetCluster() BulkDeviceRequestCluster {
 // GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetClusterOk() (*BulkDeviceRequestCluster, bool) {
+func (o *VirtualMachineRequest) GetClusterOk() (*ClusterRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -311,8 +311,8 @@ func (o *VirtualMachineRequest) HasCluster() bool {
 	return false
 }
 
-// SetCluster gets a reference to the given NullableBulkDeviceRequestCluster and assigns it to the Cluster field.
-func (o *VirtualMachineRequest) SetCluster(v BulkDeviceRequestCluster) {
+// SetCluster gets a reference to the given NullableClusterRef and assigns it to the Cluster field.
+func (o *VirtualMachineRequest) SetCluster(v ClusterRef) {
 	o.Cluster.Set(&v)
 }
 
@@ -327,9 +327,9 @@ func (o *VirtualMachineRequest) UnsetCluster() {
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetDevice() BulkDeviceBayRequestInstalledDevice {
+func (o *VirtualMachineRequest) GetDevice() DeviceRef {
 	if o == nil || IsNil(o.Device.Get()) {
-		var ret BulkDeviceBayRequestInstalledDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.Device.Get()
@@ -338,7 +338,7 @@ func (o *VirtualMachineRequest) GetDevice() BulkDeviceBayRequestInstalledDevice 
 // GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetDeviceOk() (*BulkDeviceBayRequestInstalledDevice, bool) {
+func (o *VirtualMachineRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -354,8 +354,8 @@ func (o *VirtualMachineRequest) HasDevice() bool {
 	return false
 }
 
-// SetDevice gets a reference to the given NullableBulkDeviceBayRequestInstalledDevice and assigns it to the Device field.
-func (o *VirtualMachineRequest) SetDevice(v BulkDeviceBayRequestInstalledDevice) {
+// SetDevice gets a reference to the given NullableDeviceRef and assigns it to the Device field.
+func (o *VirtualMachineRequest) SetDevice(v DeviceRef) {
 	o.Device.Set(&v)
 }
 
@@ -370,9 +370,9 @@ func (o *VirtualMachineRequest) UnsetDevice() {
 }
 
 // GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetPlatform() BulkDeviceRequestPlatform {
+func (o *VirtualMachineRequest) GetPlatform() PlatformRef {
 	if o == nil || IsNil(o.Platform.Get()) {
-		var ret BulkDeviceRequestPlatform
+		var ret PlatformRef
 		return ret
 	}
 	return *o.Platform.Get()
@@ -381,7 +381,7 @@ func (o *VirtualMachineRequest) GetPlatform() BulkDeviceRequestPlatform {
 // GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetPlatformOk() (*BulkDeviceRequestPlatform, bool) {
+func (o *VirtualMachineRequest) GetPlatformOk() (*PlatformRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -397,8 +397,8 @@ func (o *VirtualMachineRequest) HasPlatform() bool {
 	return false
 }
 
-// SetPlatform gets a reference to the given NullableBulkDeviceRequestPlatform and assigns it to the Platform field.
-func (o *VirtualMachineRequest) SetPlatform(v BulkDeviceRequestPlatform) {
+// SetPlatform gets a reference to the given NullablePlatformRef and assigns it to the Platform field.
+func (o *VirtualMachineRequest) SetPlatform(v PlatformRef) {
 	o.Platform.Set(&v)
 }
 
@@ -413,9 +413,9 @@ func (o *VirtualMachineRequest) UnsetPlatform() {
 }
 
 // GetPrimaryIp4 returns the PrimaryIp4 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
+func (o *VirtualMachineRequest) GetPrimaryIp4() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp4.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp4.Get()
@@ -424,7 +424,7 @@ func (o *VirtualMachineRequest) GetPrimaryIp4() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp4Ok returns a tuple with the PrimaryIp4 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetPrimaryIp4Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *VirtualMachineRequest) GetPrimaryIp4Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -440,8 +440,8 @@ func (o *VirtualMachineRequest) HasPrimaryIp4() bool {
 	return false
 }
 
-// SetPrimaryIp4 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp4 field.
-func (o *VirtualMachineRequest) SetPrimaryIp4(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp4 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp4 field.
+func (o *VirtualMachineRequest) SetPrimaryIp4(v IPAddressRef) {
 	o.PrimaryIp4.Set(&v)
 }
 
@@ -456,9 +456,9 @@ func (o *VirtualMachineRequest) UnsetPrimaryIp4() {
 }
 
 // GetPrimaryIp6 returns the PrimaryIp6 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
+func (o *VirtualMachineRequest) GetPrimaryIp6() IPAddressRef {
 	if o == nil || IsNil(o.PrimaryIp6.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.PrimaryIp6.Get()
@@ -467,7 +467,7 @@ func (o *VirtualMachineRequest) GetPrimaryIp6() BulkDeviceRequestPrimaryIp4 {
 // GetPrimaryIp6Ok returns a tuple with the PrimaryIp6 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetPrimaryIp6Ok() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *VirtualMachineRequest) GetPrimaryIp6Ok() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -483,8 +483,8 @@ func (o *VirtualMachineRequest) HasPrimaryIp6() bool {
 	return false
 }
 
-// SetPrimaryIp6 gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the PrimaryIp6 field.
-func (o *VirtualMachineRequest) SetPrimaryIp6(v BulkDeviceRequestPrimaryIp4) {
+// SetPrimaryIp6 gets a reference to the given NullableIPAddressRef and assigns it to the PrimaryIp6 field.
+func (o *VirtualMachineRequest) SetPrimaryIp6(v IPAddressRef) {
 	o.PrimaryIp6.Set(&v)
 }
 
@@ -692,9 +692,9 @@ func (o *VirtualMachineRequest) SetSerial(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetTenant() ASNRangeRequestTenant {
+func (o *VirtualMachineRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -703,7 +703,7 @@ func (o *VirtualMachineRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *VirtualMachineRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -719,8 +719,8 @@ func (o *VirtualMachineRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *VirtualMachineRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *VirtualMachineRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -735,9 +735,9 @@ func (o *VirtualMachineRequest) UnsetTenant() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetOwner() ASNRangeRequestOwner {
+func (o *VirtualMachineRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -746,7 +746,7 @@ func (o *VirtualMachineRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *VirtualMachineRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -762,8 +762,8 @@ func (o *VirtualMachineRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *VirtualMachineRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *VirtualMachineRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
@@ -875,9 +875,9 @@ func (o *VirtualMachineRequest) SetLocalContextData(v interface{}) {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VirtualMachineRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *VirtualMachineRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -886,7 +886,7 @@ func (o *VirtualMachineRequest) GetConfigTemplate() BulkDeviceRequestConfigTempl
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VirtualMachineRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *VirtualMachineRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -902,8 +902,8 @@ func (o *VirtualMachineRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *VirtualMachineRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *VirtualMachineRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 

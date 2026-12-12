@@ -22,7 +22,7 @@ var _ MappedNullable = &BulkTokenRequest{}
 type BulkTokenRequest struct {
 	Id          int64                    `json:"id"`
 	Version     *BulkTokenRequestVersion `json:"version,omitempty"`
-	User        BookmarkRequestUser      `json:"user"`
+	User        UserRef                  `json:"user"`
 	Description *string                  `json:"description,omitempty"`
 	Expires     NullableTime             `json:"expires,omitempty"`
 	LastUsed    NullableTime             `json:"last_used,omitempty"`
@@ -41,7 +41,7 @@ type _BulkTokenRequest BulkTokenRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkTokenRequest(id int64, user BookmarkRequestUser) *BulkTokenRequest {
+func NewBulkTokenRequest(id int64, user UserRef) *BulkTokenRequest {
 	this := BulkTokenRequest{}
 	this.Id = id
 	this.User = user
@@ -113,9 +113,9 @@ func (o *BulkTokenRequest) SetVersion(v BulkTokenRequestVersion) {
 }
 
 // GetUser returns the User field value
-func (o *BulkTokenRequest) GetUser() BookmarkRequestUser {
+func (o *BulkTokenRequest) GetUser() UserRef {
 	if o == nil {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 
@@ -124,7 +124,7 @@ func (o *BulkTokenRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
-func (o *BulkTokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *BulkTokenRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -132,7 +132,7 @@ func (o *BulkTokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
 }
 
 // SetUser sets field value
-func (o *BulkTokenRequest) SetUser(v BookmarkRequestUser) {
+func (o *BulkTokenRequest) SetUser(v UserRef) {
 	o.User = v
 }
 

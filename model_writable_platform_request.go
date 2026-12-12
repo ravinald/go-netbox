@@ -19,16 +19,16 @@ var _ MappedNullable = &WritablePlatformRequest{}
 
 // WritablePlatformRequest Base serializer class for models inheriting from NestedGroupModel.
 type WritablePlatformRequest struct {
-	Parent               NullableInt64                                `json:"parent,omitempty"`
-	Name                 string                                       `json:"name"`
-	Slug                 string                                       `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Manufacturer         NullableBulkInventoryItemRequestManufacturer `json:"manufacturer,omitempty"`
-	ConfigTemplate       NullableBulkDeviceRequestConfigTemplate      `json:"config_template,omitempty"`
-	Description          *string                                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                 `json:"owner,omitempty"`
-	Comments             *string                                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                       `json:"custom_fields,omitempty"`
+	Parent               NullableInt64             `json:"parent,omitempty"`
+	Name                 string                    `json:"name"`
+	Slug                 string                    `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Manufacturer         NullableManufacturerRef   `json:"manufacturer,omitempty"`
+	ConfigTemplate       NullableConfigTemplateRef `json:"config_template,omitempty"`
+	Description          *string                   `json:"description,omitempty"`
+	Owner                NullableOwnerRef          `json:"owner,omitempty"`
+	Comments             *string                   `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest        `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}    `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -145,9 +145,9 @@ func (o *WritablePlatformRequest) SetSlug(v string) {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritablePlatformRequest) GetManufacturer() BulkInventoryItemRequestManufacturer {
+func (o *WritablePlatformRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer.Get()) {
-		var ret BulkInventoryItemRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer.Get()
@@ -156,7 +156,7 @@ func (o *WritablePlatformRequest) GetManufacturer() BulkInventoryItemRequestManu
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritablePlatformRequest) GetManufacturerOk() (*BulkInventoryItemRequestManufacturer, bool) {
+func (o *WritablePlatformRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,8 +172,8 @@ func (o *WritablePlatformRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given NullableBulkInventoryItemRequestManufacturer and assigns it to the Manufacturer field.
-func (o *WritablePlatformRequest) SetManufacturer(v BulkInventoryItemRequestManufacturer) {
+// SetManufacturer gets a reference to the given NullableManufacturerRef and assigns it to the Manufacturer field.
+func (o *WritablePlatformRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer.Set(&v)
 }
 
@@ -188,9 +188,9 @@ func (o *WritablePlatformRequest) UnsetManufacturer() {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritablePlatformRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *WritablePlatformRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -199,7 +199,7 @@ func (o *WritablePlatformRequest) GetConfigTemplate() BulkDeviceRequestConfigTem
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritablePlatformRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *WritablePlatformRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -215,8 +215,8 @@ func (o *WritablePlatformRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *WritablePlatformRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *WritablePlatformRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 
@@ -263,9 +263,9 @@ func (o *WritablePlatformRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritablePlatformRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritablePlatformRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -274,7 +274,7 @@ func (o *WritablePlatformRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritablePlatformRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritablePlatformRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -290,8 +290,8 @@ func (o *WritablePlatformRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritablePlatformRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritablePlatformRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

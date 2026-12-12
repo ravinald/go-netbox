@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedBulkInventoryItemRoleRequest{}
 
 // PatchedBulkInventoryItemRoleRequest Base serializer class for models inheriting from OrganizationalModel.
 type PatchedBulkInventoryItemRoleRequest struct {
-	Id                   int64                        `json:"id"`
-	Name                 *string                      `json:"name,omitempty"`
-	Slug                 *string                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Color                *string                      `json:"color,omitempty" validate:"regexp=^[0-9a-f]{6}$"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Color                *string                `json:"color,omitempty" validate:"regexp=^[0-9a-f]{6}$"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -204,9 +204,9 @@ func (o *PatchedBulkInventoryItemRoleRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkInventoryItemRoleRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkInventoryItemRoleRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -215,7 +215,7 @@ func (o *PatchedBulkInventoryItemRoleRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkInventoryItemRoleRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkInventoryItemRoleRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -231,8 +231,8 @@ func (o *PatchedBulkInventoryItemRoleRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkInventoryItemRoleRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkInventoryItemRoleRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

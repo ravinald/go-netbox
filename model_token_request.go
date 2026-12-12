@@ -21,7 +21,7 @@ var _ MappedNullable = &TokenRequest{}
 // TokenRequest Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)  Serializers may declare `model_clean_fields` in Meta, naming scalar model fields whose clean()-normalized values must reach the database. DRF builds a fresh instance from the validated data on create, discarding what clean() wrote.
 type TokenRequest struct {
 	Version     *BulkTokenRequestVersion `json:"version,omitempty"`
-	User        BookmarkRequestUser      `json:"user"`
+	User        UserRef                  `json:"user"`
 	Description *string                  `json:"description,omitempty"`
 	Expires     NullableTime             `json:"expires,omitempty"`
 	LastUsed    NullableTime             `json:"last_used,omitempty"`
@@ -40,7 +40,7 @@ type _TokenRequest TokenRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTokenRequest(user BookmarkRequestUser) *TokenRequest {
+func NewTokenRequest(user UserRef) *TokenRequest {
 	this := TokenRequest{}
 	this.User = user
 	return &this
@@ -87,9 +87,9 @@ func (o *TokenRequest) SetVersion(v BulkTokenRequestVersion) {
 }
 
 // GetUser returns the User field value
-func (o *TokenRequest) GetUser() BookmarkRequestUser {
+func (o *TokenRequest) GetUser() UserRef {
 	if o == nil {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 
@@ -98,7 +98,7 @@ func (o *TokenRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
-func (o *TokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *TokenRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -106,7 +106,7 @@ func (o *TokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
 }
 
 // SetUser sets field value
-func (o *TokenRequest) SetUser(v BookmarkRequestUser) {
+func (o *TokenRequest) SetUser(v UserRef) {
 	o.User = v
 }
 

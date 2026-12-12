@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedBulkProviderAccountRequest{}
 
 // PatchedBulkProviderAccountRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkProviderAccountRequest struct {
-	Id                   int64                        `json:"id"`
-	Provider             *BriefCircuitRequestProvider `json:"provider,omitempty"`
-	Name                 *string                      `json:"name,omitempty"`
-	Account              *string                      `json:"account,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Provider             *ProviderRef           `json:"provider,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Account              *string                `json:"account,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -80,9 +80,9 @@ func (o *PatchedBulkProviderAccountRequest) SetId(v int64) {
 }
 
 // GetProvider returns the Provider field value if set, zero value otherwise.
-func (o *PatchedBulkProviderAccountRequest) GetProvider() BriefCircuitRequestProvider {
+func (o *PatchedBulkProviderAccountRequest) GetProvider() ProviderRef {
 	if o == nil || IsNil(o.Provider) {
-		var ret BriefCircuitRequestProvider
+		var ret ProviderRef
 		return ret
 	}
 	return *o.Provider
@@ -90,7 +90,7 @@ func (o *PatchedBulkProviderAccountRequest) GetProvider() BriefCircuitRequestPro
 
 // GetProviderOk returns a tuple with the Provider field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkProviderAccountRequest) GetProviderOk() (*BriefCircuitRequestProvider, bool) {
+func (o *PatchedBulkProviderAccountRequest) GetProviderOk() (*ProviderRef, bool) {
 	if o == nil || IsNil(o.Provider) {
 		return nil, false
 	}
@@ -106,8 +106,8 @@ func (o *PatchedBulkProviderAccountRequest) HasProvider() bool {
 	return false
 }
 
-// SetProvider gets a reference to the given BriefCircuitRequestProvider and assigns it to the Provider field.
-func (o *PatchedBulkProviderAccountRequest) SetProvider(v BriefCircuitRequestProvider) {
+// SetProvider gets a reference to the given ProviderRef and assigns it to the Provider field.
+func (o *PatchedBulkProviderAccountRequest) SetProvider(v ProviderRef) {
 	o.Provider = &v
 }
 
@@ -208,9 +208,9 @@ func (o *PatchedBulkProviderAccountRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkProviderAccountRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkProviderAccountRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -219,7 +219,7 @@ func (o *PatchedBulkProviderAccountRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkProviderAccountRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkProviderAccountRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *PatchedBulkProviderAccountRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkProviderAccountRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkProviderAccountRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

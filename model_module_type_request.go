@@ -19,9 +19,9 @@ var _ MappedNullable = &ModuleTypeRequest{}
 
 // ModuleTypeRequest Base serializer class for models inheriting from PrimaryModel.
 type ModuleTypeRequest struct {
-	Profile      NullableBriefModuleTypeRequestProfile `json:"profile,omitempty"`
-	Manufacturer BriefDeviceTypeRequestManufacturer    `json:"manufacturer"`
-	Model        string                                `json:"model"`
+	Profile      NullableModuleTypeProfileRef `json:"profile,omitempty"`
+	Manufacturer ManufacturerRef              `json:"manufacturer"`
+	Model        string                       `json:"model"`
 	// Discrete part number (optional)
 	PartNumber    *string                                 `json:"part_number,omitempty"`
 	Airflow       NullableBulkModuleTypeRequestAirflow    `json:"airflow,omitempty"`
@@ -29,14 +29,14 @@ type ModuleTypeRequest struct {
 	Weight        NullableFloat64                         `json:"weight,omitempty"`
 	WeightUnit    NullableBulkDeviceTypeRequestWeightUnit `json:"weight_unit,omitempty"`
 	// The date after which this module type is no longer supported by the manufacturer
-	EndOfLife            NullableString               `json:"end_of_life,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Attributes           interface{}                  `json:"attributes,omitempty"`
-	ModuleBayTypes       []int64                      `json:"module_bay_types,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	EndOfLife            NullableString         `json:"end_of_life,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Attributes           interface{}            `json:"attributes,omitempty"`
+	ModuleBayTypes       []int64                `json:"module_bay_types,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,7 +46,7 @@ type _ModuleTypeRequest ModuleTypeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModuleTypeRequest(manufacturer BriefDeviceTypeRequestManufacturer, model string) *ModuleTypeRequest {
+func NewModuleTypeRequest(manufacturer ManufacturerRef, model string) *ModuleTypeRequest {
 	this := ModuleTypeRequest{}
 	this.Manufacturer = manufacturer
 	this.Model = model
@@ -62,9 +62,9 @@ func NewModuleTypeRequestWithDefaults() *ModuleTypeRequest {
 }
 
 // GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ModuleTypeRequest) GetProfile() BriefModuleTypeRequestProfile {
+func (o *ModuleTypeRequest) GetProfile() ModuleTypeProfileRef {
 	if o == nil || IsNil(o.Profile.Get()) {
-		var ret BriefModuleTypeRequestProfile
+		var ret ModuleTypeProfileRef
 		return ret
 	}
 	return *o.Profile.Get()
@@ -73,7 +73,7 @@ func (o *ModuleTypeRequest) GetProfile() BriefModuleTypeRequestProfile {
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ModuleTypeRequest) GetProfileOk() (*BriefModuleTypeRequestProfile, bool) {
+func (o *ModuleTypeRequest) GetProfileOk() (*ModuleTypeProfileRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -89,8 +89,8 @@ func (o *ModuleTypeRequest) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given NullableBriefModuleTypeRequestProfile and assigns it to the Profile field.
-func (o *ModuleTypeRequest) SetProfile(v BriefModuleTypeRequestProfile) {
+// SetProfile gets a reference to the given NullableModuleTypeProfileRef and assigns it to the Profile field.
+func (o *ModuleTypeRequest) SetProfile(v ModuleTypeProfileRef) {
 	o.Profile.Set(&v)
 }
 
@@ -105,9 +105,9 @@ func (o *ModuleTypeRequest) UnsetProfile() {
 }
 
 // GetManufacturer returns the Manufacturer field value
-func (o *ModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer {
+func (o *ModuleTypeRequest) GetManufacturer() ManufacturerRef {
 	if o == nil {
-		var ret BriefDeviceTypeRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *ModuleTypeRequest) GetManufacturer() BriefDeviceTypeRequestManufacturer
 
 // GetManufacturerOk returns a tuple with the Manufacturer field value
 // and a boolean to check if the value has been set.
-func (o *ModuleTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufacturer, bool) {
+func (o *ModuleTypeRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,7 +124,7 @@ func (o *ModuleTypeRequest) GetManufacturerOk() (*BriefDeviceTypeRequestManufact
 }
 
 // SetManufacturer sets field value
-func (o *ModuleTypeRequest) SetManufacturer(v BriefDeviceTypeRequestManufacturer) {
+func (o *ModuleTypeRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer = v
 }
 
@@ -497,9 +497,9 @@ func (o *ModuleTypeRequest) SetModuleBayTypes(v []int64) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ModuleTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *ModuleTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -508,7 +508,7 @@ func (o *ModuleTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ModuleTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *ModuleTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -524,8 +524,8 @@ func (o *ModuleTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *ModuleTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *ModuleTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

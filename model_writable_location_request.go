@@ -19,19 +19,19 @@ var _ MappedNullable = &WritableLocationRequest{}
 
 // WritableLocationRequest Base serializer class for models inheriting from NestedGroupModel.
 type WritableLocationRequest struct {
-	Name   string                        `json:"name"`
-	Slug   string                        `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Site   BulkCoolingSourceRequestSite  `json:"site"`
-	Parent NullableInt64                 `json:"parent,omitempty"`
-	Status *BulkLocationRequestStatus    `json:"status,omitempty"`
-	Tenant NullableASNRangeRequestTenant `json:"tenant,omitempty"`
+	Name   string                     `json:"name"`
+	Slug   string                     `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Site   SiteRef                    `json:"site"`
+	Parent NullableInt64              `json:"parent,omitempty"`
+	Status *BulkLocationRequestStatus `json:"status,omitempty"`
+	Tenant NullableTenantRef          `json:"tenant,omitempty"`
 	// Local facility ID or description
-	Facility             *string                      `json:"facility,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
+	Facility             *string                `json:"facility,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,7 +41,7 @@ type _WritableLocationRequest WritableLocationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableLocationRequest(name string, slug string, site BulkCoolingSourceRequestSite) *WritableLocationRequest {
+func NewWritableLocationRequest(name string, slug string, site SiteRef) *WritableLocationRequest {
 	this := WritableLocationRequest{}
 	this.Name = name
 	this.Slug = slug
@@ -106,9 +106,9 @@ func (o *WritableLocationRequest) SetSlug(v string) {
 }
 
 // GetSite returns the Site field value
-func (o *WritableLocationRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *WritableLocationRequest) GetSite() SiteRef {
 	if o == nil {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 
@@ -117,7 +117,7 @@ func (o *WritableLocationRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value
 // and a boolean to check if the value has been set.
-func (o *WritableLocationRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *WritableLocationRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,7 +125,7 @@ func (o *WritableLocationRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bo
 }
 
 // SetSite sets field value
-func (o *WritableLocationRequest) SetSite(v BulkCoolingSourceRequestSite) {
+func (o *WritableLocationRequest) SetSite(v SiteRef) {
 	o.Site = v
 }
 
@@ -205,9 +205,9 @@ func (o *WritableLocationRequest) SetStatus(v BulkLocationRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableLocationRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableLocationRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -216,7 +216,7 @@ func (o *WritableLocationRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableLocationRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableLocationRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -232,8 +232,8 @@ func (o *WritableLocationRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableLocationRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableLocationRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -376,9 +376,9 @@ func (o *WritableLocationRequest) SetCustomFields(v map[string]interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableLocationRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableLocationRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -387,7 +387,7 @@ func (o *WritableLocationRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableLocationRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableLocationRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -403,8 +403,8 @@ func (o *WritableLocationRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableLocationRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableLocationRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

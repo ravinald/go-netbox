@@ -19,22 +19,22 @@ var _ MappedNullable = &BulkWirelessLinkRequest{}
 
 // BulkWirelessLinkRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkWirelessLinkRequest struct {
-	Id                   int64                                         `json:"id"`
-	InterfaceA           BulkVirtualCircuitTerminationRequestInterface `json:"interface_a"`
-	InterfaceB           BulkVirtualCircuitTerminationRequestInterface `json:"interface_b"`
-	Ssid                 *string                                       `json:"ssid,omitempty"`
-	Status               *BulkCableRequestStatus                       `json:"status,omitempty"`
-	Tenant               NullableASNRangeRequestTenant                 `json:"tenant,omitempty"`
-	AuthType             *BulkWirelessLANRequestAuthType               `json:"auth_type,omitempty"`
-	AuthCipher           *BulkWirelessLANRequestAuthCipher             `json:"auth_cipher,omitempty"`
-	AuthPsk              *string                                       `json:"auth_psk,omitempty"`
-	Distance             NullableFloat64                               `json:"distance,omitempty"`
-	DistanceUnit         NullableBulkCircuitRequestDistanceUnit        `json:"distance_unit,omitempty"`
-	Description          *string                                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                  `json:"owner,omitempty"`
-	Comments             *string                                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                        `json:"custom_fields,omitempty"`
+	Id                   int64                                  `json:"id"`
+	InterfaceA           InterfaceRef                           `json:"interface_a"`
+	InterfaceB           InterfaceRef                           `json:"interface_b"`
+	Ssid                 *string                                `json:"ssid,omitempty"`
+	Status               *BulkCableRequestStatus                `json:"status,omitempty"`
+	Tenant               NullableTenantRef                      `json:"tenant,omitempty"`
+	AuthType             *BulkWirelessLANRequestAuthType        `json:"auth_type,omitempty"`
+	AuthCipher           *BulkWirelessLANRequestAuthCipher      `json:"auth_cipher,omitempty"`
+	AuthPsk              *string                                `json:"auth_psk,omitempty"`
+	Distance             NullableFloat64                        `json:"distance,omitempty"`
+	DistanceUnit         NullableBulkCircuitRequestDistanceUnit `json:"distance_unit,omitempty"`
+	Description          *string                                `json:"description,omitempty"`
+	Owner                NullableOwnerRef                       `json:"owner,omitempty"`
+	Comments             *string                                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest                     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}                 `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,7 +44,7 @@ type _BulkWirelessLinkRequest BulkWirelessLinkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkWirelessLinkRequest(id int64, interfaceA BulkVirtualCircuitTerminationRequestInterface, interfaceB BulkVirtualCircuitTerminationRequestInterface) *BulkWirelessLinkRequest {
+func NewBulkWirelessLinkRequest(id int64, interfaceA InterfaceRef, interfaceB InterfaceRef) *BulkWirelessLinkRequest {
 	this := BulkWirelessLinkRequest{}
 	this.Id = id
 	this.InterfaceA = interfaceA
@@ -85,9 +85,9 @@ func (o *BulkWirelessLinkRequest) SetId(v int64) {
 }
 
 // GetInterfaceA returns the InterfaceA field value
-func (o *BulkWirelessLinkRequest) GetInterfaceA() BulkVirtualCircuitTerminationRequestInterface {
+func (o *BulkWirelessLinkRequest) GetInterfaceA() InterfaceRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 
@@ -96,7 +96,7 @@ func (o *BulkWirelessLinkRequest) GetInterfaceA() BulkVirtualCircuitTerminationR
 
 // GetInterfaceAOk returns a tuple with the InterfaceA field value
 // and a boolean to check if the value has been set.
-func (o *BulkWirelessLinkRequest) GetInterfaceAOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *BulkWirelessLinkRequest) GetInterfaceAOk() (*InterfaceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,14 +104,14 @@ func (o *BulkWirelessLinkRequest) GetInterfaceAOk() (*BulkVirtualCircuitTerminat
 }
 
 // SetInterfaceA sets field value
-func (o *BulkWirelessLinkRequest) SetInterfaceA(v BulkVirtualCircuitTerminationRequestInterface) {
+func (o *BulkWirelessLinkRequest) SetInterfaceA(v InterfaceRef) {
 	o.InterfaceA = v
 }
 
 // GetInterfaceB returns the InterfaceB field value
-func (o *BulkWirelessLinkRequest) GetInterfaceB() BulkVirtualCircuitTerminationRequestInterface {
+func (o *BulkWirelessLinkRequest) GetInterfaceB() InterfaceRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 
@@ -120,7 +120,7 @@ func (o *BulkWirelessLinkRequest) GetInterfaceB() BulkVirtualCircuitTerminationR
 
 // GetInterfaceBOk returns a tuple with the InterfaceB field value
 // and a boolean to check if the value has been set.
-func (o *BulkWirelessLinkRequest) GetInterfaceBOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *BulkWirelessLinkRequest) GetInterfaceBOk() (*InterfaceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -128,7 +128,7 @@ func (o *BulkWirelessLinkRequest) GetInterfaceBOk() (*BulkVirtualCircuitTerminat
 }
 
 // SetInterfaceB sets field value
-func (o *BulkWirelessLinkRequest) SetInterfaceB(v BulkVirtualCircuitTerminationRequestInterface) {
+func (o *BulkWirelessLinkRequest) SetInterfaceB(v InterfaceRef) {
 	o.InterfaceB = v
 }
 
@@ -197,9 +197,9 @@ func (o *BulkWirelessLinkRequest) SetStatus(v BulkCableRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkWirelessLinkRequest) GetTenant() ASNRangeRequestTenant {
+func (o *BulkWirelessLinkRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -208,7 +208,7 @@ func (o *BulkWirelessLinkRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkWirelessLinkRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *BulkWirelessLinkRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -224,8 +224,8 @@ func (o *BulkWirelessLinkRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *BulkWirelessLinkRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *BulkWirelessLinkRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -454,9 +454,9 @@ func (o *BulkWirelessLinkRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkWirelessLinkRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkWirelessLinkRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -465,7 +465,7 @@ func (o *BulkWirelessLinkRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkWirelessLinkRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkWirelessLinkRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -481,8 +481,8 @@ func (o *BulkWirelessLinkRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkWirelessLinkRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkWirelessLinkRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

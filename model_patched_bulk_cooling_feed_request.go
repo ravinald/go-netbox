@@ -19,18 +19,18 @@ var _ MappedNullable = &PatchedBulkCoolingFeedRequest{}
 
 // PatchedBulkCoolingFeedRequest Base serializer class for models inheriting from PrimaryModel.
 type PatchedBulkCoolingFeedRequest struct {
-	Id            int64                                `json:"id"`
-	CoolingSource *BulkCoolingFeedRequestCoolingSource `json:"cooling_source,omitempty"`
-	Rack          NullableBulkCoolingFeedRequestRack   `json:"rack,omitempty"`
-	Name          *string                              `json:"name,omitempty"`
-	Status        *BulkCoolingFeedRequestStatus        `json:"status,omitempty"`
+	Id            int64                         `json:"id"`
+	CoolingSource *CoolingSourceRef             `json:"cooling_source,omitempty"`
+	Rack          NullableRackRef               `json:"rack,omitempty"`
+	Name          *string                       `json:"name,omitempty"`
+	Status        *BulkCoolingFeedRequestStatus `json:"status,omitempty"`
 	// Rated cooling capacity (kW)
 	CoolingCapacity      NullableFloat64                           `json:"cooling_capacity,omitempty"`
 	MaxFlow              NullableFloat64                           `json:"max_flow,omitempty"`
 	MaxFlowUnit          NullableBulkCoolingFeedRequestMaxFlowUnit `json:"max_flow_unit,omitempty"`
 	Description          *string                                   `json:"description,omitempty"`
-	Tenant               NullableASNRangeRequestTenant             `json:"tenant,omitempty"`
-	Owner                NullableASNRangeRequestOwner              `json:"owner,omitempty"`
+	Tenant               NullableTenantRef                         `json:"tenant,omitempty"`
+	Owner                NullableOwnerRef                          `json:"owner,omitempty"`
 	Comments             *string                                   `json:"comments,omitempty"`
 	Tags                 []NestedTagRequest                        `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}                    `json:"custom_fields,omitempty"`
@@ -82,9 +82,9 @@ func (o *PatchedBulkCoolingFeedRequest) SetId(v int64) {
 }
 
 // GetCoolingSource returns the CoolingSource field value if set, zero value otherwise.
-func (o *PatchedBulkCoolingFeedRequest) GetCoolingSource() BulkCoolingFeedRequestCoolingSource {
+func (o *PatchedBulkCoolingFeedRequest) GetCoolingSource() CoolingSourceRef {
 	if o == nil || IsNil(o.CoolingSource) {
-		var ret BulkCoolingFeedRequestCoolingSource
+		var ret CoolingSourceRef
 		return ret
 	}
 	return *o.CoolingSource
@@ -92,7 +92,7 @@ func (o *PatchedBulkCoolingFeedRequest) GetCoolingSource() BulkCoolingFeedReques
 
 // GetCoolingSourceOk returns a tuple with the CoolingSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkCoolingFeedRequest) GetCoolingSourceOk() (*BulkCoolingFeedRequestCoolingSource, bool) {
+func (o *PatchedBulkCoolingFeedRequest) GetCoolingSourceOk() (*CoolingSourceRef, bool) {
 	if o == nil || IsNil(o.CoolingSource) {
 		return nil, false
 	}
@@ -108,15 +108,15 @@ func (o *PatchedBulkCoolingFeedRequest) HasCoolingSource() bool {
 	return false
 }
 
-// SetCoolingSource gets a reference to the given BulkCoolingFeedRequestCoolingSource and assigns it to the CoolingSource field.
-func (o *PatchedBulkCoolingFeedRequest) SetCoolingSource(v BulkCoolingFeedRequestCoolingSource) {
+// SetCoolingSource gets a reference to the given CoolingSourceRef and assigns it to the CoolingSource field.
+func (o *PatchedBulkCoolingFeedRequest) SetCoolingSource(v CoolingSourceRef) {
 	o.CoolingSource = &v
 }
 
 // GetRack returns the Rack field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkCoolingFeedRequest) GetRack() BulkCoolingFeedRequestRack {
+func (o *PatchedBulkCoolingFeedRequest) GetRack() RackRef {
 	if o == nil || IsNil(o.Rack.Get()) {
-		var ret BulkCoolingFeedRequestRack
+		var ret RackRef
 		return ret
 	}
 	return *o.Rack.Get()
@@ -125,7 +125,7 @@ func (o *PatchedBulkCoolingFeedRequest) GetRack() BulkCoolingFeedRequestRack {
 // GetRackOk returns a tuple with the Rack field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkCoolingFeedRequest) GetRackOk() (*BulkCoolingFeedRequestRack, bool) {
+func (o *PatchedBulkCoolingFeedRequest) GetRackOk() (*RackRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -141,8 +141,8 @@ func (o *PatchedBulkCoolingFeedRequest) HasRack() bool {
 	return false
 }
 
-// SetRack gets a reference to the given NullableBulkCoolingFeedRequestRack and assigns it to the Rack field.
-func (o *PatchedBulkCoolingFeedRequest) SetRack(v BulkCoolingFeedRequestRack) {
+// SetRack gets a reference to the given NullableRackRef and assigns it to the Rack field.
+func (o *PatchedBulkCoolingFeedRequest) SetRack(v RackRef) {
 	o.Rack.Set(&v)
 }
 
@@ -382,9 +382,9 @@ func (o *PatchedBulkCoolingFeedRequest) SetDescription(v string) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkCoolingFeedRequest) GetTenant() ASNRangeRequestTenant {
+func (o *PatchedBulkCoolingFeedRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -393,7 +393,7 @@ func (o *PatchedBulkCoolingFeedRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkCoolingFeedRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *PatchedBulkCoolingFeedRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -409,8 +409,8 @@ func (o *PatchedBulkCoolingFeedRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *PatchedBulkCoolingFeedRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *PatchedBulkCoolingFeedRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -425,9 +425,9 @@ func (o *PatchedBulkCoolingFeedRequest) UnsetTenant() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkCoolingFeedRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkCoolingFeedRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -436,7 +436,7 @@ func (o *PatchedBulkCoolingFeedRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkCoolingFeedRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkCoolingFeedRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -452,8 +452,8 @@ func (o *PatchedBulkCoolingFeedRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkCoolingFeedRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkCoolingFeedRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -19,14 +19,14 @@ var _ MappedNullable = &BulkTunnelGroupRequest{}
 
 // BulkTunnelGroupRequest Base serializer class for models inheriting from OrganizationalModel.
 type BulkTunnelGroupRequest struct {
-	Id                   int64                        `json:"id"`
-	Name                 string                       `json:"name"`
-	Slug                 string                       `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Name                 string                 `json:"name"`
+	Slug                 string                 `json:"slug" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -157,9 +157,9 @@ func (o *BulkTunnelGroupRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkTunnelGroupRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkTunnelGroupRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -168,7 +168,7 @@ func (o *BulkTunnelGroupRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkTunnelGroupRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkTunnelGroupRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -184,8 +184,8 @@ func (o *BulkTunnelGroupRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkTunnelGroupRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkTunnelGroupRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

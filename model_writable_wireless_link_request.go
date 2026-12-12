@@ -19,21 +19,21 @@ var _ MappedNullable = &WritableWirelessLinkRequest{}
 
 // WritableWirelessLinkRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableWirelessLinkRequest struct {
-	InterfaceA           BulkVirtualCircuitTerminationRequestInterface `json:"interface_a"`
-	InterfaceB           BulkVirtualCircuitTerminationRequestInterface `json:"interface_b"`
-	Ssid                 *string                                       `json:"ssid,omitempty"`
-	Status               *BulkCableRequestStatus                       `json:"status,omitempty"`
-	Tenant               NullableASNRangeRequestTenant                 `json:"tenant,omitempty"`
-	AuthType             NullableAuthenticationType1                   `json:"auth_type,omitempty"`
-	AuthCipher           NullableAuthenticationCipher                  `json:"auth_cipher,omitempty"`
-	AuthPsk              *string                                       `json:"auth_psk,omitempty"`
-	Distance             NullableFloat64                               `json:"distance,omitempty"`
-	DistanceUnit         NullableBulkCircuitRequestDistanceUnit        `json:"distance_unit,omitempty"`
-	Description          *string                                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                  `json:"owner,omitempty"`
-	Comments             *string                                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                        `json:"custom_fields,omitempty"`
+	InterfaceA           InterfaceRef                           `json:"interface_a"`
+	InterfaceB           InterfaceRef                           `json:"interface_b"`
+	Ssid                 *string                                `json:"ssid,omitempty"`
+	Status               *BulkCableRequestStatus                `json:"status,omitempty"`
+	Tenant               NullableTenantRef                      `json:"tenant,omitempty"`
+	AuthType             NullableAuthenticationType1            `json:"auth_type,omitempty"`
+	AuthCipher           NullableAuthenticationCipher           `json:"auth_cipher,omitempty"`
+	AuthPsk              *string                                `json:"auth_psk,omitempty"`
+	Distance             NullableFloat64                        `json:"distance,omitempty"`
+	DistanceUnit         NullableBulkCircuitRequestDistanceUnit `json:"distance_unit,omitempty"`
+	Description          *string                                `json:"description,omitempty"`
+	Owner                NullableOwnerRef                       `json:"owner,omitempty"`
+	Comments             *string                                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest                     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}                 `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,7 +43,7 @@ type _WritableWirelessLinkRequest WritableWirelessLinkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableWirelessLinkRequest(interfaceA BulkVirtualCircuitTerminationRequestInterface, interfaceB BulkVirtualCircuitTerminationRequestInterface) *WritableWirelessLinkRequest {
+func NewWritableWirelessLinkRequest(interfaceA InterfaceRef, interfaceB InterfaceRef) *WritableWirelessLinkRequest {
 	this := WritableWirelessLinkRequest{}
 	this.InterfaceA = interfaceA
 	this.InterfaceB = interfaceB
@@ -59,9 +59,9 @@ func NewWritableWirelessLinkRequestWithDefaults() *WritableWirelessLinkRequest {
 }
 
 // GetInterfaceA returns the InterfaceA field value
-func (o *WritableWirelessLinkRequest) GetInterfaceA() BulkVirtualCircuitTerminationRequestInterface {
+func (o *WritableWirelessLinkRequest) GetInterfaceA() InterfaceRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 
@@ -70,7 +70,7 @@ func (o *WritableWirelessLinkRequest) GetInterfaceA() BulkVirtualCircuitTerminat
 
 // GetInterfaceAOk returns a tuple with the InterfaceA field value
 // and a boolean to check if the value has been set.
-func (o *WritableWirelessLinkRequest) GetInterfaceAOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *WritableWirelessLinkRequest) GetInterfaceAOk() (*InterfaceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,14 +78,14 @@ func (o *WritableWirelessLinkRequest) GetInterfaceAOk() (*BulkVirtualCircuitTerm
 }
 
 // SetInterfaceA sets field value
-func (o *WritableWirelessLinkRequest) SetInterfaceA(v BulkVirtualCircuitTerminationRequestInterface) {
+func (o *WritableWirelessLinkRequest) SetInterfaceA(v InterfaceRef) {
 	o.InterfaceA = v
 }
 
 // GetInterfaceB returns the InterfaceB field value
-func (o *WritableWirelessLinkRequest) GetInterfaceB() BulkVirtualCircuitTerminationRequestInterface {
+func (o *WritableWirelessLinkRequest) GetInterfaceB() InterfaceRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 
@@ -94,7 +94,7 @@ func (o *WritableWirelessLinkRequest) GetInterfaceB() BulkVirtualCircuitTerminat
 
 // GetInterfaceBOk returns a tuple with the InterfaceB field value
 // and a boolean to check if the value has been set.
-func (o *WritableWirelessLinkRequest) GetInterfaceBOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *WritableWirelessLinkRequest) GetInterfaceBOk() (*InterfaceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,7 +102,7 @@ func (o *WritableWirelessLinkRequest) GetInterfaceBOk() (*BulkVirtualCircuitTerm
 }
 
 // SetInterfaceB sets field value
-func (o *WritableWirelessLinkRequest) SetInterfaceB(v BulkVirtualCircuitTerminationRequestInterface) {
+func (o *WritableWirelessLinkRequest) SetInterfaceB(v InterfaceRef) {
 	o.InterfaceB = v
 }
 
@@ -171,9 +171,9 @@ func (o *WritableWirelessLinkRequest) SetStatus(v BulkCableRequestStatus) {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLinkRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableWirelessLinkRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -182,7 +182,7 @@ func (o *WritableWirelessLinkRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLinkRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableWirelessLinkRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -198,8 +198,8 @@ func (o *WritableWirelessLinkRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableWirelessLinkRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableWirelessLinkRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -450,9 +450,9 @@ func (o *WritableWirelessLinkRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableWirelessLinkRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableWirelessLinkRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -461,7 +461,7 @@ func (o *WritableWirelessLinkRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableWirelessLinkRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableWirelessLinkRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -477,8 +477,8 @@ func (o *WritableWirelessLinkRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableWirelessLinkRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableWirelessLinkRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -22,7 +22,7 @@ var _ MappedNullable = &PatchedBulkTokenRequest{}
 type PatchedBulkTokenRequest struct {
 	Id          int64                    `json:"id"`
 	Version     *BulkTokenRequestVersion `json:"version,omitempty"`
-	User        *BookmarkRequestUser     `json:"user,omitempty"`
+	User        *UserRef                 `json:"user,omitempty"`
 	Description *string                  `json:"description,omitempty"`
 	Expires     NullableTime             `json:"expires,omitempty"`
 	LastUsed    NullableTime             `json:"last_used,omitempty"`
@@ -112,9 +112,9 @@ func (o *PatchedBulkTokenRequest) SetVersion(v BulkTokenRequestVersion) {
 }
 
 // GetUser returns the User field value if set, zero value otherwise.
-func (o *PatchedBulkTokenRequest) GetUser() BookmarkRequestUser {
+func (o *PatchedBulkTokenRequest) GetUser() UserRef {
 	if o == nil || IsNil(o.User) {
-		var ret BookmarkRequestUser
+		var ret UserRef
 		return ret
 	}
 	return *o.User
@@ -122,7 +122,7 @@ func (o *PatchedBulkTokenRequest) GetUser() BookmarkRequestUser {
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkTokenRequest) GetUserOk() (*BookmarkRequestUser, bool) {
+func (o *PatchedBulkTokenRequest) GetUserOk() (*UserRef, bool) {
 	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
@@ -138,8 +138,8 @@ func (o *PatchedBulkTokenRequest) HasUser() bool {
 	return false
 }
 
-// SetUser gets a reference to the given BookmarkRequestUser and assigns it to the User field.
-func (o *PatchedBulkTokenRequest) SetUser(v BookmarkRequestUser) {
+// SetUser gets a reference to the given UserRef and assigns it to the User field.
+func (o *PatchedBulkTokenRequest) SetUser(v UserRef) {
 	o.User = &v
 }
 

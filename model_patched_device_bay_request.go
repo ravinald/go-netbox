@@ -19,16 +19,16 @@ var _ MappedNullable = &PatchedDeviceBayRequest{}
 
 // PatchedDeviceBayRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type PatchedDeviceBayRequest struct {
-	Device *BriefCoolingIntakeRequestDevice `json:"device,omitempty"`
-	Name   *string                          `json:"name,omitempty"`
+	Device *DeviceRef `json:"device,omitempty"`
+	Name   *string    `json:"name,omitempty"`
 	// Physical label
-	Label                *string                                     `json:"label,omitempty"`
-	Enabled              *bool                                       `json:"enabled,omitempty"`
-	Description          *string                                     `json:"description,omitempty"`
-	InstalledDevice      NullableBulkDeviceBayRequestInstalledDevice `json:"installed_device,omitempty"`
-	Owner                NullableASNRangeRequestOwner                `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest                          `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                      `json:"custom_fields,omitempty"`
+	Label                *string                `json:"label,omitempty"`
+	Enabled              *bool                  `json:"enabled,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	InstalledDevice      NullableDeviceRef      `json:"installed_device,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -52,9 +52,9 @@ func NewPatchedDeviceBayRequestWithDefaults() *PatchedDeviceBayRequest {
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
-func (o *PatchedDeviceBayRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *PatchedDeviceBayRequest) GetDevice() DeviceRef {
 	if o == nil || IsNil(o.Device) {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.Device
@@ -62,7 +62,7 @@ func (o *PatchedDeviceBayRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedDeviceBayRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *PatchedDeviceBayRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil || IsNil(o.Device) {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *PatchedDeviceBayRequest) HasDevice() bool {
 	return false
 }
 
-// SetDevice gets a reference to the given BriefCoolingIntakeRequestDevice and assigns it to the Device field.
-func (o *PatchedDeviceBayRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+// SetDevice gets a reference to the given DeviceRef and assigns it to the Device field.
+func (o *PatchedDeviceBayRequest) SetDevice(v DeviceRef) {
 	o.Device = &v
 }
 
@@ -212,9 +212,9 @@ func (o *PatchedDeviceBayRequest) SetDescription(v string) {
 }
 
 // GetInstalledDevice returns the InstalledDevice field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedDeviceBayRequest) GetInstalledDevice() BulkDeviceBayRequestInstalledDevice {
+func (o *PatchedDeviceBayRequest) GetInstalledDevice() DeviceRef {
 	if o == nil || IsNil(o.InstalledDevice.Get()) {
-		var ret BulkDeviceBayRequestInstalledDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.InstalledDevice.Get()
@@ -223,7 +223,7 @@ func (o *PatchedDeviceBayRequest) GetInstalledDevice() BulkDeviceBayRequestInsta
 // GetInstalledDeviceOk returns a tuple with the InstalledDevice field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedDeviceBayRequest) GetInstalledDeviceOk() (*BulkDeviceBayRequestInstalledDevice, bool) {
+func (o *PatchedDeviceBayRequest) GetInstalledDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -239,8 +239,8 @@ func (o *PatchedDeviceBayRequest) HasInstalledDevice() bool {
 	return false
 }
 
-// SetInstalledDevice gets a reference to the given NullableBulkDeviceBayRequestInstalledDevice and assigns it to the InstalledDevice field.
-func (o *PatchedDeviceBayRequest) SetInstalledDevice(v BulkDeviceBayRequestInstalledDevice) {
+// SetInstalledDevice gets a reference to the given NullableDeviceRef and assigns it to the InstalledDevice field.
+func (o *PatchedDeviceBayRequest) SetInstalledDevice(v DeviceRef) {
 	o.InstalledDevice.Set(&v)
 }
 
@@ -255,9 +255,9 @@ func (o *PatchedDeviceBayRequest) UnsetInstalledDevice() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedDeviceBayRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedDeviceBayRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -266,7 +266,7 @@ func (o *PatchedDeviceBayRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedDeviceBayRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedDeviceBayRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -282,8 +282,8 @@ func (o *PatchedDeviceBayRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedDeviceBayRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedDeviceBayRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

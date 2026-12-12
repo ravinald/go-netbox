@@ -19,17 +19,17 @@ var _ MappedNullable = &PatchedBulkPlatformRequest{}
 
 // PatchedBulkPlatformRequest Base serializer class for models inheriting from NestedGroupModel.
 type PatchedBulkPlatformRequest struct {
-	Id                   int64                                        `json:"id"`
-	Parent               NullableNestedPlatformRequest                `json:"parent,omitempty"`
-	Name                 *string                                      `json:"name,omitempty"`
-	Slug                 *string                                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Manufacturer         NullableBulkInventoryItemRequestManufacturer `json:"manufacturer,omitempty"`
-	ConfigTemplate       NullableBulkDeviceRequestConfigTemplate      `json:"config_template,omitempty"`
-	Description          *string                                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner                 `json:"owner,omitempty"`
-	Comments             *string                                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest                           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                       `json:"custom_fields,omitempty"`
+	Id                   int64                         `json:"id"`
+	Parent               NullableNestedPlatformRequest `json:"parent,omitempty"`
+	Name                 *string                       `json:"name,omitempty"`
+	Slug                 *string                       `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Manufacturer         NullableManufacturerRef       `json:"manufacturer,omitempty"`
+	ConfigTemplate       NullableConfigTemplateRef     `json:"config_template,omitempty"`
+	Description          *string                       `json:"description,omitempty"`
+	Owner                NullableOwnerRef              `json:"owner,omitempty"`
+	Comments             *string                       `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -185,9 +185,9 @@ func (o *PatchedBulkPlatformRequest) SetSlug(v string) {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPlatformRequest) GetManufacturer() BulkInventoryItemRequestManufacturer {
+func (o *PatchedBulkPlatformRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer.Get()) {
-		var ret BulkInventoryItemRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer.Get()
@@ -196,7 +196,7 @@ func (o *PatchedBulkPlatformRequest) GetManufacturer() BulkInventoryItemRequestM
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPlatformRequest) GetManufacturerOk() (*BulkInventoryItemRequestManufacturer, bool) {
+func (o *PatchedBulkPlatformRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -212,8 +212,8 @@ func (o *PatchedBulkPlatformRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given NullableBulkInventoryItemRequestManufacturer and assigns it to the Manufacturer field.
-func (o *PatchedBulkPlatformRequest) SetManufacturer(v BulkInventoryItemRequestManufacturer) {
+// SetManufacturer gets a reference to the given NullableManufacturerRef and assigns it to the Manufacturer field.
+func (o *PatchedBulkPlatformRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer.Set(&v)
 }
 
@@ -228,9 +228,9 @@ func (o *PatchedBulkPlatformRequest) UnsetManufacturer() {
 }
 
 // GetConfigTemplate returns the ConfigTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPlatformRequest) GetConfigTemplate() BulkDeviceRequestConfigTemplate {
+func (o *PatchedBulkPlatformRequest) GetConfigTemplate() ConfigTemplateRef {
 	if o == nil || IsNil(o.ConfigTemplate.Get()) {
-		var ret BulkDeviceRequestConfigTemplate
+		var ret ConfigTemplateRef
 		return ret
 	}
 	return *o.ConfigTemplate.Get()
@@ -239,7 +239,7 @@ func (o *PatchedBulkPlatformRequest) GetConfigTemplate() BulkDeviceRequestConfig
 // GetConfigTemplateOk returns a tuple with the ConfigTemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPlatformRequest) GetConfigTemplateOk() (*BulkDeviceRequestConfigTemplate, bool) {
+func (o *PatchedBulkPlatformRequest) GetConfigTemplateOk() (*ConfigTemplateRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -255,8 +255,8 @@ func (o *PatchedBulkPlatformRequest) HasConfigTemplate() bool {
 	return false
 }
 
-// SetConfigTemplate gets a reference to the given NullableBulkDeviceRequestConfigTemplate and assigns it to the ConfigTemplate field.
-func (o *PatchedBulkPlatformRequest) SetConfigTemplate(v BulkDeviceRequestConfigTemplate) {
+// SetConfigTemplate gets a reference to the given NullableConfigTemplateRef and assigns it to the ConfigTemplate field.
+func (o *PatchedBulkPlatformRequest) SetConfigTemplate(v ConfigTemplateRef) {
 	o.ConfigTemplate.Set(&v)
 }
 
@@ -303,9 +303,9 @@ func (o *PatchedBulkPlatformRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkPlatformRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkPlatformRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -314,7 +314,7 @@ func (o *PatchedBulkPlatformRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkPlatformRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkPlatformRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -330,8 +330,8 @@ func (o *PatchedBulkPlatformRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkPlatformRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkPlatformRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

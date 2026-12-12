@@ -20,16 +20,16 @@ var _ MappedNullable = &ASNRequest{}
 // ASNRequest Base serializer class for models inheriting from PrimaryModel.
 type ASNRequest struct {
 	// 16- or 32-bit autonomous system number
-	Asn                  int64                         `json:"asn"`
-	Rir                  NullableASNRequestRir         `json:"rir,omitempty"`
-	Role                 NullableASNRequestRole        `json:"role,omitempty"`
-	Tenant               NullableASNRangeRequestTenant `json:"tenant,omitempty"`
-	Description          *string                       `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner  `json:"owner,omitempty"`
-	Comments             *string                       `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest            `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}        `json:"custom_fields,omitempty"`
-	Sites                []int64                       `json:"sites,omitempty"`
+	Asn                  int64                  `json:"asn"`
+	Rir                  NullableRIRRef         `json:"rir,omitempty"`
+	Role                 NullableRoleRef        `json:"role,omitempty"`
+	Tenant               NullableTenantRef      `json:"tenant,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
+	Sites                []int64                `json:"sites,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -78,9 +78,9 @@ func (o *ASNRequest) SetAsn(v int64) {
 }
 
 // GetRir returns the Rir field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ASNRequest) GetRir() ASNRequestRir {
+func (o *ASNRequest) GetRir() RIRRef {
 	if o == nil || IsNil(o.Rir.Get()) {
-		var ret ASNRequestRir
+		var ret RIRRef
 		return ret
 	}
 	return *o.Rir.Get()
@@ -89,7 +89,7 @@ func (o *ASNRequest) GetRir() ASNRequestRir {
 // GetRirOk returns a tuple with the Rir field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ASNRequest) GetRirOk() (*ASNRequestRir, bool) {
+func (o *ASNRequest) GetRirOk() (*RIRRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -105,8 +105,8 @@ func (o *ASNRequest) HasRir() bool {
 	return false
 }
 
-// SetRir gets a reference to the given NullableASNRequestRir and assigns it to the Rir field.
-func (o *ASNRequest) SetRir(v ASNRequestRir) {
+// SetRir gets a reference to the given NullableRIRRef and assigns it to the Rir field.
+func (o *ASNRequest) SetRir(v RIRRef) {
 	o.Rir.Set(&v)
 }
 
@@ -121,9 +121,9 @@ func (o *ASNRequest) UnsetRir() {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ASNRequest) GetRole() ASNRequestRole {
+func (o *ASNRequest) GetRole() RoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret ASNRequestRole
+		var ret RoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -132,7 +132,7 @@ func (o *ASNRequest) GetRole() ASNRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ASNRequest) GetRoleOk() (*ASNRequestRole, bool) {
+func (o *ASNRequest) GetRoleOk() (*RoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,8 +148,8 @@ func (o *ASNRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableASNRequestRole and assigns it to the Role field.
-func (o *ASNRequest) SetRole(v ASNRequestRole) {
+// SetRole gets a reference to the given NullableRoleRef and assigns it to the Role field.
+func (o *ASNRequest) SetRole(v RoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -164,9 +164,9 @@ func (o *ASNRequest) UnsetRole() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ASNRequest) GetTenant() ASNRangeRequestTenant {
+func (o *ASNRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -175,7 +175,7 @@ func (o *ASNRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ASNRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *ASNRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -191,8 +191,8 @@ func (o *ASNRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *ASNRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *ASNRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -239,9 +239,9 @@ func (o *ASNRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ASNRequest) GetOwner() ASNRangeRequestOwner {
+func (o *ASNRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -250,7 +250,7 @@ func (o *ASNRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ASNRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *ASNRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -266,8 +266,8 @@ func (o *ASNRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *ASNRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *ASNRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

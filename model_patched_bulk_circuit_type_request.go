@@ -19,15 +19,15 @@ var _ MappedNullable = &PatchedBulkCircuitTypeRequest{}
 
 // PatchedBulkCircuitTypeRequest Base serializer class for models inheriting from OrganizationalModel.
 type PatchedBulkCircuitTypeRequest struct {
-	Id                   int64                        `json:"id"`
-	Name                 *string                      `json:"name,omitempty"`
-	Slug                 *string                      `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
-	Color                *BriefModuleBayTypeColor     `json:"color,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Id                   int64                  `json:"id"`
+	Name                 *string                `json:"name,omitempty"`
+	Slug                 *string                `json:"slug,omitempty" validate:"regexp=^[-a-zA-Z0-9_]+$"`
+	Color                *string                `json:"color,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -140,9 +140,9 @@ func (o *PatchedBulkCircuitTypeRequest) SetSlug(v string) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *PatchedBulkCircuitTypeRequest) GetColor() BriefModuleBayTypeColor {
+func (o *PatchedBulkCircuitTypeRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -150,7 +150,7 @@ func (o *PatchedBulkCircuitTypeRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedBulkCircuitTypeRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *PatchedBulkCircuitTypeRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -166,8 +166,8 @@ func (o *PatchedBulkCircuitTypeRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *PatchedBulkCircuitTypeRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *PatchedBulkCircuitTypeRequest) SetColor(v string) {
 	o.Color = &v
 }
 
@@ -204,9 +204,9 @@ func (o *PatchedBulkCircuitTypeRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedBulkCircuitTypeRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedBulkCircuitTypeRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -215,7 +215,7 @@ func (o *PatchedBulkCircuitTypeRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedBulkCircuitTypeRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedBulkCircuitTypeRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -231,8 +231,8 @@ func (o *PatchedBulkCircuitTypeRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedBulkCircuitTypeRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedBulkCircuitTypeRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

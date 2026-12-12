@@ -19,18 +19,18 @@ var _ MappedNullable = &WritableRackRequest{}
 
 // WritableRackRequest Base serializer class for models inheriting from PrimaryModel.
 type WritableRackRequest struct {
-	Name       string                                   `json:"name"`
-	FacilityId NullableString                           `json:"facility_id,omitempty"`
-	Site       BulkCoolingSourceRequestSite             `json:"site"`
-	Location   NullableBulkCoolingSourceRequestLocation `json:"location,omitempty"`
-	Group      NullableBulkRackRequestGroup             `json:"group,omitempty"`
-	Tenant     NullableASNRangeRequestTenant            `json:"tenant,omitempty"`
-	Status     *BulkRackRequestStatus                   `json:"status,omitempty"`
-	Role       NullableBulkRackRequestRole              `json:"role,omitempty"`
-	Serial     *string                                  `json:"serial,omitempty"`
+	Name       string                 `json:"name"`
+	FacilityId NullableString         `json:"facility_id,omitempty"`
+	Site       SiteRef                `json:"site"`
+	Location   NullableLocationRef    `json:"location,omitempty"`
+	Group      NullableRackGroupRef   `json:"group,omitempty"`
+	Tenant     NullableTenantRef      `json:"tenant,omitempty"`
+	Status     *BulkRackRequestStatus `json:"status,omitempty"`
+	Role       NullableRackRoleRef    `json:"role,omitempty"`
+	Serial     *string                `json:"serial,omitempty"`
 	// A unique tag used to identify this rack
 	AssetTag   NullableString                    `json:"asset_tag,omitempty"`
-	RackType   NullableBulkRackRequestRackType   `json:"rack_type,omitempty"`
+	RackType   NullableRackTypeRef               `json:"rack_type,omitempty"`
 	FormFactor NullableBulkRackRequestFormFactor `json:"form_factor,omitempty"`
 	Width      *PatchedWritableRackRequestWidth  `json:"width,omitempty"`
 	// Height in rack units
@@ -55,12 +55,12 @@ type WritableRackRequest struct {
 	Airflow           NullablePatchedWritableRackRequestAirflow `json:"airflow,omitempty"`
 	CoolingCapability NullableBulkRackRequestCoolingCapability  `json:"cooling_capability,omitempty"`
 	// Cooling capacity (kW)
-	CoolingCapacity      NullableFloat64              `json:"cooling_capacity,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	CoolingCapacity      NullableFloat64        `json:"cooling_capacity,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ type _WritableRackRequest WritableRackRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableRackRequest(name string, site BulkCoolingSourceRequestSite) *WritableRackRequest {
+func NewWritableRackRequest(name string, site SiteRef) *WritableRackRequest {
 	this := WritableRackRequest{}
 	this.Name = name
 	this.Site = site
@@ -153,9 +153,9 @@ func (o *WritableRackRequest) UnsetFacilityId() {
 }
 
 // GetSite returns the Site field value
-func (o *WritableRackRequest) GetSite() BulkCoolingSourceRequestSite {
+func (o *WritableRackRequest) GetSite() SiteRef {
 	if o == nil {
-		var ret BulkCoolingSourceRequestSite
+		var ret SiteRef
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *WritableRackRequest) GetSite() BulkCoolingSourceRequestSite {
 
 // GetSiteOk returns a tuple with the Site field value
 // and a boolean to check if the value has been set.
-func (o *WritableRackRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) {
+func (o *WritableRackRequest) GetSiteOk() (*SiteRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,14 +172,14 @@ func (o *WritableRackRequest) GetSiteOk() (*BulkCoolingSourceRequestSite, bool) 
 }
 
 // SetSite sets field value
-func (o *WritableRackRequest) SetSite(v BulkCoolingSourceRequestSite) {
+func (o *WritableRackRequest) SetSite(v SiteRef) {
 	o.Site = v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetLocation() BulkCoolingSourceRequestLocation {
+func (o *WritableRackRequest) GetLocation() LocationRef {
 	if o == nil || IsNil(o.Location.Get()) {
-		var ret BulkCoolingSourceRequestLocation
+		var ret LocationRef
 		return ret
 	}
 	return *o.Location.Get()
@@ -188,7 +188,7 @@ func (o *WritableRackRequest) GetLocation() BulkCoolingSourceRequestLocation {
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetLocationOk() (*BulkCoolingSourceRequestLocation, bool) {
+func (o *WritableRackRequest) GetLocationOk() (*LocationRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -204,8 +204,8 @@ func (o *WritableRackRequest) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given NullableBulkCoolingSourceRequestLocation and assigns it to the Location field.
-func (o *WritableRackRequest) SetLocation(v BulkCoolingSourceRequestLocation) {
+// SetLocation gets a reference to the given NullableLocationRef and assigns it to the Location field.
+func (o *WritableRackRequest) SetLocation(v LocationRef) {
 	o.Location.Set(&v)
 }
 
@@ -220,9 +220,9 @@ func (o *WritableRackRequest) UnsetLocation() {
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetGroup() BulkRackRequestGroup {
+func (o *WritableRackRequest) GetGroup() RackGroupRef {
 	if o == nil || IsNil(o.Group.Get()) {
-		var ret BulkRackRequestGroup
+		var ret RackGroupRef
 		return ret
 	}
 	return *o.Group.Get()
@@ -231,7 +231,7 @@ func (o *WritableRackRequest) GetGroup() BulkRackRequestGroup {
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetGroupOk() (*BulkRackRequestGroup, bool) {
+func (o *WritableRackRequest) GetGroupOk() (*RackGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -247,8 +247,8 @@ func (o *WritableRackRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given NullableBulkRackRequestGroup and assigns it to the Group field.
-func (o *WritableRackRequest) SetGroup(v BulkRackRequestGroup) {
+// SetGroup gets a reference to the given NullableRackGroupRef and assigns it to the Group field.
+func (o *WritableRackRequest) SetGroup(v RackGroupRef) {
 	o.Group.Set(&v)
 }
 
@@ -263,9 +263,9 @@ func (o *WritableRackRequest) UnsetGroup() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetTenant() ASNRangeRequestTenant {
+func (o *WritableRackRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -274,7 +274,7 @@ func (o *WritableRackRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *WritableRackRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -290,8 +290,8 @@ func (o *WritableRackRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *WritableRackRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *WritableRackRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -338,9 +338,9 @@ func (o *WritableRackRequest) SetStatus(v BulkRackRequestStatus) {
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetRole() BulkRackRequestRole {
+func (o *WritableRackRequest) GetRole() RackRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkRackRequestRole
+		var ret RackRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -349,7 +349,7 @@ func (o *WritableRackRequest) GetRole() BulkRackRequestRole {
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetRoleOk() (*BulkRackRequestRole, bool) {
+func (o *WritableRackRequest) GetRoleOk() (*RackRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -365,8 +365,8 @@ func (o *WritableRackRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkRackRequestRole and assigns it to the Role field.
-func (o *WritableRackRequest) SetRole(v BulkRackRequestRole) {
+// SetRole gets a reference to the given NullableRackRoleRef and assigns it to the Role field.
+func (o *WritableRackRequest) SetRole(v RackRoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -456,9 +456,9 @@ func (o *WritableRackRequest) UnsetAssetTag() {
 }
 
 // GetRackType returns the RackType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetRackType() BulkRackRequestRackType {
+func (o *WritableRackRequest) GetRackType() RackTypeRef {
 	if o == nil || IsNil(o.RackType.Get()) {
-		var ret BulkRackRequestRackType
+		var ret RackTypeRef
 		return ret
 	}
 	return *o.RackType.Get()
@@ -467,7 +467,7 @@ func (o *WritableRackRequest) GetRackType() BulkRackRequestRackType {
 // GetRackTypeOk returns a tuple with the RackType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetRackTypeOk() (*BulkRackRequestRackType, bool) {
+func (o *WritableRackRequest) GetRackTypeOk() (*RackTypeRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -483,8 +483,8 @@ func (o *WritableRackRequest) HasRackType() bool {
 	return false
 }
 
-// SetRackType gets a reference to the given NullableBulkRackRequestRackType and assigns it to the RackType field.
-func (o *WritableRackRequest) SetRackType(v BulkRackRequestRackType) {
+// SetRackType gets a reference to the given NullableRackTypeRef and assigns it to the RackType field.
+func (o *WritableRackRequest) SetRackType(v RackTypeRef) {
 	o.RackType.Set(&v)
 }
 
@@ -1175,9 +1175,9 @@ func (o *WritableRackRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableRackRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableRackRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -1186,7 +1186,7 @@ func (o *WritableRackRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableRackRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableRackRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1202,8 +1202,8 @@ func (o *WritableRackRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableRackRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableRackRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

@@ -19,14 +19,14 @@ var _ MappedNullable = &ProviderNetworkRequest{}
 
 // ProviderNetworkRequest Base serializer class for models inheriting from PrimaryModel.
 type ProviderNetworkRequest struct {
-	Provider             BriefCircuitRequestProvider  `json:"provider"`
-	Name                 string                       `json:"name"`
-	ServiceId            *string                      `json:"service_id,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Comments             *string                      `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Provider             ProviderRef            `json:"provider"`
+	Name                 string                 `json:"name"`
+	ServiceId            *string                `json:"service_id,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _ProviderNetworkRequest ProviderNetworkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProviderNetworkRequest(provider BriefCircuitRequestProvider, name string) *ProviderNetworkRequest {
+func NewProviderNetworkRequest(provider ProviderRef, name string) *ProviderNetworkRequest {
 	this := ProviderNetworkRequest{}
 	this.Provider = provider
 	this.Name = name
@@ -52,9 +52,9 @@ func NewProviderNetworkRequestWithDefaults() *ProviderNetworkRequest {
 }
 
 // GetProvider returns the Provider field value
-func (o *ProviderNetworkRequest) GetProvider() BriefCircuitRequestProvider {
+func (o *ProviderNetworkRequest) GetProvider() ProviderRef {
 	if o == nil {
-		var ret BriefCircuitRequestProvider
+		var ret ProviderRef
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *ProviderNetworkRequest) GetProvider() BriefCircuitRequestProvider {
 
 // GetProviderOk returns a tuple with the Provider field value
 // and a boolean to check if the value has been set.
-func (o *ProviderNetworkRequest) GetProviderOk() (*BriefCircuitRequestProvider, bool) {
+func (o *ProviderNetworkRequest) GetProviderOk() (*ProviderRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,7 +71,7 @@ func (o *ProviderNetworkRequest) GetProviderOk() (*BriefCircuitRequestProvider, 
 }
 
 // SetProvider sets field value
-func (o *ProviderNetworkRequest) SetProvider(v BriefCircuitRequestProvider) {
+func (o *ProviderNetworkRequest) SetProvider(v ProviderRef) {
 	o.Provider = v
 }
 
@@ -164,9 +164,9 @@ func (o *ProviderNetworkRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderNetworkRequest) GetOwner() ASNRangeRequestOwner {
+func (o *ProviderNetworkRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -175,7 +175,7 @@ func (o *ProviderNetworkRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderNetworkRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *ProviderNetworkRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -191,8 +191,8 @@ func (o *ProviderNetworkRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *ProviderNetworkRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *ProviderNetworkRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

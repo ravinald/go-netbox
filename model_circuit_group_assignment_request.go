@@ -19,7 +19,7 @@ var _ MappedNullable = &CircuitGroupAssignmentRequest{}
 
 // CircuitGroupAssignmentRequest Base serializer for group assignments under CircuitSerializer.
 type CircuitGroupAssignmentRequest struct {
-	Group                BriefCircuitGroupAssignmentSerializerRequestGroup   `json:"group"`
+	Group                CircuitGroupRef                                     `json:"group"`
 	MemberType           string                                              `json:"member_type"`
 	MemberId             int64                                               `json:"member_id"`
 	Priority             *BriefCircuitGroupAssignmentSerializerPriorityValue `json:"priority,omitempty"`
@@ -34,7 +34,7 @@ type _CircuitGroupAssignmentRequest CircuitGroupAssignmentRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCircuitGroupAssignmentRequest(group BriefCircuitGroupAssignmentSerializerRequestGroup, memberType string, memberId int64) *CircuitGroupAssignmentRequest {
+func NewCircuitGroupAssignmentRequest(group CircuitGroupRef, memberType string, memberId int64) *CircuitGroupAssignmentRequest {
 	this := CircuitGroupAssignmentRequest{}
 	this.Group = group
 	this.MemberType = memberType
@@ -51,9 +51,9 @@ func NewCircuitGroupAssignmentRequestWithDefaults() *CircuitGroupAssignmentReque
 }
 
 // GetGroup returns the Group field value
-func (o *CircuitGroupAssignmentRequest) GetGroup() BriefCircuitGroupAssignmentSerializerRequestGroup {
+func (o *CircuitGroupAssignmentRequest) GetGroup() CircuitGroupRef {
 	if o == nil {
-		var ret BriefCircuitGroupAssignmentSerializerRequestGroup
+		var ret CircuitGroupRef
 		return ret
 	}
 
@@ -62,7 +62,7 @@ func (o *CircuitGroupAssignmentRequest) GetGroup() BriefCircuitGroupAssignmentSe
 
 // GetGroupOk returns a tuple with the Group field value
 // and a boolean to check if the value has been set.
-func (o *CircuitGroupAssignmentRequest) GetGroupOk() (*BriefCircuitGroupAssignmentSerializerRequestGroup, bool) {
+func (o *CircuitGroupAssignmentRequest) GetGroupOk() (*CircuitGroupRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,7 +70,7 @@ func (o *CircuitGroupAssignmentRequest) GetGroupOk() (*BriefCircuitGroupAssignme
 }
 
 // SetGroup sets field value
-func (o *CircuitGroupAssignmentRequest) SetGroup(v BriefCircuitGroupAssignmentSerializerRequestGroup) {
+func (o *CircuitGroupAssignmentRequest) SetGroup(v CircuitGroupRef) {
 	o.Group = v
 }
 

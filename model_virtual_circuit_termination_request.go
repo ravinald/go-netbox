@@ -19,12 +19,12 @@ var _ MappedNullable = &VirtualCircuitTerminationRequest{}
 
 // VirtualCircuitTerminationRequest Adds support for custom fields and tags.
 type VirtualCircuitTerminationRequest struct {
-	VirtualCircuit       BulkVirtualCircuitTerminationRequestVirtualCircuit `json:"virtual_circuit"`
-	Role                 *BulkTunnelTerminationRequestRole                  `json:"role,omitempty"`
-	Interface            BulkVirtualCircuitTerminationRequestInterface      `json:"interface"`
-	Description          *string                                            `json:"description,omitempty"`
-	Tags                 []NestedTagRequest                                 `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}                             `json:"custom_fields,omitempty"`
+	VirtualCircuit       VirtualCircuitRef                 `json:"virtual_circuit"`
+	Role                 *BulkTunnelTerminationRequestRole `json:"role,omitempty"`
+	Interface            InterfaceRef                      `json:"interface"`
+	Description          *string                           `json:"description,omitempty"`
+	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,7 +34,7 @@ type _VirtualCircuitTerminationRequest VirtualCircuitTerminationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVirtualCircuitTerminationRequest(virtualCircuit BulkVirtualCircuitTerminationRequestVirtualCircuit, interface_ BulkVirtualCircuitTerminationRequestInterface) *VirtualCircuitTerminationRequest {
+func NewVirtualCircuitTerminationRequest(virtualCircuit VirtualCircuitRef, interface_ InterfaceRef) *VirtualCircuitTerminationRequest {
 	this := VirtualCircuitTerminationRequest{}
 	this.VirtualCircuit = virtualCircuit
 	this.Interface = interface_
@@ -50,9 +50,9 @@ func NewVirtualCircuitTerminationRequestWithDefaults() *VirtualCircuitTerminatio
 }
 
 // GetVirtualCircuit returns the VirtualCircuit field value
-func (o *VirtualCircuitTerminationRequest) GetVirtualCircuit() BulkVirtualCircuitTerminationRequestVirtualCircuit {
+func (o *VirtualCircuitTerminationRequest) GetVirtualCircuit() VirtualCircuitRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestVirtualCircuit
+		var ret VirtualCircuitRef
 		return ret
 	}
 
@@ -61,7 +61,7 @@ func (o *VirtualCircuitTerminationRequest) GetVirtualCircuit() BulkVirtualCircui
 
 // GetVirtualCircuitOk returns a tuple with the VirtualCircuit field value
 // and a boolean to check if the value has been set.
-func (o *VirtualCircuitTerminationRequest) GetVirtualCircuitOk() (*BulkVirtualCircuitTerminationRequestVirtualCircuit, bool) {
+func (o *VirtualCircuitTerminationRequest) GetVirtualCircuitOk() (*VirtualCircuitRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,7 +69,7 @@ func (o *VirtualCircuitTerminationRequest) GetVirtualCircuitOk() (*BulkVirtualCi
 }
 
 // SetVirtualCircuit sets field value
-func (o *VirtualCircuitTerminationRequest) SetVirtualCircuit(v BulkVirtualCircuitTerminationRequestVirtualCircuit) {
+func (o *VirtualCircuitTerminationRequest) SetVirtualCircuit(v VirtualCircuitRef) {
 	o.VirtualCircuit = v
 }
 
@@ -106,9 +106,9 @@ func (o *VirtualCircuitTerminationRequest) SetRole(v BulkTunnelTerminationReques
 }
 
 // GetInterface returns the Interface field value
-func (o *VirtualCircuitTerminationRequest) GetInterface() BulkVirtualCircuitTerminationRequestInterface {
+func (o *VirtualCircuitTerminationRequest) GetInterface() InterfaceRef {
 	if o == nil {
-		var ret BulkVirtualCircuitTerminationRequestInterface
+		var ret InterfaceRef
 		return ret
 	}
 
@@ -117,7 +117,7 @@ func (o *VirtualCircuitTerminationRequest) GetInterface() BulkVirtualCircuitTerm
 
 // GetInterfaceOk returns a tuple with the Interface field value
 // and a boolean to check if the value has been set.
-func (o *VirtualCircuitTerminationRequest) GetInterfaceOk() (*BulkVirtualCircuitTerminationRequestInterface, bool) {
+func (o *VirtualCircuitTerminationRequest) GetInterfaceOk() (*InterfaceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,7 +125,7 @@ func (o *VirtualCircuitTerminationRequest) GetInterfaceOk() (*BulkVirtualCircuit
 }
 
 // SetInterface sets field value
-func (o *VirtualCircuitTerminationRequest) SetInterface(v BulkVirtualCircuitTerminationRequestInterface) {
+func (o *VirtualCircuitTerminationRequest) SetInterface(v InterfaceRef) {
 	o.Interface = v
 }
 

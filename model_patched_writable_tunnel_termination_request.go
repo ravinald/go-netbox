@@ -19,13 +19,13 @@ var _ MappedNullable = &PatchedWritableTunnelTerminationRequest{}
 
 // PatchedWritableTunnelTerminationRequest Adds support for custom fields and tags.
 type PatchedWritableTunnelTerminationRequest struct {
-	Tunnel               *BulkTunnelTerminationRequestTunnel `json:"tunnel,omitempty"`
-	Role                 *BulkTunnelTerminationRequestRole   `json:"role,omitempty"`
-	TerminationType      *string                             `json:"termination_type,omitempty"`
-	TerminationId        NullableInt64                       `json:"termination_id,omitempty"`
-	OutsideIp            NullableBulkDeviceRequestPrimaryIp4 `json:"outside_ip,omitempty"`
-	Tags                 []NestedTagRequest                  `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}              `json:"custom_fields,omitempty"`
+	Tunnel               *TunnelRef                        `json:"tunnel,omitempty"`
+	Role                 *BulkTunnelTerminationRequestRole `json:"role,omitempty"`
+	TerminationType      *string                           `json:"termination_type,omitempty"`
+	TerminationId        NullableInt64                     `json:"termination_id,omitempty"`
+	OutsideIp            NullableIPAddressRef              `json:"outside_ip,omitempty"`
+	Tags                 []NestedTagRequest                `json:"tags,omitempty"`
+	CustomFields         map[string]interface{}            `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,9 +49,9 @@ func NewPatchedWritableTunnelTerminationRequestWithDefaults() *PatchedWritableTu
 }
 
 // GetTunnel returns the Tunnel field value if set, zero value otherwise.
-func (o *PatchedWritableTunnelTerminationRequest) GetTunnel() BulkTunnelTerminationRequestTunnel {
+func (o *PatchedWritableTunnelTerminationRequest) GetTunnel() TunnelRef {
 	if o == nil || IsNil(o.Tunnel) {
-		var ret BulkTunnelTerminationRequestTunnel
+		var ret TunnelRef
 		return ret
 	}
 	return *o.Tunnel
@@ -59,7 +59,7 @@ func (o *PatchedWritableTunnelTerminationRequest) GetTunnel() BulkTunnelTerminat
 
 // GetTunnelOk returns a tuple with the Tunnel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableTunnelTerminationRequest) GetTunnelOk() (*BulkTunnelTerminationRequestTunnel, bool) {
+func (o *PatchedWritableTunnelTerminationRequest) GetTunnelOk() (*TunnelRef, bool) {
 	if o == nil || IsNil(o.Tunnel) {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *PatchedWritableTunnelTerminationRequest) HasTunnel() bool {
 	return false
 }
 
-// SetTunnel gets a reference to the given BulkTunnelTerminationRequestTunnel and assigns it to the Tunnel field.
-func (o *PatchedWritableTunnelTerminationRequest) SetTunnel(v BulkTunnelTerminationRequestTunnel) {
+// SetTunnel gets a reference to the given TunnelRef and assigns it to the Tunnel field.
+func (o *PatchedWritableTunnelTerminationRequest) SetTunnel(v TunnelRef) {
 	o.Tunnel = &v
 }
 
@@ -188,9 +188,9 @@ func (o *PatchedWritableTunnelTerminationRequest) UnsetTerminationId() {
 }
 
 // GetOutsideIp returns the OutsideIp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableTunnelTerminationRequest) GetOutsideIp() BulkDeviceRequestPrimaryIp4 {
+func (o *PatchedWritableTunnelTerminationRequest) GetOutsideIp() IPAddressRef {
 	if o == nil || IsNil(o.OutsideIp.Get()) {
-		var ret BulkDeviceRequestPrimaryIp4
+		var ret IPAddressRef
 		return ret
 	}
 	return *o.OutsideIp.Get()
@@ -199,7 +199,7 @@ func (o *PatchedWritableTunnelTerminationRequest) GetOutsideIp() BulkDeviceReque
 // GetOutsideIpOk returns a tuple with the OutsideIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableTunnelTerminationRequest) GetOutsideIpOk() (*BulkDeviceRequestPrimaryIp4, bool) {
+func (o *PatchedWritableTunnelTerminationRequest) GetOutsideIpOk() (*IPAddressRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -215,8 +215,8 @@ func (o *PatchedWritableTunnelTerminationRequest) HasOutsideIp() bool {
 	return false
 }
 
-// SetOutsideIp gets a reference to the given NullableBulkDeviceRequestPrimaryIp4 and assigns it to the OutsideIp field.
-func (o *PatchedWritableTunnelTerminationRequest) SetOutsideIp(v BulkDeviceRequestPrimaryIp4) {
+// SetOutsideIp gets a reference to the given NullableIPAddressRef and assigns it to the OutsideIp field.
+func (o *PatchedWritableTunnelTerminationRequest) SetOutsideIp(v IPAddressRef) {
 	o.OutsideIp.Set(&v)
 }
 

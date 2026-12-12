@@ -19,20 +19,20 @@ var _ MappedNullable = &BulkConsolePortRequest{}
 
 // BulkConsolePortRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type BulkConsolePortRequest struct {
-	Id     int64                                `json:"id"`
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Id     int64             `json:"id"`
+	Device DeviceRef         `json:"device"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
 	Label       *string                             `json:"label,omitempty"`
 	Type        *BulkConsolePortRequestType         `json:"type,omitempty"`
 	Speed       NullableBulkConsolePortRequestSpeed `json:"speed,omitempty"`
 	Description *string                             `json:"description,omitempty"`
 	// Treat as if a cable is connected
-	MarkConnected        *bool                        `json:"mark_connected,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	MarkConnected        *bool                  `json:"mark_connected,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,7 +42,7 @@ type _BulkConsolePortRequest BulkConsolePortRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkConsolePortRequest(id int64, device BriefCoolingIntakeRequestDevice, name string) *BulkConsolePortRequest {
+func NewBulkConsolePortRequest(id int64, device DeviceRef, name string) *BulkConsolePortRequest {
 	this := BulkConsolePortRequest{}
 	this.Id = id
 	this.Device = device
@@ -83,9 +83,9 @@ func (o *BulkConsolePortRequest) SetId(v int64) {
 }
 
 // GetDevice returns the Device field value
-func (o *BulkConsolePortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *BulkConsolePortRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -94,7 +94,7 @@ func (o *BulkConsolePortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *BulkConsolePortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *BulkConsolePortRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -102,14 +102,14 @@ func (o *BulkConsolePortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice
 }
 
 // SetDevice sets field value
-func (o *BulkConsolePortRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *BulkConsolePortRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkConsolePortRequest) GetModule() BulkConsolePortRequestModule {
+func (o *BulkConsolePortRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -118,7 +118,7 @@ func (o *BulkConsolePortRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkConsolePortRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *BulkConsolePortRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +134,8 @@ func (o *BulkConsolePortRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *BulkConsolePortRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *BulkConsolePortRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -345,9 +345,9 @@ func (o *BulkConsolePortRequest) SetMarkConnected(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkConsolePortRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkConsolePortRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -356,7 +356,7 @@ func (o *BulkConsolePortRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkConsolePortRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkConsolePortRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -372,8 +372,8 @@ func (o *BulkConsolePortRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkConsolePortRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkConsolePortRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

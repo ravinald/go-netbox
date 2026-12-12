@@ -19,27 +19,27 @@ var _ MappedNullable = &PatchedWritableInventoryItemRequest{}
 
 // PatchedWritableInventoryItemRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type PatchedWritableInventoryItemRequest struct {
-	Device *BriefCoolingIntakeRequestDevice `json:"device,omitempty"`
-	Parent NullableInt64                    `json:"parent,omitempty"`
-	Name   *string                          `json:"name,omitempty"`
+	Device *DeviceRef    `json:"device,omitempty"`
+	Parent NullableInt64 `json:"parent,omitempty"`
+	Name   *string       `json:"name,omitempty"`
 	// Physical label
-	Label        *string                                      `json:"label,omitempty"`
-	Status       *BulkInventoryItemRequestStatus              `json:"status,omitempty"`
-	Role         NullableBulkInventoryItemRequestRole         `json:"role,omitempty"`
-	Manufacturer NullableBulkInventoryItemRequestManufacturer `json:"manufacturer,omitempty"`
+	Label        *string                         `json:"label,omitempty"`
+	Status       *BulkInventoryItemRequestStatus `json:"status,omitempty"`
+	Role         NullableInventoryItemRoleRef    `json:"role,omitempty"`
+	Manufacturer NullableManufacturerRef         `json:"manufacturer,omitempty"`
 	// Manufacturer-assigned part identifier
 	PartId *string `json:"part_id,omitempty"`
 	Serial *string `json:"serial,omitempty"`
 	// A unique tag used to identify this item
 	AssetTag NullableString `json:"asset_tag,omitempty"`
 	// This item was automatically discovered
-	Discovered           *bool                        `json:"discovered,omitempty"`
-	Description          *string                      `json:"description,omitempty"`
-	ComponentType        NullableString               `json:"component_type,omitempty"`
-	ComponentId          NullableInt64                `json:"component_id,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	Discovered           *bool                  `json:"discovered,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	ComponentType        NullableString         `json:"component_type,omitempty"`
+	ComponentId          NullableInt64          `json:"component_id,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -63,9 +63,9 @@ func NewPatchedWritableInventoryItemRequestWithDefaults() *PatchedWritableInvent
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
-func (o *PatchedWritableInventoryItemRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *PatchedWritableInventoryItemRequest) GetDevice() DeviceRef {
 	if o == nil || IsNil(o.Device) {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 	return *o.Device
@@ -73,7 +73,7 @@ func (o *PatchedWritableInventoryItemRequest) GetDevice() BriefCoolingIntakeRequ
 
 // GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedWritableInventoryItemRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *PatchedWritableInventoryItemRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil || IsNil(o.Device) {
 		return nil, false
 	}
@@ -89,8 +89,8 @@ func (o *PatchedWritableInventoryItemRequest) HasDevice() bool {
 	return false
 }
 
-// SetDevice gets a reference to the given BriefCoolingIntakeRequestDevice and assigns it to the Device field.
-func (o *PatchedWritableInventoryItemRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+// SetDevice gets a reference to the given DeviceRef and assigns it to the Device field.
+func (o *PatchedWritableInventoryItemRequest) SetDevice(v DeviceRef) {
 	o.Device = &v
 }
 
@@ -234,9 +234,9 @@ func (o *PatchedWritableInventoryItemRequest) SetStatus(v BulkInventoryItemReque
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableInventoryItemRequest) GetRole() BulkInventoryItemRequestRole {
+func (o *PatchedWritableInventoryItemRequest) GetRole() InventoryItemRoleRef {
 	if o == nil || IsNil(o.Role.Get()) {
-		var ret BulkInventoryItemRequestRole
+		var ret InventoryItemRoleRef
 		return ret
 	}
 	return *o.Role.Get()
@@ -245,7 +245,7 @@ func (o *PatchedWritableInventoryItemRequest) GetRole() BulkInventoryItemRequest
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableInventoryItemRequest) GetRoleOk() (*BulkInventoryItemRequestRole, bool) {
+func (o *PatchedWritableInventoryItemRequest) GetRoleOk() (*InventoryItemRoleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -261,8 +261,8 @@ func (o *PatchedWritableInventoryItemRequest) HasRole() bool {
 	return false
 }
 
-// SetRole gets a reference to the given NullableBulkInventoryItemRequestRole and assigns it to the Role field.
-func (o *PatchedWritableInventoryItemRequest) SetRole(v BulkInventoryItemRequestRole) {
+// SetRole gets a reference to the given NullableInventoryItemRoleRef and assigns it to the Role field.
+func (o *PatchedWritableInventoryItemRequest) SetRole(v InventoryItemRoleRef) {
 	o.Role.Set(&v)
 }
 
@@ -277,9 +277,9 @@ func (o *PatchedWritableInventoryItemRequest) UnsetRole() {
 }
 
 // GetManufacturer returns the Manufacturer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableInventoryItemRequest) GetManufacturer() BulkInventoryItemRequestManufacturer {
+func (o *PatchedWritableInventoryItemRequest) GetManufacturer() ManufacturerRef {
 	if o == nil || IsNil(o.Manufacturer.Get()) {
-		var ret BulkInventoryItemRequestManufacturer
+		var ret ManufacturerRef
 		return ret
 	}
 	return *o.Manufacturer.Get()
@@ -288,7 +288,7 @@ func (o *PatchedWritableInventoryItemRequest) GetManufacturer() BulkInventoryIte
 // GetManufacturerOk returns a tuple with the Manufacturer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableInventoryItemRequest) GetManufacturerOk() (*BulkInventoryItemRequestManufacturer, bool) {
+func (o *PatchedWritableInventoryItemRequest) GetManufacturerOk() (*ManufacturerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -304,8 +304,8 @@ func (o *PatchedWritableInventoryItemRequest) HasManufacturer() bool {
 	return false
 }
 
-// SetManufacturer gets a reference to the given NullableBulkInventoryItemRequestManufacturer and assigns it to the Manufacturer field.
-func (o *PatchedWritableInventoryItemRequest) SetManufacturer(v BulkInventoryItemRequestManufacturer) {
+// SetManufacturer gets a reference to the given NullableManufacturerRef and assigns it to the Manufacturer field.
+func (o *PatchedWritableInventoryItemRequest) SetManufacturer(v ManufacturerRef) {
 	o.Manufacturer.Set(&v)
 }
 
@@ -577,9 +577,9 @@ func (o *PatchedWritableInventoryItemRequest) UnsetComponentId() {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PatchedWritableInventoryItemRequest) GetOwner() ASNRangeRequestOwner {
+func (o *PatchedWritableInventoryItemRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -588,7 +588,7 @@ func (o *PatchedWritableInventoryItemRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PatchedWritableInventoryItemRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *PatchedWritableInventoryItemRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -604,8 +604,8 @@ func (o *PatchedWritableInventoryItemRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *PatchedWritableInventoryItemRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *PatchedWritableInventoryItemRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

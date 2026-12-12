@@ -25,7 +25,7 @@ type TenantGroupRequest struct {
 	Description          *string                          `json:"description,omitempty"`
 	Tags                 []NestedTagRequest               `json:"tags,omitempty"`
 	CustomFields         map[string]interface{}           `json:"custom_fields,omitempty"`
-	Owner                NullableASNRangeRequestOwner     `json:"owner,omitempty"`
+	Owner                NullableOwnerRef                 `json:"owner,omitempty"`
 	Comments             *string                          `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -239,9 +239,9 @@ func (o *TenantGroupRequest) SetCustomFields(v map[string]interface{}) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TenantGroupRequest) GetOwner() ASNRangeRequestOwner {
+func (o *TenantGroupRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -250,7 +250,7 @@ func (o *TenantGroupRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TenantGroupRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *TenantGroupRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -266,8 +266,8 @@ func (o *TenantGroupRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *TenantGroupRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *TenantGroupRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

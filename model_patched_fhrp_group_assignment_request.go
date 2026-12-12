@@ -19,10 +19,10 @@ var _ MappedNullable = &PatchedFHRPGroupAssignmentRequest{}
 
 // PatchedFHRPGroupAssignmentRequest Adds support for custom fields and tags.
 type PatchedFHRPGroupAssignmentRequest struct {
-	Group                *BulkFHRPGroupAssignmentRequestGroup `json:"group,omitempty"`
-	InterfaceType        *string                              `json:"interface_type,omitempty"`
-	InterfaceId          *int64                               `json:"interface_id,omitempty"`
-	Priority             *int32                               `json:"priority,omitempty"`
+	Group                *FHRPGroupRef `json:"group,omitempty"`
+	InterfaceType        *string       `json:"interface_type,omitempty"`
+	InterfaceId          *int64        `json:"interface_id,omitempty"`
+	Priority             *int32        `json:"priority,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,9 +46,9 @@ func NewPatchedFHRPGroupAssignmentRequestWithDefaults() *PatchedFHRPGroupAssignm
 }
 
 // GetGroup returns the Group field value if set, zero value otherwise.
-func (o *PatchedFHRPGroupAssignmentRequest) GetGroup() BulkFHRPGroupAssignmentRequestGroup {
+func (o *PatchedFHRPGroupAssignmentRequest) GetGroup() FHRPGroupRef {
 	if o == nil || IsNil(o.Group) {
-		var ret BulkFHRPGroupAssignmentRequestGroup
+		var ret FHRPGroupRef
 		return ret
 	}
 	return *o.Group
@@ -56,7 +56,7 @@ func (o *PatchedFHRPGroupAssignmentRequest) GetGroup() BulkFHRPGroupAssignmentRe
 
 // GetGroupOk returns a tuple with the Group field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedFHRPGroupAssignmentRequest) GetGroupOk() (*BulkFHRPGroupAssignmentRequestGroup, bool) {
+func (o *PatchedFHRPGroupAssignmentRequest) GetGroupOk() (*FHRPGroupRef, bool) {
 	if o == nil || IsNil(o.Group) {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *PatchedFHRPGroupAssignmentRequest) HasGroup() bool {
 	return false
 }
 
-// SetGroup gets a reference to the given BulkFHRPGroupAssignmentRequestGroup and assigns it to the Group field.
-func (o *PatchedFHRPGroupAssignmentRequest) SetGroup(v BulkFHRPGroupAssignmentRequestGroup) {
+// SetGroup gets a reference to the given FHRPGroupRef and assigns it to the Group field.
+func (o *PatchedFHRPGroupAssignmentRequest) SetGroup(v FHRPGroupRef) {
 	o.Group = &v
 }
 

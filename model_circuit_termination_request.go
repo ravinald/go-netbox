@@ -19,10 +19,10 @@ var _ MappedNullable = &CircuitTerminationRequest{}
 
 // CircuitTerminationRequest Adds support for custom fields and tags.
 type CircuitTerminationRequest struct {
-	Circuit         BulkCircuitTerminationRequestCircuit `json:"circuit"`
-	TermSide        TerminationSide1                     `json:"term_side"`
-	TerminationType NullableString                       `json:"termination_type,omitempty"`
-	TerminationId   NullableInt64                        `json:"termination_id,omitempty"`
+	Circuit         CircuitRef       `json:"circuit"`
+	TermSide        TerminationSide1 `json:"term_side"`
+	TerminationType NullableString   `json:"termination_type,omitempty"`
+	TerminationId   NullableInt64    `json:"termination_id,omitempty"`
 	// Physical circuit speed
 	PortSpeed NullableInt32 `json:"port_speed,omitempty"`
 	// Upstream speed, if different from port speed
@@ -45,7 +45,7 @@ type _CircuitTerminationRequest CircuitTerminationRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCircuitTerminationRequest(circuit BulkCircuitTerminationRequestCircuit, termSide TerminationSide1) *CircuitTerminationRequest {
+func NewCircuitTerminationRequest(circuit CircuitRef, termSide TerminationSide1) *CircuitTerminationRequest {
 	this := CircuitTerminationRequest{}
 	this.Circuit = circuit
 	this.TermSide = termSide
@@ -61,9 +61,9 @@ func NewCircuitTerminationRequestWithDefaults() *CircuitTerminationRequest {
 }
 
 // GetCircuit returns the Circuit field value
-func (o *CircuitTerminationRequest) GetCircuit() BulkCircuitTerminationRequestCircuit {
+func (o *CircuitTerminationRequest) GetCircuit() CircuitRef {
 	if o == nil {
-		var ret BulkCircuitTerminationRequestCircuit
+		var ret CircuitRef
 		return ret
 	}
 
@@ -72,7 +72,7 @@ func (o *CircuitTerminationRequest) GetCircuit() BulkCircuitTerminationRequestCi
 
 // GetCircuitOk returns a tuple with the Circuit field value
 // and a boolean to check if the value has been set.
-func (o *CircuitTerminationRequest) GetCircuitOk() (*BulkCircuitTerminationRequestCircuit, bool) {
+func (o *CircuitTerminationRequest) GetCircuitOk() (*CircuitRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -80,7 +80,7 @@ func (o *CircuitTerminationRequest) GetCircuitOk() (*BulkCircuitTerminationReque
 }
 
 // SetCircuit sets field value
-func (o *CircuitTerminationRequest) SetCircuit(v BulkCircuitTerminationRequestCircuit) {
+func (o *CircuitTerminationRequest) SetCircuit(v CircuitRef) {
 	o.Circuit = v
 }
 

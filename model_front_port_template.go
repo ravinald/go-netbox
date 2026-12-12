@@ -30,7 +30,7 @@ type FrontPortTemplate struct {
 	// Physical label
 	Label                *string                    `json:"label,omitempty"`
 	Type                 FrontPortType              `json:"type"`
-	Color                *BriefModuleBayTypeColor   `json:"color,omitempty"`
+	Color                *string                    `json:"color,omitempty"`
 	Positions            *int32                     `json:"positions,omitempty"`
 	RearPorts            []FrontPortTemplateMapping `json:"rear_ports,omitempty"`
 	Description          *string                    `json:"description,omitempty"`
@@ -302,9 +302,9 @@ func (o *FrontPortTemplate) SetType(v FrontPortType) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *FrontPortTemplate) GetColor() BriefModuleBayTypeColor {
+func (o *FrontPortTemplate) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -312,7 +312,7 @@ func (o *FrontPortTemplate) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *FrontPortTemplate) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *FrontPortTemplate) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -328,8 +328,8 @@ func (o *FrontPortTemplate) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *FrontPortTemplate) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *FrontPortTemplate) SetColor(v string) {
 	o.Color = &v
 }
 

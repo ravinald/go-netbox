@@ -19,21 +19,22 @@ var _ MappedNullable = &BulkIPAddressRequest{}
 
 // BulkIPAddressRequest Base serializer class for models inheriting from PrimaryModel.
 type BulkIPAddressRequest struct {
-	Id                   int64                           `json:"id"`
-	Address              string                          `json:"address"`
-	Vrf                  NullableBulkIPAddressRequestVrf `json:"vrf,omitempty"`
-	Tenant               NullableASNRangeRequestTenant   `json:"tenant,omitempty"`
-	Status               *BulkIPAddressRequestStatus     `json:"status,omitempty"`
-	Role                 *BulkIPAddressRequestRole       `json:"role,omitempty"`
-	AssignedObjectType   NullableString                  `json:"assigned_object_type,omitempty"`
-	AssignedObjectId     NullableInt64                   `json:"assigned_object_id,omitempty"`
-	NatInside            NullableNestedIPAddressRequest  `json:"nat_inside,omitempty"`
-	DnsName              *BriefIPAddressDnsName          `json:"dns_name,omitempty"`
-	Description          *string                         `json:"description,omitempty"`
-	Owner                NullableASNRangeRequestOwner    `json:"owner,omitempty"`
-	Comments             *string                         `json:"comments,omitempty"`
-	Tags                 []NestedTagRequest              `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}          `json:"custom_fields,omitempty"`
+	Id                 int64                          `json:"id"`
+	Address            string                         `json:"address"`
+	Vrf                NullableVRFRef                 `json:"vrf,omitempty"`
+	Tenant             NullableTenantRef              `json:"tenant,omitempty"`
+	Status             *BulkIPAddressRequestStatus    `json:"status,omitempty"`
+	Role               *BulkIPAddressRequestRole      `json:"role,omitempty"`
+	AssignedObjectType NullableString                 `json:"assigned_object_type,omitempty"`
+	AssignedObjectId   NullableInt64                  `json:"assigned_object_id,omitempty"`
+	NatInside          NullableNestedIPAddressRequest `json:"nat_inside,omitempty"`
+	// Hostname or FQDN (not case-sensitive)
+	DnsName              *string                `json:"dns_name,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Comments             *string                `json:"comments,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -107,9 +108,9 @@ func (o *BulkIPAddressRequest) SetAddress(v string) {
 }
 
 // GetVrf returns the Vrf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkIPAddressRequest) GetVrf() BulkIPAddressRequestVrf {
+func (o *BulkIPAddressRequest) GetVrf() VRFRef {
 	if o == nil || IsNil(o.Vrf.Get()) {
-		var ret BulkIPAddressRequestVrf
+		var ret VRFRef
 		return ret
 	}
 	return *o.Vrf.Get()
@@ -118,7 +119,7 @@ func (o *BulkIPAddressRequest) GetVrf() BulkIPAddressRequestVrf {
 // GetVrfOk returns a tuple with the Vrf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkIPAddressRequest) GetVrfOk() (*BulkIPAddressRequestVrf, bool) {
+func (o *BulkIPAddressRequest) GetVrfOk() (*VRFRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +135,8 @@ func (o *BulkIPAddressRequest) HasVrf() bool {
 	return false
 }
 
-// SetVrf gets a reference to the given NullableBulkIPAddressRequestVrf and assigns it to the Vrf field.
-func (o *BulkIPAddressRequest) SetVrf(v BulkIPAddressRequestVrf) {
+// SetVrf gets a reference to the given NullableVRFRef and assigns it to the Vrf field.
+func (o *BulkIPAddressRequest) SetVrf(v VRFRef) {
 	o.Vrf.Set(&v)
 }
 
@@ -150,9 +151,9 @@ func (o *BulkIPAddressRequest) UnsetVrf() {
 }
 
 // GetTenant returns the Tenant field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkIPAddressRequest) GetTenant() ASNRangeRequestTenant {
+func (o *BulkIPAddressRequest) GetTenant() TenantRef {
 	if o == nil || IsNil(o.Tenant.Get()) {
-		var ret ASNRangeRequestTenant
+		var ret TenantRef
 		return ret
 	}
 	return *o.Tenant.Get()
@@ -161,7 +162,7 @@ func (o *BulkIPAddressRequest) GetTenant() ASNRangeRequestTenant {
 // GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkIPAddressRequest) GetTenantOk() (*ASNRangeRequestTenant, bool) {
+func (o *BulkIPAddressRequest) GetTenantOk() (*TenantRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -177,8 +178,8 @@ func (o *BulkIPAddressRequest) HasTenant() bool {
 	return false
 }
 
-// SetTenant gets a reference to the given NullableASNRangeRequestTenant and assigns it to the Tenant field.
-func (o *BulkIPAddressRequest) SetTenant(v ASNRangeRequestTenant) {
+// SetTenant gets a reference to the given NullableTenantRef and assigns it to the Tenant field.
+func (o *BulkIPAddressRequest) SetTenant(v TenantRef) {
 	o.Tenant.Set(&v)
 }
 
@@ -386,9 +387,9 @@ func (o *BulkIPAddressRequest) UnsetNatInside() {
 }
 
 // GetDnsName returns the DnsName field value if set, zero value otherwise.
-func (o *BulkIPAddressRequest) GetDnsName() BriefIPAddressDnsName {
+func (o *BulkIPAddressRequest) GetDnsName() string {
 	if o == nil || IsNil(o.DnsName) {
-		var ret BriefIPAddressDnsName
+		var ret string
 		return ret
 	}
 	return *o.DnsName
@@ -396,7 +397,7 @@ func (o *BulkIPAddressRequest) GetDnsName() BriefIPAddressDnsName {
 
 // GetDnsNameOk returns a tuple with the DnsName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BulkIPAddressRequest) GetDnsNameOk() (*BriefIPAddressDnsName, bool) {
+func (o *BulkIPAddressRequest) GetDnsNameOk() (*string, bool) {
 	if o == nil || IsNil(o.DnsName) {
 		return nil, false
 	}
@@ -412,8 +413,8 @@ func (o *BulkIPAddressRequest) HasDnsName() bool {
 	return false
 }
 
-// SetDnsName gets a reference to the given BriefIPAddressDnsName and assigns it to the DnsName field.
-func (o *BulkIPAddressRequest) SetDnsName(v BriefIPAddressDnsName) {
+// SetDnsName gets a reference to the given string and assigns it to the DnsName field.
+func (o *BulkIPAddressRequest) SetDnsName(v string) {
 	o.DnsName = &v
 }
 
@@ -450,9 +451,9 @@ func (o *BulkIPAddressRequest) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BulkIPAddressRequest) GetOwner() ASNRangeRequestOwner {
+func (o *BulkIPAddressRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -461,7 +462,7 @@ func (o *BulkIPAddressRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BulkIPAddressRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *BulkIPAddressRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -477,8 +478,8 @@ func (o *BulkIPAddressRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *BulkIPAddressRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *BulkIPAddressRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 

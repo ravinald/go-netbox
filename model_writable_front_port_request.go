@@ -19,21 +19,21 @@ var _ MappedNullable = &WritableFrontPortRequest{}
 
 // WritableFrontPortRequest Adds an `owner` field for models which have a ForeignKey to users.Owner.
 type WritableFrontPortRequest struct {
-	Device BriefCoolingIntakeRequestDevice      `json:"device"`
-	Module NullableBulkConsolePortRequestModule `json:"module,omitempty"`
-	Name   string                               `json:"name"`
+	Device DeviceRef         `json:"device"`
+	Module NullableModuleRef `json:"module,omitempty"`
+	Name   string            `json:"name"`
 	// Physical label
 	Label       *string                   `json:"label,omitempty"`
 	Type        BulkFrontPortRequestType  `json:"type"`
-	Color       *BriefModuleBayTypeColor  `json:"color,omitempty"`
+	Color       *string                   `json:"color,omitempty"`
 	Positions   *int32                    `json:"positions,omitempty"`
 	RearPorts   []FrontPortMappingRequest `json:"rear_ports,omitempty"`
 	Description *string                   `json:"description,omitempty"`
 	// Treat as if a cable is connected
-	MarkConnected        *bool                        `json:"mark_connected,omitempty"`
-	Owner                NullableASNRangeRequestOwner `json:"owner,omitempty"`
-	Tags                 []NestedTagRequest           `json:"tags,omitempty"`
-	CustomFields         map[string]interface{}       `json:"custom_fields,omitempty"`
+	MarkConnected        *bool                  `json:"mark_connected,omitempty"`
+	Owner                NullableOwnerRef       `json:"owner,omitempty"`
+	Tags                 []NestedTagRequest     `json:"tags,omitempty"`
+	CustomFields         map[string]interface{} `json:"custom_fields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,7 +43,7 @@ type _WritableFrontPortRequest WritableFrontPortRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWritableFrontPortRequest(device BriefCoolingIntakeRequestDevice, name string, type_ BulkFrontPortRequestType) *WritableFrontPortRequest {
+func NewWritableFrontPortRequest(device DeviceRef, name string, type_ BulkFrontPortRequestType) *WritableFrontPortRequest {
 	this := WritableFrontPortRequest{}
 	this.Device = device
 	this.Name = name
@@ -60,9 +60,9 @@ func NewWritableFrontPortRequestWithDefaults() *WritableFrontPortRequest {
 }
 
 // GetDevice returns the Device field value
-func (o *WritableFrontPortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
+func (o *WritableFrontPortRequest) GetDevice() DeviceRef {
 	if o == nil {
-		var ret BriefCoolingIntakeRequestDevice
+		var ret DeviceRef
 		return ret
 	}
 
@@ -71,7 +71,7 @@ func (o *WritableFrontPortRequest) GetDevice() BriefCoolingIntakeRequestDevice {
 
 // GetDeviceOk returns a tuple with the Device field value
 // and a boolean to check if the value has been set.
-func (o *WritableFrontPortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevice, bool) {
+func (o *WritableFrontPortRequest) GetDeviceOk() (*DeviceRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -79,14 +79,14 @@ func (o *WritableFrontPortRequest) GetDeviceOk() (*BriefCoolingIntakeRequestDevi
 }
 
 // SetDevice sets field value
-func (o *WritableFrontPortRequest) SetDevice(v BriefCoolingIntakeRequestDevice) {
+func (o *WritableFrontPortRequest) SetDevice(v DeviceRef) {
 	o.Device = v
 }
 
 // GetModule returns the Module field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableFrontPortRequest) GetModule() BulkConsolePortRequestModule {
+func (o *WritableFrontPortRequest) GetModule() ModuleRef {
 	if o == nil || IsNil(o.Module.Get()) {
-		var ret BulkConsolePortRequestModule
+		var ret ModuleRef
 		return ret
 	}
 	return *o.Module.Get()
@@ -95,7 +95,7 @@ func (o *WritableFrontPortRequest) GetModule() BulkConsolePortRequestModule {
 // GetModuleOk returns a tuple with the Module field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableFrontPortRequest) GetModuleOk() (*BulkConsolePortRequestModule, bool) {
+func (o *WritableFrontPortRequest) GetModuleOk() (*ModuleRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -111,8 +111,8 @@ func (o *WritableFrontPortRequest) HasModule() bool {
 	return false
 }
 
-// SetModule gets a reference to the given NullableBulkConsolePortRequestModule and assigns it to the Module field.
-func (o *WritableFrontPortRequest) SetModule(v BulkConsolePortRequestModule) {
+// SetModule gets a reference to the given NullableModuleRef and assigns it to the Module field.
+func (o *WritableFrontPortRequest) SetModule(v ModuleRef) {
 	o.Module.Set(&v)
 }
 
@@ -207,9 +207,9 @@ func (o *WritableFrontPortRequest) SetType(v BulkFrontPortRequestType) {
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
-func (o *WritableFrontPortRequest) GetColor() BriefModuleBayTypeColor {
+func (o *WritableFrontPortRequest) GetColor() string {
 	if o == nil || IsNil(o.Color) {
-		var ret BriefModuleBayTypeColor
+		var ret string
 		return ret
 	}
 	return *o.Color
@@ -217,7 +217,7 @@ func (o *WritableFrontPortRequest) GetColor() BriefModuleBayTypeColor {
 
 // GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WritableFrontPortRequest) GetColorOk() (*BriefModuleBayTypeColor, bool) {
+func (o *WritableFrontPortRequest) GetColorOk() (*string, bool) {
 	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
@@ -233,8 +233,8 @@ func (o *WritableFrontPortRequest) HasColor() bool {
 	return false
 }
 
-// SetColor gets a reference to the given BriefModuleBayTypeColor and assigns it to the Color field.
-func (o *WritableFrontPortRequest) SetColor(v BriefModuleBayTypeColor) {
+// SetColor gets a reference to the given string and assigns it to the Color field.
+func (o *WritableFrontPortRequest) SetColor(v string) {
 	o.Color = &v
 }
 
@@ -367,9 +367,9 @@ func (o *WritableFrontPortRequest) SetMarkConnected(v bool) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WritableFrontPortRequest) GetOwner() ASNRangeRequestOwner {
+func (o *WritableFrontPortRequest) GetOwner() OwnerRef {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret ASNRangeRequestOwner
+		var ret OwnerRef
 		return ret
 	}
 	return *o.Owner.Get()
@@ -378,7 +378,7 @@ func (o *WritableFrontPortRequest) GetOwner() ASNRangeRequestOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WritableFrontPortRequest) GetOwnerOk() (*ASNRangeRequestOwner, bool) {
+func (o *WritableFrontPortRequest) GetOwnerOk() (*OwnerRef, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -394,8 +394,8 @@ func (o *WritableFrontPortRequest) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableASNRangeRequestOwner and assigns it to the Owner field.
-func (o *WritableFrontPortRequest) SetOwner(v ASNRangeRequestOwner) {
+// SetOwner gets a reference to the given NullableOwnerRef and assigns it to the Owner field.
+func (o *WritableFrontPortRequest) SetOwner(v OwnerRef) {
 	o.Owner.Set(&v)
 }
 
