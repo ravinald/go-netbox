@@ -1,0 +1,1 @@
+{"count":26,"next":"http://localhost:8000/api/dcim/power-port-templates/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":16,"url":"http://localhost:8000/api/dcim/power-port-templates/16/","display":"Input","name":"Input","description":""},{"id":15,"url":"http://localhost:8000/api/dcim/power-port-templates/15/","display":"PSU0","name":"PSU0","description":""}]}

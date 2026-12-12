@@ -1,0 +1,1 @@
+{"count":7,"next":"http://localhost:8000/api/ipam/vlan-groups/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":8,"display":"JBB-Global"},{"id":2,"display":"JBB104"}]}

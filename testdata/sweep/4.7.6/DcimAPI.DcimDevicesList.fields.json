@@ -1,0 +1,1 @@
+{"count":72,"next":"http://localhost:8000/api/dcim/devices/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":27,"display":"dmi01-akron-pdu01"},{"id":1,"display":"dmi01-akron-rtr01"}]}

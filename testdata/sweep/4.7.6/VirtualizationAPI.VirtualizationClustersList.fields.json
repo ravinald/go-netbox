@@ -1,0 +1,1 @@
+{"count":32,"next":"http://localhost:8000/api/virtualization/clusters/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":9,"display":"DO-AMS3"},{"id":8,"display":"DO-BLR1"}]}

@@ -1,0 +1,1 @@
+{"count":1,"next":null,"previous":null,"results":[{"id":1,"url":"http://localhost:8000/api/dcim/module-types/1/","display":"EX9200-32XS","profile":null,"manufacturer":{"id":7,"url":"http://localhost:8000/api/dcim/manufacturers/7/","display":"Juniper","name":"Juniper","slug":"juniper","description":""},"model":"EX9200-32XS","description":"","module_count":4}]}

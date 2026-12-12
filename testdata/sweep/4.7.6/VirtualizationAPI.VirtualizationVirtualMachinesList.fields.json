@@ -1,0 +1,1 @@
+{"count":180,"next":"http://localhost:8000/api/virtualization/virtual-machines/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":361,"display":"vm1"},{"id":362,"display":"vm2"}]}

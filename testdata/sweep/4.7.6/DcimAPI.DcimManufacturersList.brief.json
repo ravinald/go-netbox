@@ -1,0 +1,1 @@
+{"count":14,"next":"http://localhost:8000/api/dcim/manufacturers/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":11,"url":"http://localhost:8000/api/dcim/manufacturers/11/","display":"APC","name":"APC","slug":"apc","description":""},{"id":1,"url":"http://localhost:8000/api/dcim/manufacturers/1/","display":"Arista","name":"Arista","slug":"arista","description":""}]}

@@ -1,0 +1,1 @@
+{"count":300,"next":"http://localhost:8000/api/dcim/interface-templates/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":176,"display":"GigabitEthernet0"},{"id":126,"display":"GigabitEthernet1/0/1"}]}

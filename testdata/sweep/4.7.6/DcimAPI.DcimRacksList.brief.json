@@ -1,0 +1,1 @@
+{"count":42,"next":"http://localhost:8000/api/dcim/racks/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":39,"url":"http://localhost:8000/api/dcim/racks/39/","display":"IDF128","name":"IDF128","description":"","device_count":2},{"id":40,"url":"http://localhost:8000/api/dcim/racks/40/","display":"IDF117","name":"IDF117","description":"","device_count":2}]}

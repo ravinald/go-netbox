@@ -1,0 +1,1 @@
+{"count":4,"next":"http://localhost:8000/api/dcim/modules/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"Slot 0: EX9200-32XS (1)"},{"id":3,"display":"Slot 0: EX9200-32XS (3)"}]}

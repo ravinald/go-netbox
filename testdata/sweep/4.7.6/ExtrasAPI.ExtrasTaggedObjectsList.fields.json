@@ -1,0 +1,1 @@
+{"count":72,"next":"http://localhost:8000/api/extras/tagged-objects/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":4,"display":"DM-Akron tagged with Alpha"},{"id":5,"display":"DM-Akron tagged with Bravo"}]}

@@ -1,0 +1,1 @@
+{"count":73,"next":"http://localhost:8000/api/dcim/rear-port-templates/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":73,"display":"Rear Splice"},{"id":1,"display":"Port 1"}]}

@@ -1,0 +1,1 @@
+{"count":4,"next":"http://localhost:8000/api/virtualization/cluster-groups/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":4,"display":"Asia Pacific"},{"id":3,"display":"EMEA"}]}

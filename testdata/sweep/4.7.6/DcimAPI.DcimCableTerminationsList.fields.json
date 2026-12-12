@@ -1,0 +1,1 @@
+{"count":216,"next":"http://localhost:8000/api/dcim/cable-terminations/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":1,"display":"Cable #1 to DEOW4921: Termination Z"},{"id":2,"display":"Cable #1 to GigabitEthernet0/0/0"}]}

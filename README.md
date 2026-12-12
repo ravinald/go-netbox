@@ -196,5 +196,26 @@ make build NETBOX_VERSION=4.7.6 PYTHON="uv run --python 3.12 --with pyyaml==6.0.
 
 ### Tests
 
-`go test ./...` runs the decode tests offline and skips the rest.
-Set `NETBOX_URL`, `NETBOX_HOSTNAME` (both to the same URL) and `NETBOX_TOKEN` to run the live tests, which create and delete their own objects.
+There are three layers, and the regenerate workflow runs all of them before it opens a release pull request.
+
+- **Offline decode tests.**
+  `go test ./...` runs them with no NetBox.
+  They include `TestListSweep` in replay mode: it serves the responses recorded under `testdata/sweep/<version>/` from a local HTTP server and decodes each one through the client.
+- **List sweep.**
+  `TestListSweep` finds every list operation on the client by reflection and calls each one plain, with `brief=true` and with `fields=id,display`, against a NetBox loaded with [netbox-demo-data](https://github.com/netbox-community/netbox-demo-data).
+  For 4.7.6 that is 417 calls.
+  Operations that require a filter, such as `DcimConnectedDeviceList`, are skipped and named in the output.
+- **Live tests.**
+  The tests in `tests/` and the root package create, read and delete their own objects.
+
+To run the live layers locally:
+
+```shell
+KEEP_NETBOX=1 make build NETBOX_VERSION=4.7.6   # also loads the demo data, then leaves NetBox running
+make record      # sweeps and rewrites testdata/sweep/ for this version
+make test-live   # every test, with a missing NetBox failing instead of skipping
+make netbox-down
+```
+
+Run `make record` before `make test-live`: the live tests add objects, and the recorded responses should hold only the demo data.
+Without `NETBOX_REQUIRE_LIVE`, a test that needs NetBox skips when `NETBOX_URL`, `NETBOX_HOSTNAME` or `NETBOX_TOKEN` is unset.

@@ -1,0 +1,1 @@
+{"count":4,"next":"http://localhost:8000/api/dcim/rack-roles/?fields=id%2Cdisplay&limit=2&offset=2","previous":null,"results":[{"id":2,"display":"Compute"},{"id":4,"display":"IDF"}]}

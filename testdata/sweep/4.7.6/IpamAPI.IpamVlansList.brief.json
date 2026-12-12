@@ -1,0 +1,1 @@
+{"count":63,"next":"http://localhost:8000/api/ipam/vlans/?brief=true&limit=2&offset=2","previous":null,"results":[{"id":1,"url":"http://localhost:8000/api/ipam/vlans/1/","display":"Data (100)","vid":100,"name":"Data","description":""},{"id":2,"url":"http://localhost:8000/api/ipam/vlans/2/","display":"Voice (200)","vid":200,"name":"Voice","description":""}]}
