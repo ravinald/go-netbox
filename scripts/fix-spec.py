@@ -103,6 +103,53 @@ data['components']['schemas']['Device']['required'] = [
     'description',
 ]
 
+# The generator wraps a $ref to a named array schema in one more slice, which made
+# VLANGroup.VidRanges [][][]int32 (issue #222). Inline the 2-int range instead.
+def inline_schema(node, name, schema):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(value, dict) and value.get('$ref') == '#/components/schemas/' + name:
+                node[key] = dict(schema)
+            else:
+                inline_schema(value, name, schema)
+    elif isinstance(node, list):
+        for item in node:
+            inline_schema(item, name, schema)
+
+for name in ('IntegerRange', 'IntegerRangeRequest'):
+    schema = data['components']['schemas'].pop(name, None)
+    if schema is not None:
+        inline_schema(data, name, schema)
+
+# The start cursor takes an object ID, and object IDs are int64 since NetBox 4.7.4.
+for path in data['paths'].values():
+    for operation in path.values():
+        for param in operation.get('parameters', []) if isinstance(operation, dict) else []:
+            if param.get('name') == 'start' and param.get('schema', {}).get('type') == 'integer':
+                param['schema']['format'] = 'int64'
+
+# Since NetBox 4.4, a create body is oneOf(object, array of object), but the 201 response
+# is typed as one object, so the generated client cannot decode a bulk create's reply.
+# Collapse each to the single object: create calls keep the v4.3 setter, and bulk
+# creation stays a raw request.
+def single_of_bulk(schema):
+    one_of = schema.get('oneOf') if isinstance(schema, dict) else None
+    if not one_of or len(one_of) != 2:
+        return None
+    single, bulk = one_of
+    if '$ref' in single and bulk.get('type') == 'array' and bulk.get('items') == single:
+        return single
+    return None
+
+for path in data['paths'].values():
+    for operation in path.values():
+        if not isinstance(operation, dict):
+            continue
+        for media in operation.get('requestBody', {}).get('content', {}).values():
+            single = single_of_bulk(media.get('schema'))
+            if single is not None:
+                media['schema'] = single
+
 # Save the spec file
 with open(SPEC_PATH, 'w') as file:
     yaml.dump(data, file, Dumper=yaml.CDumper, sort_keys=False)

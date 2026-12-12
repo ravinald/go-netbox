@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Remove generated files
-for F in $(cat .openapi-generator/files) ; do
+for F in $(cat .openapi-generator/FILES) ; do
     rm -f "${F}"
 done
 

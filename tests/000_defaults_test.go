@@ -8,7 +8,7 @@ import (
 
 	"math/rand"
 
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/ravinald/go-netbox/v4"
 )
 
 const (
@@ -25,7 +25,7 @@ type Defaults struct {
 	DeviceRole   netbox.DeviceRole
 	Manufacturer netbox.Manufacturer
 	DeviceType   netbox.DeviceType
-	Device       netbox.DeviceWithConfigContext
+	Device       netbox.Device
 }
 
 func (d *Defaults) Cleanup(t *testing.T, client *netbox.APIClient) {
@@ -108,7 +108,7 @@ func HGetDefaults(t *testing.T, client *netbox.APIClient) *Defaults {
 	deviceType := netbox.WritableDeviceTypeRequest{
 		Model:        deviceTypeName + randString(4),
 		Slug:         deviceTypeName + randString(4),
-		Manufacturer: netbox.BriefDeviceTypeRequestManufacturer{Int32: &newManufacturer.Id},
+		Manufacturer: netbox.BriefDeviceTypeRequestManufacturer{Int64: &newManufacturer.Id},
 	}
 
 	newDeviceType, res, err := client.DcimAPI.DcimDeviceTypesCreate(context.Background()).WritableDeviceTypeRequest(deviceType).Execute()
@@ -118,14 +118,14 @@ func HGetDefaults(t *testing.T, client *netbox.APIClient) *Defaults {
 
 	name := deviceName + randString(4)
 
-	device := netbox.WritableDeviceWithConfigContextRequest{
+	device := netbox.WritableDeviceRequest{
 		Name:       *netbox.NewNullableString(&name),
-		Role:       netbox.DeviceWithConfigContextRequestRole{Int32: &newDeviceRole.Id},
-		Site:       netbox.DeviceWithConfigContextRequestSite{Int32: &newSite.Id},
-		DeviceType: netbox.DeviceBayTemplateRequestDeviceType{Int32: &newDeviceType.Id},
+		Role:       netbox.BulkDeviceRequestRole{Int64: &newDeviceRole.Id},
+		Site:       netbox.BulkCoolingSourceRequestSite{Int64: &newSite.Id},
+		DeviceType: netbox.BulkDeviceBayTemplateRequestDeviceType{Int64: &newDeviceType.Id},
 	}
 
-	newDevice, res, err := client.DcimAPI.DcimDevicesCreate(context.Background()).WritableDeviceWithConfigContextRequest(device).Execute()
+	newDevice, res, err := client.DcimAPI.DcimDevicesCreate(context.Background()).WritableDeviceRequest(device).Execute()
 	if err != nil {
 		fatalHttp(t, "Failed to create device", err, res)
 	}

@@ -6,3 +6,12 @@
 # Unwanted
 /.travis.yml
 /git_push.sh
+
+# Hand-written
+/main.go
+/paginate.go
+/*_test.go
+
+# Emitted even with apiDocs and apiTests disabled
+/test/**
+/docs/**
