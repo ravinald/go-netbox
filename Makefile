@@ -43,3 +43,15 @@ build:
 .PHONY: test
 test:
 	$(EXEC) go test -v ./...
+
+.PHONY: netbox-down
+netbox-down:
+	test ! -d .netbox-docker || docker compose --project-directory=.netbox-docker down --volumes
+	rm -rf .netbox-docker
+
+.PHONY: test-live
+test-live:
+	NETBOX_REQUIRE_LIVE=1 \
+	NETBOX_URL=http://localhost:8000 NETBOX_HOSTNAME=http://localhost:8000 \
+	NETBOX_TOKEN=$$(cat .netbox-docker/token) \
+	go test -count=1 ./...

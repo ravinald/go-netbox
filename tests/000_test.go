@@ -52,6 +52,9 @@ func HGetClient(t *testing.T) *netbox.APIClient {
 	}
 
 	if hostname == "" || token == "" {
+		if os.Getenv("NETBOX_REQUIRE_LIVE") != "" {
+			t.Fatal("NETBOX_HOSTNAME and NETBOX_TOKEN must be set")
+		}
 		t.Skip("NETBOX_HOSTNAME and NETBOX_TOKEN must be set")
 	}
 
