@@ -52,7 +52,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/ravinald/go-netbox/v4"
 )
 
 type Seed205 struct {

@@ -43,7 +43,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/ravinald/go-netbox/v4"
 )
 
 type Seed202Disc struct {
@@ -105,11 +105,7 @@ func Test202Disc(t *testing.T) {
 		fatalHttp(t, "failed to list prefixes", err, res)
 	}
 
-	ipAddressRequest := netbox.IPAddressRequest{
-		Address: "192.168.1.1/24",
-	}
-
-	_, res, err = client.IpamAPI.IpamPrefixesAvailableIpsCreate(context.Background(), seed.Prefix.Id).IPAddressRequest([]netbox.IPAddressRequest{ipAddressRequest}).Execute()
+	_, res, err = client.IpamAPI.IpamPrefixesAvailableIpsCreate(context.Background(), seed.Prefix.Id).AvailableIPRequestRequest([]netbox.AvailableIPRequestRequest{{}}).Execute()
 	if err != nil {
 		fatalHttp(t, "failed to create ip address", err, res)
 	}
