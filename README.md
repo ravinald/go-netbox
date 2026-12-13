@@ -4,8 +4,8 @@
 
 A Go API client for [NetBox](https://github.com/netbox-community/netbox), forked from [netbox-community/go-netbox](https://github.com/netbox-community/go-netbox) and regenerated for each NetBox release.
 
-Each tag equals the NetBox version whose OpenAPI schema produced it: `v4.7.6` is generated from NetBox 4.7.6.
-A scheduled workflow opens a pull request when NetBox publishes a release, and merging it creates the tag, so the fork tracks every NetBox release from 4.7.6 on.
+Each tag names the NetBox version whose OpenAPI schema produced it, with the patch number multiplied by 100: `v4.7.700` is generated from NetBox 4.7.7.
+A scheduled workflow opens a pull request when NetBox publishes a release; a release is cut by hand once that code is tested on `master`.
 
 > [!IMPORTANT]
 > This is not an official client.
@@ -37,23 +37,35 @@ A scheduled workflow opens a pull request when NetBox publishes a release, and m
 Use `go get` to add the library as a dependency to your project. Do not forget to run `go mod init` first if necessary.
 
 ```shell
-go get github.com/ravinald/go-netbox/v4@v4.7.6
+go get github.com/ravinald/go-netbox/v4@v4.7.700
 ```
 
+### Versions
+
+A tag reads `vX.Y.(P*100 + R)`: NetBox `X.Y.P`, then `R` for the client's own revision on that schema.
+
+| Tag        | NetBox | Client revision                     |
+| ---------- | ------ | ----------------------------------- |
+| `v4.7.700` | 4.7.7  | first release from the 4.7.7 schema |
+| `v4.7.701` | 4.7.7  | a client fix, same schema           |
+| `v4.7.800` | 4.7.8  | first release from the 4.7.8 schema |
+
+The revision lives in the patch number because Go reads anything after a hyphen as a pre-release: `v4.7.7-1` would sort below `v4.7.7`, and `go get` would skip it.
+`v4.7.6` predates this scheme and is retracted, so `go get` passes over it and warns a build that still pins it.
+
 Pin the tag that matches your NetBox version, and upgrade it on purpose.
-The tags follow NetBox, not Go's compatibility rules: a patch tag removes a method or field whenever NetBox's schema drops it, so `go get -u` can break a build.
+The tags follow NetBox, not Go's compatibility rules: a new NetBox patch removes a method or field whenever its schema drops one, so `go get -u` can break a build.
 NetBox 4.7.6, for one, dropped 60 filter methods that 4.7.5 had.
 Each release's notes list the Go API changes since the previous tag, so read them before you upgrade.
 
-A fix to this client lands on `master` without a tag of its own, because tags follow NetBox releases.
-To use it before the next NetBox release, pin the commit:
+A client fix on `master` ships in the next revision tag.
+To use it before then, pin the commit:
 
 ```shell
 go get github.com/ravinald/go-netbox/v4@<commit>
 ```
 
-Go records a pseudo-version such as `v4.7.7-0.20261212093000-abcdef123456`, which sorts after `v4.7.6` and before `v4.7.7`.
-Move to the next tag once it exists; it includes the fix.
+Go records a pseudo-version for it, which sorts after the newest tag; move to the next tag once it exists.
 
 **Note:** dependencies should be managed with [Go modules](https://go.dev/doc/modules/managing-dependencies).
 

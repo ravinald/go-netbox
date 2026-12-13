@@ -1,12 +1,10 @@
 ---
 name: tag
 
+# Releases are cut by hand once master is tested; a Go module version can never be
+# replaced after the proxy has served it.
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - api/netbox_version
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -34,19 +32,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="$(cat api/netbox_version)"
-          if ! [[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::api/netbox_version is not a release version: ${version}"
+          if [ "${GITHUB_REF}" != "refs/heads/master" ]; then
+            echo "::error::release from master, not ${GITHUB_REF}"
             exit 1
           fi
-          if git rev-parse -q --verify "refs/tags/v${version}" > /dev/null; then
-            echo "v${version} already exists; not moving it."
-            exit 0
-          fi
+          tag="$(./scripts/next-tag.sh)"
           {
-            echo "Generated from the NetBox ${version} OpenAPI schema."
+            echo "Generated from the NetBox $(cat api/netbox_version) OpenAPI schema."
             echo
             ./scripts/api-report.sh
           } > "${RUNNER_TEMP}/notes.md"
-          gh release create --repo "${GITHUB_REPOSITORY}" "v${version}" --target "${GITHUB_SHA}" \
-            --title "v${version}" --generate-notes --notes-file "${RUNNER_TEMP}/notes.md"
+          gh release create --repo "${GITHUB_REPOSITORY}" "${tag}" --target "${GITHUB_SHA}" \
+            --title "${tag}" --generate-notes --notes-file "${RUNNER_TEMP}/notes.md"
